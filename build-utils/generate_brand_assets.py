@@ -9,7 +9,7 @@ from PIL import Image
 
 
 ICONS = Path(__file__).resolve().parents[1] / "resources" / "icons"
-APP_NAMES = ("PrusaSlicer", "PrusaSlicer-gcodeviewer")
+APP_NAMES = ("QinfenPPS", "QinfenPPS-gcodeviewer")
 PNG_SIZES = (32, 128, 192)
 ICO_SIZES = (16, 24, 32, 48, 64, 128, 256)
 ICNS_SIZES = (32, 64, 128, 256, 512, 1024)
@@ -77,9 +77,9 @@ def app_art(source):
             yield ICONS / f"{name}_{size}px.png", png[size]
         yield ICONS / f"{name}-mac_128px.png", png[128]
 
-    yield ICONS / "PrusaSlicer.png", png[154]
-    yield ICONS / "PrusaSlicer_192px_transparent.png", encode(transparent[192], "PNG")
-    for name in ("PrusaSlicer.icns", *DOCUMENT_ICONS):
+    yield ICONS / "QinfenPPS.png", png[154]
+    yield ICONS / "QinfenPPS_192px_transparent.png", encode(transparent[192], "PNG")
+    for name in ("QinfenPPS.icns", *DOCUMENT_ICONS):
         yield ICONS / name, icns
 
     splash = centered(transparent[SPLASH_SIZE], (SPLASH_SIZE, SPLASH_SIZE)).convert("RGB")

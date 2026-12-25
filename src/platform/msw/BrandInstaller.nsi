@@ -4,8 +4,8 @@ Unicode true
 
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP_KEY}"
 !define PROGRAM_GROUP "$SMPROGRAMS\${APP_LABEL}"
-!define MUI_ICON "${STAGE}\resources\icons\PrusaSlicer.ico"
-!define MUI_UNICON "${STAGE}\resources\icons\PrusaSlicer.ico"
+!define MUI_ICON "${STAGE}\resources\icons\${APP_KEY}.ico"
+!define MUI_UNICON "${STAGE}\resources\icons\${APP_KEY}.ico"
 !define MUI_HEADERIMAGE
 !define MUI_HEADERIMAGE_RIGHT
 !define MUI_HEADERIMAGE_BITMAP "${ART}\header.bmp"
@@ -19,7 +19,7 @@ Unicode true
 
 Name "${APP_LABEL}"
 OutFile "${SETUP}"
-InstallDir "$PROGRAMFILES64\${APP_KEY}"
+InstallDir "$PROGRAMFILES64\${APP_LABEL}"
 RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 ShowInstDetails show
@@ -30,7 +30,7 @@ VIAddVersionKey /LANG=2052 "ProductVersion" "${APP_VERSION}"
 VIAddVersionKey /LANG=2052 "FileVersion" "${FILE_VERSION}"
 VIAddVersionKey /LANG=2052 "FileDescription" "${APP_LABEL} 安装程序"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "Prusa Research and PrusaSlicer contributors"
-VIAddVersionKey /LANG=2052 "Comments" "Source revision ${BUILD_ID}"
+VIAddVersionKey /LANG=2052 "Comments" "${APP_ENGLISH_NAME} | Source revision ${BUILD_ID}"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "${STAGE}\LICENSE.txt"
@@ -44,9 +44,9 @@ VIAddVersionKey /LANG=2052 "Comments" "Source revision ${BUILD_ID}"
 
 !macro RemoveRegistration
     Delete "$DESKTOP\${APP_LABEL}.lnk"
-    Delete "$DESKTOP\G-code Viewer OLEYA.lnk"
+    Delete "$DESKTOP\${VIEWER_LABEL}.lnk"
     Delete "${PROGRAM_GROUP}\${APP_LABEL}.lnk"
-    Delete "${PROGRAM_GROUP}\G-code Viewer OLEYA.lnk"
+    Delete "${PROGRAM_GROUP}\${VIEWER_LABEL}.lnk"
     Delete "${PROGRAM_GROUP}\卸载.lnk"
     RMDir "${PROGRAM_GROUP}"
     DeleteRegKey HKLM "${UNINSTALL_KEY}"
@@ -60,7 +60,7 @@ Function .onInit
     ${EndIf}
     SetRegView 64
     SetShellVarContext all
-    StrCpy $INSTDIR "$PROGRAMFILES64\${APP_KEY}"
+    StrCpy $INSTDIR "$PROGRAMFILES64\${APP_LABEL}"
     IfFileExists "$INSTDIR\*.*" occupied
     Return
 occupied:
@@ -77,17 +77,17 @@ Section "${APP_LABEL}"
     SetOutPath "$INSTDIR"
     WriteUninstaller "$INSTDIR\Uninstall.exe"
     CreateDirectory "${PROGRAM_GROUP}"
-    CreateShortCut "${PROGRAM_GROUP}\${APP_LABEL}.lnk" "$INSTDIR\prusa-slicer.exe" "" "$INSTDIR\prusa-slicer.exe" 0
-    CreateShortCut "${PROGRAM_GROUP}\G-code Viewer OLEYA.lnk" "$INSTDIR\prusa-gcodeviewer.exe" "" "$INSTDIR\prusa-gcodeviewer.exe" 0
+    CreateShortCut "${PROGRAM_GROUP}\${APP_LABEL}.lnk" "$INSTDIR\${EDITOR_EXE}" "" "$INSTDIR\${EDITOR_EXE}" 0
+    CreateShortCut "${PROGRAM_GROUP}\${VIEWER_LABEL}.lnk" "$INSTDIR\${VIEWER_EXE}" "" "$INSTDIR\${VIEWER_EXE}" 0
     CreateShortCut "${PROGRAM_GROUP}\卸载.lnk" "$INSTDIR\Uninstall.exe" "" "$INSTDIR\Uninstall.exe" 0
-    CreateShortCut "$DESKTOP\${APP_LABEL}.lnk" "$INSTDIR\prusa-slicer.exe" "" "$INSTDIR\prusa-slicer.exe" 0
-    CreateShortCut "$DESKTOP\G-code Viewer OLEYA.lnk" "$INSTDIR\prusa-gcodeviewer.exe" "" "$INSTDIR\prusa-gcodeviewer.exe" 0
+    CreateShortCut "$DESKTOP\${APP_LABEL}.lnk" "$INSTDIR\${EDITOR_EXE}" "" "$INSTDIR\${EDITOR_EXE}" 0
+    CreateShortCut "$DESKTOP\${VIEWER_LABEL}.lnk" "$INSTDIR\${VIEWER_EXE}" "" "$INSTDIR\${VIEWER_EXE}" 0
     IfErrors install_failed
     WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayName" "${APP_LABEL}"
     WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayVersion" "${APP_VERSION}"
-    WriteRegStr HKLM "${UNINSTALL_KEY}" "Publisher" "Prusa Research and PrusaSlicer contributors"
+    WriteRegStr HKLM "${UNINSTALL_KEY}" "Publisher" "${MANUFACTURER}"
     WriteRegStr HKLM "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
-    WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayIcon" '"$INSTDIR\prusa-slicer.exe",0'
+    WriteRegStr HKLM "${UNINSTALL_KEY}" "DisplayIcon" '"$INSTDIR\${EDITOR_EXE}",0'
     WriteRegStr HKLM "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
     WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoModify" 1
     WriteRegDWORD HKLM "${UNINSTALL_KEY}" "NoRepair" 1

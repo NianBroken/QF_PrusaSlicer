@@ -53,14 +53,14 @@ enum class NotificationType
 	Mouse3dDisconnected,
 //	Mouse3dConnected,
 //	NewPresetsAviable,
-	// Notification on the start of PrusaSlicer, when a new PrusaSlicer version is published.
+	// Notification at application startup, when a new PrusaSlicer version is published.
 	// Contains a hyperlink to open a web browser pointing to the PrusaSlicer download location.
 	NewAppAvailable,
 	// Like NewAppAvailable but with text and link for alpha / bet release
 	NewAlphaAvailable,
 	NewBetaAvailable,
 	NoNewReleaseAvailable,
-	// Notification on the start of PrusaSlicer, when updates of system profiles are detected.
+	// Notification at application startup, when updates of system profiles are detected.
 	// Contains a hyperlink to execute installation of the new system profiles.
 	PresetUpdateAvailable,
 	PresetUpdateAvailableNewPrinter,
@@ -962,7 +962,7 @@ private:
 		, NotificationLevel::RegularNotificationLevel
 		, 10
 		// TRN: The text is followed by a hyperlink saying "here." It is necessary to split it in two phrases, sorry.
-		, _u8L("PrusaSlicer received a download request from supported website, but it's not allowed. You can allow it")
+		, _u8L("勤奋PPS系统 received a download request from supported website, but it's not allowed. You can allow it")
 		, _u8L("here.")
 		,  [](wxEvtHandler* evnthndlr) {
 			wxGetApp().open_preferences("downloader_url_registered", "Other");

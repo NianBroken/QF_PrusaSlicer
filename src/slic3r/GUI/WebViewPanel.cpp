@@ -1770,7 +1770,7 @@ void PrintablesWebViewPanel::show_download_notification(const std::string& filen
         const notifDiv = document.createElement('div');
         notifDiv.innerHTML = `
                     <div>
-                    <b>PrusaSlicer: </b>${decodeURIComponent('%1%')}
+        <b>勤奋PPS系统: </b>${decodeURIComponent('%1%')}
                     <br>${decodeURIComponent('%2%')}
                     </div>
                 `;

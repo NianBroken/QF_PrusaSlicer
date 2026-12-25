@@ -4,14 +4,14 @@
 
 | 位置 | 资源与引用 |
 | --- | --- |
-| 项目说明页 | README 加载 `PrusaSlicer.png` |
-| Windows 程序、任务栏、标题栏 | 两个 RC 模板分别嵌入 `PrusaSlicer.ico` 和 `PrusaSlicer-gcodeviewer.ico`。主窗口从对应的程序文件读取图标 |
+| 项目说明页 | README 加载 `QinfenPPS.png` |
+| Windows 程序、任务栏、标题栏 | 两个 RC 模板分别嵌入 `QinfenPPS.ico` 和 `QinfenPPS-gcodeviewer.ico`。主窗口从对应的程序文件读取图标 |
 | Windows 文件关联 | Windows 文件类型的 `DefaultIcon` 引用对应程序的内嵌图标 |
 | Windows 安装包、卸载器、快捷方式和应用列表 | NSIS 模板引用主程序 ICO 和安装页面位图。快捷方式和应用列表引用安装后的程序 |
 | 启动画面 | 主程序和查看器分别加载 `splashscreen.jpg` 和 `splashscreen-gcodepreview.jpg`，状态和版本文字显示在相邻区域 |
-| 顶栏、键盘快捷键、关于、系统信息和提示窗口 | 根据应用模式加载 `PrusaSlicer.svg` 或 `PrusaSlicer-gcodeviewer.svg`。PNG 用于直接读取位图的界面 |
-| 首次配置向导 | `PrusaSlicer_192px_transparent.png` |
-| macOS 应用、程序坞和文档 | 应用属性清单读取 `PrusaSlicer.icns`、`stl.icns`、`gcode.icns` 和 `bgcode.icns`。程序坞按模式加载带 `-mac_128px` 后缀的 PNG |
+| 顶栏、键盘快捷键、关于、系统信息和提示窗口 | 根据应用模式加载 `QinfenPPS.svg` 或 `QinfenPPS-gcodeviewer.svg`。PNG 用于直接读取位图的界面 |
+| 首次配置向导 | `QinfenPPS_192px_transparent.png` |
+| macOS 应用、程序坞和文档 | 应用属性清单读取 `QinfenPPS.icns`、`stl.icns`、`gcode.icns` 和 `bgcode.icns`。程序坞按模式加载带 `-mac_128px` 后缀的 PNG |
 | Linux 应用启动器、窗口和桌面集成 | 桌面文件使用两个现有图标标识。安装规则与桌面集成分别使用匹配的 PNG |
 
 打印机预设的型号图片和构建板纹理用于识别设备。Prusa Connect、Printables 和其他集成中的标识用于识别对应服务。版权和许可文本记录上游作者及依赖来源。
@@ -36,4 +36,4 @@ pwsh -File build-utils/package_windows.ps1 `
   -OutputDirectory $outputDirectory
 ```
 
-每次打包生成独立输出目录，包含安装包、暂存文件 SHA-256 清单、安装包完整性核验日志和校验值。安装程序的默认位置为系统的 `Program Files\QF_PrusaSlicer`。重装前通过 Windows 应用设置卸载现有版本。
+每次打包生成独立输出目录，包含安装包、暂存文件 SHA-256 清单、安装包完整性核验日志和校验值。安装程序的默认位置为系统的 `Program Files\勤奋PPS系统`。重装前通过 Windows 应用设置卸载现有版本。

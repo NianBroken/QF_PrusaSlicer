@@ -111,7 +111,7 @@ void MsgDialog::apply_style(long style)
 
     std::string icon_name = style & wxICON_WARNING        ? "exclamation" :
                             style & wxICON_INFORMATION    ? "info"        :
-                            style & wxICON_QUESTION       ? "question"    : "PrusaSlicer";
+                            style & wxICON_QUESTION       ? "question"    : wxGetApp().logo_name();
     logo->SetBitmap(*get_bmp_bundle(icon_name, 64));
 }
 
@@ -236,16 +236,16 @@ void ErrorDialog::create(const HtmlContent& content, int icon_width)
 }
 
 ErrorDialog::ErrorDialog(wxWindow *parent, const wxString &msg, bool monospaced_font)
-    : MsgDialog(parent, wxString::Format(_L("%s error"), SLIC3R_APP_NAME), 
-                        wxString::Format(_L("%s has encountered an error"), SLIC3R_APP_NAME), wxOK)
+    : MsgDialog(parent, wxString::Format(_L("%s error"), SLIC3R_APP_WNAME),
+                        wxString::Format(_L("%s has encountered an error"), SLIC3R_APP_WNAME), wxOK)
     , m_content(HtmlContent{ msg, monospaced_font, true })
 {
     create(m_content, monospaced_font ? 48 : 84);
 }
 
 ErrorDialog::ErrorDialog(wxWindow *parent, const wxString &msg, const t_link_clicked& on_link_clicked)
-    : MsgDialog(parent, wxString::Format(_L("%s error"), SLIC3R_APP_NAME), 
-                        wxString::Format(_L("%s has encountered an error"), SLIC3R_APP_NAME), wxOK)
+    : MsgDialog(parent, wxString::Format(_L("%s error"), SLIC3R_APP_WNAME),
+                        wxString::Format(_L("%s has encountered an error"), SLIC3R_APP_WNAME), wxOK)
     , m_content(HtmlContent{ msg, false, true, on_link_clicked })
 {
     create(m_content, 84);
@@ -267,8 +267,8 @@ WarningDialog::WarningDialog(wxWindow *parent,
                              const wxString& message,
                              const wxString& caption/* = wxEmptyString*/,
                              long style/* = wxOK*/)
-    : MsgDialog(parent, caption.IsEmpty() ? wxString::Format(_L("%s warning"), SLIC3R_APP_NAME) : caption, 
-                        wxString::Format(_L("%s has a warning")+":", SLIC3R_APP_NAME), style)
+    : MsgDialog(parent, caption.IsEmpty() ? wxString::Format(_L("%s warning"), SLIC3R_APP_WNAME) : caption,
+                        wxString::Format(_L("%s has a warning")+":", SLIC3R_APP_WNAME), style)
 {
     add_msg_content(this, content_sizer, HtmlContent{ message });
     finalize();
@@ -281,7 +281,7 @@ MessageDialog::MessageDialog(wxWindow* parent,
     const wxString& message,
     const wxString& caption/* = wxEmptyString*/,
     long style/* = wxOK*/)
-    : MsgDialog(parent, caption.IsEmpty() ? wxString::Format(_L("%s info"), SLIC3R_APP_NAME) : caption, wxEmptyString, style)
+    : MsgDialog(parent, caption.IsEmpty() ? wxString::Format(_L("%s info"), SLIC3R_APP_WNAME) : caption, wxEmptyString, style)
 {
     add_msg_content(this, content_sizer, HtmlContent{ get_wraped_wxString(message) });
     finalize();
@@ -299,7 +299,7 @@ RichMessageDialogBase::RichMessageDialogBase(wxWindow* parent,
 {}
 
 RichMessageDialogBase::RichMessageDialogBase(wxWindow* parent, const HtmlContent& content, const wxString& caption, long style)
-    : MsgDialog(parent, caption.IsEmpty() ? wxString::Format(_L("%s info"), SLIC3R_APP_NAME) : caption, wxEmptyString, style)
+    : MsgDialog(parent, caption.IsEmpty() ? wxString::Format(_L("%s info"), SLIC3R_APP_WNAME) : caption, wxEmptyString, style)
 {
     m_content = content; // We need a copy for the on_link_clicked lambda.
     add_msg_content(this, content_sizer, m_content);
@@ -336,7 +336,7 @@ int RichMessageDialogBase::ShowModal()
 // InfoDialog
 
 InfoDialog::InfoDialog(wxWindow* parent, const wxString &title, const wxString& msg, bool is_marked_msg/* = false*/, long style/* = wxOK | wxICON_INFORMATION*/)
-	: MsgDialog(parent, wxString::Format(_L("%s information"), SLIC3R_APP_NAME), title, style)
+	: MsgDialog(parent, wxString::Format(_L("%s information"), SLIC3R_APP_WNAME), title, style)
 	, msg(msg)
 {
     add_msg_content(this, content_sizer, HtmlContent{ msg, false, is_marked_msg });

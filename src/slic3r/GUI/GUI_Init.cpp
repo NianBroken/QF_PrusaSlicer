@@ -17,6 +17,8 @@
 #include "slic3r/GUI/Plater.hpp"
 #include "slic3r/GUI/I18N.hpp"
 
+#include <string>
+#include <vector>
 
 // To show a message box if GUI initialization ends up with an exception thrown.
 #include <wx/msgdlg.h>
@@ -40,9 +42,9 @@ const std::vector<std::pair<int, int>> OpenGLVersions::core    = { {3,2}, {3,3},
 int GUI_Run(GUI_InitParams &params)
 {
 #if __APPLE__
-    // On OSX, we use boost::process::spawn() to launch new instances of PrusaSlicer from another PrusaSlicer.
-    // boost::process::spawn() sets SIGCHLD to SIGIGN for the child process, thus if a child PrusaSlicer spawns another
-    // subprocess and the subrocess dies, the child PrusaSlicer will not receive information on end of subprocess
+    // On OSX, we use boost::process::spawn() to run new instances of this application.
+    // boost::process::spawn() sets SIGCHLD to SIGIGN for the child process, thus if a child process spawns another
+    // subprocess and the subrocess dies, that child process will not receive information on end of subprocess
     // (posix waitpid() call will always fail).
     // https://jmmv.dev/2008/10/boostprocess-and-sigchld.html
     // The child instance of PrusaSlicer has to reset SIGCHLD to its default, so that posix waitpid() and similar continue to work.
@@ -68,13 +70,29 @@ int GUI_Run(GUI_InitParams &params)
 
         GUI::GUI_App::SetInstance(gui);
         gui->init_params = &params;
+#ifdef _WIN32
+        // The Windows entry point supplies UTF-8. Pass wide arguments to wxWidgets to preserve file paths.
+        int argc = params.argc;
+        std::vector<std::wstring> arguments;
+        arguments.reserve(argc);
+        for (int i = 0; i < argc; ++i)
+            arguments.emplace_back(boost::nowide::widen(params.argv[i]));
+
+        std::vector<wchar_t*> argv;
+        argv.reserve(arguments.size() + 1);
+        for (auto &argument : arguments)
+            argv.emplace_back(argument.data());
+        argv.emplace_back(nullptr);
+        return wxEntry(argc, argv.data());
+#else
         return wxEntry(params.argc, params.argv);
+#endif
     } catch (const Slic3r::Exception &ex) {
         boost::nowide::cerr << ex.what() << std::endl;
-        wxMessageBox(boost::nowide::widen(ex.what()), _L("PrusaSlicer GUI initialization failed"), wxICON_STOP);
+        wxMessageBox(boost::nowide::widen(ex.what()), _L("勤奋PPS系统 GUI initialization failed"), wxICON_STOP);
     } catch (const std::exception &ex) {
-        boost::nowide::cerr << "PrusaSlicer GUI initialization failed: " << ex.what() << std::endl;
-        wxMessageBox(format_wxstr(_L("Fatal error, exception catched: %1%"), ex.what()), _L("PrusaSlicer GUI initialization failed"), wxICON_STOP);
+        boost::nowide::cerr << "勤奋PPS系统 GUI initialization failed: " << ex.what() << std::endl;
+        wxMessageBox(format_wxstr(_L("Fatal error, exception catched: %1%"), ex.what()), _L("勤奋PPS系统 GUI initialization failed"), wxICON_STOP);
     }
 
     // error

@@ -129,7 +129,7 @@ namespace instance_check_internal
 			return true;
 		std::wstring classNameString(className);
 		std::wstring wndTextString(wndText);
-		if (wndTextString.find(L"PrusaSlicer") != std::wstring::npos && classNameString == L"wxWindowNR") {
+		if (wndTextString.find(SLIC3R_APP_WNAME) != std::wstring::npos && classNameString == L"wxWindowNR") {
 			//check if other instances has same instance hash
 			//if not it is not same version(binary) as this version 
 			HANDLE   handle = GetProp(hwnd, L"Instance_Hash_Minor");
@@ -195,7 +195,7 @@ namespace instance_check_internal
 			return true;
 		std::wstring classNameString(className);
 		std::wstring wndTextString(wndText);
-		if (wndTextString.find(L"PrusaSlicer") != std::wstring::npos && classNameString == L"wxWindowNR") {
+		if (wndTextString.find(SLIC3R_APP_WNAME) != std::wstring::npos && classNameString == L"wxWindowNR") {
 			//check if other instances has same instance hash
 			//if not it is not same version(binary) as this version 
 			HANDLE   handle = GetProp(hwnd, L"Instance_Hash_Minor");
@@ -400,8 +400,8 @@ namespace instance_check_internal
 		dbus_uint32_t 	serial = 0;
 		const char* sigval = message_text.c_str();
 		std::string   	method_name = "Message";
-		//std::string		interface_name = "com.prusa3d.prusaslicer.MulticastListener.Object" + reciever_id;
-		//std::string		object_name = "/com/prusa3d/prusaslicer/MulticastListener/Object" + reciever_id;
+		//std::string		interface_name = "io.github.nianbroken.QinfenPPS.MulticastListener.Object" + reciever_id;
+		//std::string		object_name = "/io/github/nianbroken/QinfenPPS/MulticastListener/Object" + reciever_id;
 		std::string		object_name = "/" + interface_name;
 		std::replace(object_name.begin(), object_name.end(), '.', '/');
 
@@ -454,7 +454,7 @@ namespace instance_check_internal
 	static void multicast_message_inner(const std::string &message_text)
 	{
 		BOOST_LOG_TRIVIAL(debug) << __FUNCTION__;
-		std::string pattern = R"(com\.prusa3d\.prusaslicer\.MulticastListener\.Object\d+)";
+		std::string pattern = R"(io\.github\.nianbroken\.QinfenPPS\.MulticastListener\.Object\d+)";
 		std::vector<std::string> instances;
 		std::string my_pid = std::to_string(get_current_pid());
 
@@ -489,11 +489,11 @@ namespace instance_check_internal
 			DBusError 		err;
 			dbus_uint32_t 	serial = 0;
 			const char* sigval = message_text.c_str();
-			//std::string		interface_name = "com.prusa3d.prusaslicer.InstanceCheck";
-			std::string		interface_name = "com.prusa3d.prusaslicer.InstanceCheck.Object" + version;
+			//std::string		interface_name = "io.github.nianbroken.QinfenPPS.InstanceCheck";
+			std::string		interface_name = "io.github.nianbroken.QinfenPPS.InstanceCheck.Object" + version;
 			std::string   	method_name = "AnotherInstance";
-			//std::string		object_name = "/com/prusa3d/prusaslicer/InstanceCheck";
-			std::string		object_name = "/com/prusa3d/prusaslicer/InstanceCheck/Object" + version;
+			//std::string		object_name = "/io/github/nianbroken/QinfenPPS/InstanceCheck";
+			std::string		object_name = "/io/github/nianbroken/QinfenPPS/InstanceCheck/Object" + version;
 
 
 			// initialise the error value
@@ -875,7 +875,7 @@ namespace InstanceCheckMessageHandlerDBusInternal
 	        "       <arg name=\"data\" direction=\"out\" type=\"s\" />"
 	        "     </method>"
 	        "   </interface>"
-	        "   <interface name=\"com.prusa3d.prusaslicer.InstanceCheck\">"
+	        "   <interface name=\"io.github.nianbroken.QinfenPPS.InstanceCheck\">"
 	        "     <method name=\"AnotherInstance\">"
 	        "       <arg name=\"data\" direction=\"in\" type=\"s\" />"
 	        "     </method>"
@@ -917,7 +917,7 @@ namespace InstanceCheckMessageHandlerDBusInternal
 	{
 		const char* interface_name = dbus_message_get_interface(message);
 	    const char* member_name    = dbus_message_get_member(message);
-	    std::string our_interface  = "com.prusa3d.prusaslicer.InstanceCheck.Object" + wxGetApp().get_instance_hash_string();
+	    std::string our_interface  = "io.github.nianbroken.QinfenPPS.InstanceCheck.Object" + wxGetApp().get_instance_hash_string();
 	    BOOST_LOG_TRIVIAL(trace) << "DBus message received: interface: " << interface_name << ", member: " << member_name;
 	    if (0 == strcmp("org.freedesktop.DBus.Introspectable", interface_name) && 0 == strcmp("Introspect", member_name)) {		
 	        InstanceCheckMessageHandlerDBusInternal::respond_to_introspect(connection, message);
@@ -941,8 +941,8 @@ void OtherInstanceMessageHandler::listen_instance_check()
     DBusObjectPathVTable vtable;
     std::string 		 instance_hash  = wxGetApp().get_instance_hash_string();
     BOOST_LOG_TRIVIAL(debug) << __FUNCTION__ << " " << instance_hash;
-	std::string			 interface_name = "com.prusa3d.prusaslicer.InstanceCheck.Object" + instance_hash;
-    std::string			 object_name 	= "/com/prusa3d/prusaslicer/InstanceCheck/Object" + instance_hash;
+	std::string			 interface_name = "io.github.nianbroken.QinfenPPS.InstanceCheck.Object" + instance_hash;
+    std::string			 object_name 	= "/io/github/nianbroken/QinfenPPS/InstanceCheck/Object" + instance_hash;
 
     //BOOST_LOG_TRIVIAL(debug) << "init dbus listen " << interface_name << " " << object_name;
     dbus_error_init(&err);
@@ -970,7 +970,7 @@ void OtherInstanceMessageHandler::listen_instance_check()
 	    return;
 	}
 	if (DBUS_REQUEST_NAME_REPLY_PRIMARY_OWNER != name_req_val) {
-		BOOST_LOG_TRIVIAL(error) << "Not primary owner of DBus name - probably another PrusaSlicer instance is running.";
+		BOOST_LOG_TRIVIAL(error) << "Not primary owner of DBus name - probably another 勤奋PPS系统 instance is running.";
 	    BOOST_LOG_TRIVIAL(error) << "Dbus Messages listening terminating.";
 	    dbus_connection_unref(conn);
 	    return;
@@ -1030,7 +1030,7 @@ namespace MulticastMessageHandlerDBusInternal
 	        "       <arg name=\"data\" direction=\"out\" type=\"s\" />"
 	        "     </method>"
 	        "   </interface>"
-	        "   <interface name=\"com.prusa3d.prusaslicer.MulticastListener\">"
+	        "   <interface name=\"io.github.nianbroken.QinfenPPS.MulticastListener\">"
 	        "     <method name=\"Message\">"
 	        "       <arg name=\"data\" direction=\"in\" type=\"s\" />"
 	        "     </method>"
@@ -1069,7 +1069,7 @@ namespace MulticastMessageHandlerDBusInternal
 	{
 		const char* interface_name = dbus_message_get_interface(message);
 	    const char* member_name    = dbus_message_get_member(message);
-	    std::string our_interface  = "com.prusa3d.prusaslicer.MulticastListener.Object" + std::to_string(get_current_pid());
+	    std::string our_interface  = "io.github.nianbroken.QinfenPPS.MulticastListener.Object" + std::to_string(get_current_pid());
 	    BOOST_LOG_TRIVIAL(debug) << "DBus message received: interface: " << interface_name << ", member: " << member_name;
 	    if (0 == strcmp("org.freedesktop.DBus.Introspectable", interface_name) && 0 == strcmp("Introspect", member_name)) {		
 	        MulticastMessageHandlerDBusInternal::respond_to_introspect(connection, message);
@@ -1092,8 +1092,8 @@ void OtherInstanceMessageHandler::listen_multicast()
     int 				 name_req_val;
     DBusObjectPathVTable vtable;
     std::string 		 pid  = std::to_string(get_current_pid());
-	std::string			 interface_name = "com.prusa3d.prusaslicer.MulticastListener.Object" + pid;
-    std::string			 object_name 	= "/com/prusa3d/prusaslicer/MulticastListener/Object" + pid;
+	std::string			 interface_name = "io.github.nianbroken.QinfenPPS.MulticastListener.Object" + pid;
+    std::string			 object_name 	= "/io/github/nianbroken/QinfenPPS/MulticastListener/Object" + pid;
 
     BOOST_LOG_TRIVIAL(debug) << __FUNCTION__ << " " << interface_name;
     dbus_error_init(&err);
@@ -1121,7 +1121,7 @@ void OtherInstanceMessageHandler::listen_multicast()
 	    return;
 	}
 	if (DBUS_REQUEST_NAME_REPLY_PRIMARY_OWNER != name_req_val) {
-		BOOST_LOG_TRIVIAL(error) << "listen_multicast: Not primary owner of DBus name - probably another PrusaSlicer instance is running.";
+		BOOST_LOG_TRIVIAL(error) << "listen_multicast: Not primary owner of DBus name - probably another 勤奋PPS系统 instance is running.";
 	    BOOST_LOG_TRIVIAL(error) << "listen_multicast: Dbus Messages listening terminating.";
 	    dbus_connection_unref(conn);
 	    return;

@@ -1,4 +1,5 @@
 #include "Mouse3DController.hpp"
+#include "libslic3r/libslic3r.h"
 
 #include <stdint.h>
 #include <dlfcn.h>
@@ -199,12 +200,10 @@ void Mouse3DController::init()
       InstallConnexionHandlers(DeviceEvent, DeviceAdded, DeviceRemoved);
 
     if (! error) {
-      // Registration is done either by 4letter constant (CFBundleSignature - obsolete
-      //and we dont have that) or Executable name in pascal string(first byte is string lenght).
-      //If no packets are recieved the name might be different - check cmake. If debugging try commenting
-      // set_target_properties(PrusaSlicer PROPERTIES OUTPUT_NAME "prusa-slicer")
+      // The driver expects the executable name as a Pascal string, starting with its byte length.
+      const std::string client_name = std::string(1, static_cast<char>(sizeof(SLIC3R_APP_KEY) - 1)) + SLIC3R_APP_KEY;
       clientID = RegisterConnexionClient(
-          0, "\013PrusaSlicer", kConnexionClientModeTakeOver, kConnexionMaskAxis);
+          0, client_name.c_str(), kConnexionClientModeTakeOver, kConnexionMaskAxis);
         BOOST_LOG_TRIVIAL(info) << "3dx mac handler registered";
     }
   }

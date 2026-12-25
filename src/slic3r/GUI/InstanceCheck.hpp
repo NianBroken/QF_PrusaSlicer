@@ -92,7 +92,7 @@ private:
 	//and sends them to plater via LoadFromOtherInstanceEvent
 	//security of messages: from message all existing paths are proccesed to load model 
 	//						win32 - anybody who has hwnd can send message.
-	//						mac - anybody who posts notification with name:@"OtherPrusaSlicerTerminating"
+	//						mac - anybody who posts notification with name:@"OtherQinfenPPSTerminating"
 	//						linux - instrospectable on dbus
     void    handle_message_type_cli(const std::string& data);
     // Passes information to UI to perform store read

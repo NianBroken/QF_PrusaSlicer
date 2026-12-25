@@ -15,11 +15,7 @@ $build = (Get-Item -LiteralPath $BuildDirectory).FullName
 $dependencies = (Get-Item -LiteralPath $DependencyDirectory).FullName
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 $x86Programs = [Environment]::GetFolderPath('ProgramFilesX86')
-$appKey = 'QF_PrusaSlicer'
-$brand = 'OLEYA'
 $release = Join-Path $build 'src/Release'
-$runtimeFiles = @('PrusaSlicer.dll', 'prusa-slicer.exe', 'prusa-slicer-console.exe', 'prusa-gcodeviewer.exe',
-    'WebView2Loader.dll', 'libgmp-10.dll', 'libmpfr-4.dll', 'OCCTWrapper.dll')
 $noticeName = '^(LICENSE|LICENCE|COPYING|COPYRIGHT|NOTICE|AUTHORS)([-_.].*)?$|\.COPYING(\.LESSER)?$'
 
 function Invoke-PackageTool {
@@ -50,14 +46,30 @@ function Escape-NsisPath {
 
 $versionFile = Get-Content -LiteralPath (Join-Path $workspace 'version.inc') -Raw -Encoding UTF8
 $app = Get-VersionSetting 'SLIC3R_APP_NAME'
+$appKey = Get-VersionSetting 'SLIC3R_APP_KEY'
+$englishName = Get-VersionSetting 'SLIC3R_APP_ENGLISH_NAME'
+$chineseName = Get-VersionSetting 'SLIC3R_APP_CHINESE_NAME'
+$manufacturer = Get-VersionSetting 'SLIC3R_MANUFACTURER_NAME'
+$viewer = Get-VersionSetting 'SLIC3R_VIEWER_NAME'
+$editorExe = (Get-VersionSetting 'SLIC3R_WIN_EDITOR') + '.exe'
+$consoleExe = (Get-VersionSetting 'SLIC3R_WIN_CONSOLE') + '.exe'
+$viewerExe = (Get-VersionSetting 'SLIC3R_WIN_VIEWER') + '.exe'
+$engine = "$appKey.dll"
+$runtimeFiles = @($engine, $editorExe, $consoleExe, $viewerExe,
+    'WebView2Loader.dll', 'libgmp-10.dll', 'libmpfr-4.dll', 'OCCTWrapper.dll')
 $version = Get-VersionSetting 'SLIC3R_VERSION'
 $fileVersion = Get-VersionSetting 'SLIC3R_RC_VERSION_DOTS'
 $commit = & git -C $workspace rev-parse HEAD
 if ($LASTEXITCODE -ne 0 -or $commit -notmatch '^[a-f0-9]{40}$') { throw '无法读取当前源码提交' }
-$moduleHash = (Get-FileHash -LiteralPath (Join-Path $release 'PrusaSlicer.dll')).Hash
+$cache = Get-Content -LiteralPath (Join-Path $build 'CMakeCache.txt') -Encoding UTF8
+$sourceEntry = $cache | Where-Object { $_ -like 'CMAKE_HOME_DIRECTORY:INTERNAL=*' } | Select-Object -First 1
+if (-not $sourceEntry) { throw '构建缓存缺少源码目录' }
+$buildSource = Get-Item -LiteralPath ($sourceEntry -split '=', 2)[1]
+$resolvedBuildSource = if ($buildSource.LinkType) { $buildSource.ResolveLinkTarget($true).FullName } else { $buildSource.FullName }
+if ([IO.Path]::GetFullPath($resolvedBuildSource) -ne $workspace) { throw '构建缓存指向其他源码目录' }
+$moduleHash = (Get-FileHash -LiteralPath (Join-Path $release $engine)).Hash
 $buildId = $commit.Substring(0, 12) + '-' + $moduleHash.Substring(0, 8).ToLowerInvariant()
-$label = "$app $brand"
-$packageName = "$app-$version-$brand-$buildId-x64-setup.exe"
+$packageName = "$app-$version-$buildId-x64-setup.exe"
 
 if (-not $Nsis) {
     $command = Get-Command makensis.exe -ErrorAction SilentlyContinue
@@ -94,6 +106,17 @@ $removeDirs = Join-Path $work 'remove-directories.nsh'
 $template = Join-Path $workspace 'src/platform/msw/BrandInstaller.nsi'
 $generator = Join-Path $PSScriptRoot 'generate_brand_assets.py'
 [IO.Directory]::CreateDirectory($work) | Out-Null
+$sourceFiles = @(& git -C $workspace -c core.quotepath=false ls-files --cached --others --exclude-standard)
+if ($LASTEXITCODE -ne 0) { throw '无法读取源码文件列表' }
+$sourceManifestPath = Join-Path $work 'source-manifest.json'
+$sourceManifest = foreach ($relative in $sourceFiles | Sort-Object -Unique) {
+    $file = Join-Path $workspace $relative
+    if (Test-Path -LiteralPath $file -PathType Leaf) {
+        [pscustomobject]@{ Path = $relative; SHA256 = (Get-FileHash -LiteralPath $file).Hash }
+    }
+}
+$sourceManifest | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $sourceManifestPath -Encoding UTF8
+$sourceHash = (Get-FileHash -LiteralPath $sourceManifestPath).Hash
 Invoke-PackageTool $python @('-X', 'utf8', $generator, '--check') (Join-Path $work 'brand-assets.log')
 Invoke-PackageTool $python @('-X', 'utf8', $generator, '--installer-art', $art) (Join-Path $work 'installer-art.log')
 Invoke-PackageTool $cmake @('--install', $build, '--config', 'Release', '--prefix', $stage) (Join-Path $work 'stage.log')
@@ -150,7 +173,8 @@ $imports = foreach ($binary in Get-ChildItem -LiteralPath $stage -File -Recurse 
 }
 $imports | Set-Content -LiteralPath (Join-Path $work 'runtime-imports.txt') -Encoding UTF8
 
-@("$label $version", "Source commit: $commit", "MSVC: $msvcVersion", 'Application license: LICENSE.txt',
+@("$app $version", $englishName, $chineseName, "Source commit: $commit", "Source manifest SHA-256: $sourceHash",
+    "MSVC: $msvcVersion", 'Application license: LICENSE.txt',
     'Third-party notices: Third-party licenses') | Set-Content -LiteralPath (Join-Path $stage 'Local build provenance.txt') -Encoding UTF8
 $entries = @(Get-ChildItem -LiteralPath $stage -Recurse -Force)
 if ($entries | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }) { throw '暂存目录含有重解析点' }
@@ -190,7 +214,9 @@ $installLines | Set-Content -LiteralPath $installList -Encoding utf8BOM
 $removeLines | Set-Content -LiteralPath $removeList -Encoding utf8BOM
 $directoryLines | Set-Content -LiteralPath $removeDirs -Encoding utf8BOM
 $defines = @{
-    APP_KEY = $appKey; APP_LABEL = $label; APP_VERSION = $version; FILE_VERSION = $fileVersion; BUILD_ID = $buildId
+    APP_KEY = $appKey; APP_LABEL = $app; VIEWER_LABEL = $viewer; EDITOR_EXE = $editorExe; VIEWER_EXE = $viewerExe
+    APP_VERSION = $version; FILE_VERSION = $fileVersion; BUILD_ID = $buildId; APP_ENGLISH_NAME = $englishName
+    MANUFACTURER = $manufacturer
     SETUP = $setup; STAGE = $stage; ART = $art; INSTALL_LIST = $installList; REMOVE_LIST = $removeList; REMOVE_DIRS = $removeDirs
 }
 $nsisArgs = @('/V3', '/WX', '/INPUTCHARSET', 'UTF8', '/OUTPUTCHARSET', 'UTF8') +
@@ -204,7 +230,14 @@ $result = [pscustomobject]@{
     Bytes = (Get-Item -LiteralPath $setup).Length
     FileVersion = (Get-Item -LiteralPath $setup).VersionInfo.FileVersion
     SourceCommit = $commit
-    InstallDirectory = Join-Path ([Environment]::GetFolderPath('ProgramFiles')) $appKey
+    SourceManifestSHA256 = $sourceHash
+    AppName = $app
+    AppKey = $appKey
+    ViewerName = $viewer
+    EditorExecutable = $editorExe
+    ConsoleExecutable = $consoleExe
+    ViewerExecutable = $viewerExe
+    InstallDirectory = Join-Path ([Environment]::GetFolderPath('ProgramFiles')) $app
     PayloadFiles = $manifest.Count
 }
 $result | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $work 'package-result.json') -Encoding UTF8

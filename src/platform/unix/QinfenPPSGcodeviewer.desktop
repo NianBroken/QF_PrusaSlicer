@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=勤奋PPS系统 G-code 查看器
+Exec=qinfen-pps --gcodeviewer %F
+Icon=QinfenPPS-gcodeviewer
+Terminal=false
+Type=Application
+MimeType=text/x.gcode;
+Categories=Graphics;3DGraphics;
+Keywords=3D;Printing;Slicer;

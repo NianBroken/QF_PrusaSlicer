@@ -37,14 +37,14 @@ public:
 };
 
 // returns true if the given value is set/modified into Windows registry
-static bool set_into_win_registry(HKEY hkeyHive, const wchar_t* pszVar, const wchar_t* pszValue)
+static bool set_into_win_registry(HKEY hkeyHive, const wchar_t* pszVar, const wchar_t* pszValue, const wchar_t* value_name = nullptr)
 {
     // see as reference: https://stackoverflow.com/questions/20245262/c-program-needs-an-file-association
     wchar_t szValueCurrent[1000];
     DWORD dwType;
     DWORD dwSize = sizeof(szValueCurrent);
 
-    LSTATUS iRC = ::RegGetValueW(hkeyHive, pszVar, nullptr, RRF_RT_ANY, &dwType, szValueCurrent, &dwSize);
+    LSTATUS iRC = ::RegGetValueW(hkeyHive, pszVar, value_name, RRF_RT_ANY, &dwType, szValueCurrent, &dwSize);
 
     const bool bDidntExist = iRC == ERROR_FILE_NOT_FOUND;
 
@@ -63,16 +63,15 @@ static bool set_into_win_registry(HKEY hkeyHive, const wchar_t* pszVar, const wc
     }
 
     DWORD dwDisposition;
-    HKEY hkey;
+    HKEY hkey = nullptr;
     iRC = ::RegCreateKeyExW(hkeyHive, pszVar, 0, 0, 0, KEY_ALL_ACCESS, nullptr, &hkey, &dwDisposition);
     bool ret = false;
     if (iRC == ERROR_SUCCESS) {
-        iRC = ::RegSetValueExW(hkey, L"", 0, REG_SZ, (BYTE*)pszValue, (::wcslen(pszValue) + 1) * sizeof(wchar_t));
-        if (iRC == ERROR_SUCCESS)
-            ret = true;
+        iRC = ::RegSetValueExW(hkey, value_name, 0, REG_SZ, (BYTE*)pszValue, (::wcslen(pszValue) + 1) * sizeof(wchar_t));
+        ret = iRC == ERROR_SUCCESS;
+        RegCloseKey(hkey);
     }
 
-    RegCloseKey(hkey);
     return ret;
 }
 
@@ -468,7 +467,7 @@ void associate_file_type(const std::wstring& extension, const std::wstring& prog
 {
     assert(!extension.empty() && extension.front() == L'.');
 
-    const std::wstring reg_extension       = L"SOFTWARE\\Classes\\" + extension;
+    const std::wstring reg_open_with       = L"SOFTWARE\\Classes\\" + extension + L"\\OpenWithProgids";
     const std::wstring reg_prog_id         = L"SOFTWARE\\Classes\\" + prog_id;
     const std::wstring reg_prog_id_command = reg_prog_id + L"\\Shell\\Open\\Command";
     const std::wstring reg_prog_id_icon    = reg_prog_id + L"\\DefaultIcon";
@@ -482,10 +481,10 @@ void associate_file_type(const std::wstring& extension, const std::wstring& prog
     const std::wstring prog_icon = quoted_app_path + L",0";
 
     bool modified = false;
-    modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_extension.c_str(), prog_id.c_str());
     modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id.c_str(), prog_desc.c_str());
     modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id_icon.c_str(), prog_icon.c_str());
     modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id_command.c_str(), prog_command.c_str());
+    modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_open_with.c_str(), L"", prog_id.c_str());
     if (set_as_default)
         modified |= set_as_default_per_file_type(extension, prog_id);
 

@@ -1,7 +1,7 @@
 
-# Building PrusaSlicer on macOS
+# Building 勤奋PPS系统 on macOS
 
-To build PrusaSlicer on macOS, you will need Xcode, which is available through Apple's App Store. In addition, you will need couple of other tools, all of which are available through [brew](https://brew.sh/): use
+To build 勤奋PPS系统 on macOS, you will need Xcode, which is available through Apple's App Store. In addition, you will need couple of other tools, all of which are available through [brew](https://brew.sh/): use
 
 ```
 brew update
@@ -15,8 +15,8 @@ It may help to skim over this document's [Troubleshooting](#troubleshooting)](#t
 
 ### Dependencies
 
-PrusaSlicer comes with a set of CMake scripts to build its dependencies, it lives in the `deps` directory.
-Open a terminal window and navigate to the PrusaSlicer sources directory.
+勤奋PPS系统 comes with a set of CMake scripts to build its dependencies, it lives in the `deps` directory.
+Open a terminal window and navigate to the 勤奋PPS系统 sources directory.
 Use the following commands to build the dependencies:
 
     cd deps
@@ -33,10 +33,10 @@ You can also customize the bundle output path using the `-DDESTDIR=<some path>` 
 
 
 
-### Building PrusaSlicer
+### Building 勤奋PPS系统
 
-If dependencies are built without errors, you can proceed to build PrusaSlicer itself.
-Go back to top level PrusaSlicer sources directory and use these commands:
+If dependencies are built without errors, you can proceed to build 勤奋PPS系统 itself.
+Go back to top level 勤奋PPS系统 sources directory and use these commands:
 
     mkdir build
     cd build
@@ -45,7 +45,7 @@ Go back to top level PrusaSlicer sources directory and use these commands:
 The `CMAKE_PREFIX_PATH` is the path to the dependencies bundle but with `/usr/local` appended - if you set a custom path
 using the `DESTDIR` option, you will need to change this accordingly. **Warning:** the `CMAKE_PREFIX_PATH` needs to be an absolute path.
 
-The CMake command above prepares PrusaSlicer for building from the command line.
+The CMake command above prepares 勤奋PPS系统 for building from the command line.
 To start the build, use
 
     make -jN
@@ -56,7 +56,7 @@ Alternatively, if you would like to use Xcode GUI, modify the `cmake` command to
 
     cmake .. -GXcode -DCMAKE_PREFIX_PATH="$PWD/../deps/build/destdir/usr/local"
 
-and then open the `PrusaSlicer.xcodeproj` file.
+and then open the `QinfenPPS.xcodeproj` file.
 This should open up Xcode where you can perform build using the GUI or perform other tasks.
 
 ### Running Unit Tests
@@ -83,7 +83,7 @@ Any of these unit tests can be run directly e.g.
 
 ### Note on macOS SDKs
 
-By default PrusaSlicer builds against whichever SDK is the default on the current system.
+By default 勤奋PPS系统 builds against whichever SDK is the default on the current system.
 
 This can be customized. The `CMAKE_OSX_SYSROOT` option sets the path to the SDK directory location
 and the `CMAKE_OSX_DEPLOYMENT_TARGET` option sets the target OS X system version (eg. `10.14` or similar).
@@ -92,7 +92,7 @@ In case you set both, the two settings need to agree with each other. (Building 
 is currently unsupported because some of the dependencies don't support this, most notably wxWidgets.)
 
 Please note that the `CMAKE_OSX_DEPLOYMENT_TARGET` and `CMAKE_OSX_SYSROOT` options need to be set the same
-on both the dependencies bundle as well as PrusaSlicer itself.
+on both the dependencies bundle as well as 勤奋PPS系统 itself.
 
 Official macOS PrusaSlicer builds are currently (as of PrusaSlicer 2.5) built against SDK 10.12 to ensure compatibility with older systems.
 
@@ -107,7 +107,7 @@ To remove the limitation, simply delete the key `MinimumSDKVersion` from that fi
 
 ### `CMath::CMath` target not found
 
-At the moment (20.2.2024) PrusaSlicer cannot be built with CMake 3.28+. Use [CMake 3.27](https://github.com/Kitware/CMake/releases/tag/v3.27.9) instead. 
+The upstream macOS build notes recorded a compatibility issue with CMake 3.28 in February 2024. See [CMake 3.27](https://github.com/Kitware/CMake/releases/tag/v3.27.9).
 If you install the CMake application from [universal DMG](https://github.com/Kitware/CMake/releases/download/v3.27.9/cmake-3.27.9-macos-universal.dmg), you can invoke the CMake like this:
 
 ```
@@ -148,8 +148,8 @@ Works on a fresh installation of macOS Sequoia 15.5
 brew update
 brew install automake cmake git gettext libtool texinfo m4 zlib
 brew upgrade
-git clone https://github.com/prusa3d/PrusaSlicer/
-cd PrusaSlicer/deps
+git clone https://github.com/NianBroken/QF_PrusaSlicer.git QinfenPPS
+cd QinfenPPS/deps
 mkdir build
 cd build
 cmake ..
@@ -159,5 +159,5 @@ mkdir build
 cd build
 cmake .. -DCMAKE_PREFIX_PATH="$PWD/../deps/build/destdir/usr/local"
 make
-src/prusa-slicer
+src/QinfenPPS
 ```

@@ -130,8 +130,14 @@ void print_help(bool include_print_options/* = false*/, PrinterTechnology printe
         << " (without GUI support)"
 #endif /* SLIC3R_GUI */
         << std::endl
-        << "https://github.com/prusa3d/PrusaSlicer" << std::endl << std::endl
-        << "Usage: prusa-slicer [ INPUT ] [ OPTIONS ] [ ACTIONS ] [ TRANSFORM ] [ file.stl ... ]" << std::endl;
+        << SLIC3R_PROJECT_URL << std::endl << std::endl
+        << "Usage: "
+#ifdef _WIN32
+        << SLIC3R_WIN_CONSOLE_EXE
+#else
+        << "qinfen-pps"
+#endif
+        << " [ INPUT ] [ OPTIONS ] [ ACTIONS ] [ TRANSFORM ] [ file.stl ... ]" << std::endl;
 
     boost::nowide::cout
         << std::endl

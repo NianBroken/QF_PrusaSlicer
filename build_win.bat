@@ -34,12 +34,12 @@
 @ECHO                  deps-dirty - build deps without cleaning
 @ECHO                Default: %PS_STEPS_DEFAULT%
 @ECHO  -r -RUN       Specifies what to perform at the run step:
-@ECHO                  console - run and wait on prusa-slicer-console.exe
+@ECHO                  console - run and wait on the console executable
 @ECHO                  custom - run and wait on your custom build/%PS_CUSTOM_RUN_FILE%
 @ECHO                  ide - open project in Visual Studio if not open (no wait)
 @ECHO                  none - run step does nothing
-@ECHO                  viewer - run prusa-gcodeviewer.exe (no wait)
-@ECHO                  window - run prusa-slicer.exe (no wait)
+@ECHO                  viewer - run the G-code viewer (no wait)
+@ECHO                  window - run the editor (no wait)
 @ECHO                Default: none
 @ECHO  -d -DESTDIR   Deps destination directory
 @ECHO                Warning: Changing destdir path will not delete the old destdir.
@@ -49,7 +49,7 @@
 @ECHO.
 @ECHO  Examples:
 @ECHO.
-@ECHO  Initial build:           build_win -d "c:\src\PrusaSlicer-deps"
+@ECHO  Initial build:           build_win -d "c:\src\QinfenPPS-deps"
 @ECHO  Build post deps change:  build_win -s all
 @ECHO  App dirty build:         build_win
 @ECHO  App dirty build ^& run:   build_win -r console
@@ -61,7 +61,7 @@ GOTO :END
 REM Script constants
 SET START_TIME=%TIME%
 SET PS_START_DIR=%CD%
-SET PS_SOLUTION_NAME=PrusaSlicer
+SET PS_SOLUTION_NAME=QinfenPPS
 SET PS_CHOICE_TIMEOUT=30
 SET PS_CUSTOM_RUN_FILE=custom_run.bat
 SET PS_DEPS_PATH_FILE_NAME=.DEPS_PATH.txt
@@ -258,6 +258,12 @@ SET EXIT_STATUS=5
 SET PS_CURRENT_STEP=run
 IF "%PS_RUN%" EQU "none" GOTO :PROLOGUE
 cd src\%PS_CONFIG% || GOTO :END
+FOR /F "tokens=2 delims=:" %%P IN ('chcp') DO SET PS_PREVIOUS_CODEPAGE=%%P
+chcp 65001 >nul || GOTO :END
+CALL "..\..\runtime-%PS_CONFIG%.cmd"
+SET PS_RUNTIME_STATUS=%ERRORLEVEL%
+chcp %PS_PREVIOUS_CODEPAGE% >nul
+IF NOT "%PS_RUNTIME_STATUS%" EQU "0" GOTO :END
 SET PS_PROJECT_IS_OPEN=
 FOR /F "tokens=2 delims=," %%I in (
     'tasklist /V /FI "IMAGENAME eq devenv.exe " /NH /FO CSV ^| find "%PS_SOLUTION_NAME%"'
@@ -266,14 +272,14 @@ FOR /F "tokens=2 delims=," %%I in (
 @ECHO Running %PS_RUN% application...
 @REM icacls below is just a hack for file-not-found error handling
 IF "%PS_RUN%" EQU "console" (
-    icacls prusa-slicer-console.exe >nul || GOTO :END
-    start /wait /b prusa-slicer-console.exe
+    icacls "%PS_CONSOLE_EXE%" >nul || GOTO :END
+    start "" /wait /b "%PS_CONSOLE_EXE%"
 ) ELSE IF "%PS_RUN%" EQU "window" (
-    icacls prusa-slicer.exe >nul || GOTO :END
-    start prusa-slicer.exe
+    icacls "%PS_EDITOR_EXE%" >nul || GOTO :END
+    start "" "%PS_EDITOR_EXE%"
 ) ELSE IF "%PS_RUN%" EQU "viewer" (
-    icacls prusa-gcodeviewer.exe >nul || GOTO :END
-    start prusa-gcodeviewer.exe
+    icacls "%PS_VIEWER_EXE%" >nul || GOTO :END
+    start "" "%PS_VIEWER_EXE%"
 ) ELSE IF "%PS_RUN%" EQU "custom" (
     icacls %PS_CUSTOM_BAT% >nul || GOTO :END
     CALL %PS_CUSTOM_BAT%

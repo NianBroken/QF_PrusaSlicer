@@ -207,7 +207,7 @@ static bool read(Data& data, int argc, const char* const argv[])
 static bool setup_common()
 {
     // Mark the main thread for the debugger and for runtime checks.
-    set_current_thread_name("slic3r_main");
+    set_current_thread_name(SLIC3R_APP_KEY "-main");
     // Save the thread ID of the main thread.
     save_main_thread_id();
 
@@ -235,7 +235,7 @@ static bool setup_common()
 #endif
             SLIC3R_APP_NAME " will now terminate.\n\n") + ex.what();
 #if defined(_WIN32) && defined(SLIC3R_GUI)
-        MessageBoxA(NULL, text.c_str(), caption.c_str(), MB_OK | MB_ICONERROR);
+        MessageBoxW(nullptr, boost::nowide::widen(text).c_str(), boost::nowide::widen(caption).c_str(), MB_OK | MB_ICONERROR);
 #endif
         boost::nowide::cerr << text.c_str() << std::endl;
         return false;
@@ -256,18 +256,18 @@ static bool setup_common()
     detect_platform();
 
 #ifdef WIN32
-    // Notify user that a blacklisted DLL was injected into PrusaSlicer process (for example Nahimic, see GH #5573).
+    // Notify user that a blacklisted DLL was injected into the 勤奋PPS系统 process (for example Nahimic, see GH #5573).
     // We hope that if a DLL is being injected into a PrusaSlicer process, it happens at the very start of the application,
     // thus we shall detect them now.
     if (BlacklistedLibraryCheck::get_instance().perform_check()) {
-        std::wstring text = L"Following DLLs have been injected into the PrusaSlicer process:\n\n";
+        std::wstring text = L"Following DLLs have been injected into the 勤奋PPS系统 process:\n\n";
         text += BlacklistedLibraryCheck::get_instance().get_blacklisted_string();
         text += L"\n\n"
-                L"PrusaSlicer is known to not run correctly with these DLLs injected. "
+                L"勤奋PPS系统 is known to not run correctly with these DLLs injected. "
                 L"We suggest stopping or uninstalling these services if you experience "
-                L"crashes or unexpected behaviour while using PrusaSlicer.\n"
-                L"For example, ASUS Sonic Studio injects a Nahimic driver, which makes PrusaSlicer "
-                L"to crash on a secondary monitor, see PrusaSlicer github issue #5573";
+                L"crashes or unexpected behaviour while using 勤奋PPS系统.\n"
+                L"For example, ASUS Sonic Studio injects a Nahimic driver, which makes 勤奋PPS系统 "
+                L"to crash on a secondary monitor, see upstream issue #5573";
         MessageBoxW(NULL, text.c_str(), L"Warning"/*L"Incopatible library found"*/, MB_OK);
     }
 #endif

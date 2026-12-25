@@ -80,3 +80,21 @@ __pycache__/
 *~
 Thumbs.db
 Desktop.ini
+
+# Additional local build and tool caches
+/cmake-build/
+.cmake/
+.tox/
+.nox/
+*.VC.db
+*.VC.opendb
+*.userosscache
+
+# Operating system metadata and crash dumps
+ehthumbs.db
+$RECYCLE.BIN/
+.AppleDouble/
+._*
+.Spotlight-V100/
+.Trashes/
+*.stackdump

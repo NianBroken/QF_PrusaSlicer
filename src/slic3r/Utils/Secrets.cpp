@@ -78,7 +78,7 @@ bool check_secrets()
 #if wxUSE_SECRETSTORE 
     wxSecretStore store = wxSecretStore::GetDefault();
 
-    return SelfTest(store, "prusaslicer");
+    return SelfTest(store, "QinfenPPS");
 #else
     printf("wxSecret not supported.\n");
     return true;

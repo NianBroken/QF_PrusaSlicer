@@ -178,7 +178,7 @@ std::string WxFontUtils::get_human_readable_name(const wxFont &font)
 std::string WxFontUtils::store_wxFont(const wxFont &font)
 {
     // wxString os = wxPlatformInfo::Get().GetOperatingSystemIdName();
-    wxString font_descriptor = font.GetNativeFontInfoDesc();
+    std::string font_descriptor = font.GetNativeFontInfoDesc().utf8_string();
     BOOST_LOG_TRIVIAL(trace) << "'" << font_descriptor << "' wx string get from GetNativeFontInfoDesc. wxFont " << 
         "IsOk(" << font.IsOk() << "), " <<
         "isNull(" << font.IsNull() << ")" <<
@@ -186,13 +186,13 @@ std::string WxFontUtils::store_wxFont(const wxFont &font)
         "IsFixedWidth(" << font.IsFixedWidth() << "), " <<
         "IsUsingSizeInPixels(" << font.IsUsingSizeInPixels() << "), " <<
         "Encoding(" << (int)font.GetEncoding() << "), " ;
-    return std::string(font_descriptor.ToUTF8().data());
+    return font_descriptor;
 }
 
 wxFont WxFontUtils::load_wxFont(const std::string &font_descriptor)
 {
     BOOST_LOG_TRIVIAL(trace) << "'" << font_descriptor << "'font descriptor string param of load_wxFont()";
-    wxString font_descriptor_wx(font_descriptor);
+    wxString font_descriptor_wx = wxString::FromUTF8(font_descriptor);
     BOOST_LOG_TRIVIAL(trace) << "'" << font_descriptor_wx.ToUTF8().data() << "' wx string descriptor";
     wxFont wx_font(font_descriptor_wx);
     BOOST_LOG_TRIVIAL(trace) << "loaded font is '" << get_human_readable_name(wx_font) << "'.";

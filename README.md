@@ -1,21 +1,23 @@
 
-![OLEYA 欧乐亚标识](/resources/icons/PrusaSlicer.png?raw=true)
+![OLEYA 欧乐亚标识](/resources/icons/QinfenPPS.png?raw=true)
 
-# PrusaSlicer
+# 勤奋PPS系统
 
-You may want to check the [PrusaSlicer project page](https://www.prusa3d.com/prusaslicer/).
-Prebuilt Windows, OSX and Linux binaries are available through the [git releases page](https://github.com/prusa3d/PrusaSlicer/releases) or from the [Prusa3D downloads page](https://www.prusa3d.com/drivers/). There are also [3rd party Linux builds available](https://github.com/prusa3d/PrusaSlicer/wiki/PrusaSlicer-on-Linux---binary-distributions).
+**勤奋打印准备与切片系统**
 
-PrusaSlicer takes 3D models (STL, OBJ, AMF) and converts them into G-code
+**Qinfen Print Preparation and Slicing System**
+
+See the [project releases](https://github.com/NianBroken/QF_PrusaSlicer/releases) for published installers.
+
+勤奋PPS系统 takes 3D models (STL, OBJ, AMF) and converts them into G-code
 instructions for FFF printers or PNG layers for mSLA 3D printers. It's
 compatible with any modern printer based on the RepRap toolchain, including all
 those based on the Marlin, Prusa, Sprinter and Repetier firmware. It also works
 with Mach3, LinuxCNC and Machinekit controllers.
 
-PrusaSlicer is based on [Slic3r](https://github.com/Slic3r/Slic3r) by Alessandro Ranellucci and the RepRap community.
+勤奋PPS系统 is based on [PrusaSlicer](https://github.com/prusa3d/PrusaSlicer), which originated from [Slic3r](https://github.com/Slic3r/Slic3r) by Alessandro Ranellucci and the RepRap community.
 
-See the [project homepage](https://www.prusa3d.com/slic3r-prusa-edition/) and
-the [documentation directory](doc/) for more information.
+See the [documentation directory](doc/) for more information.
 
 ### What language is it written in?
 
@@ -23,7 +25,7 @@ All user facing code is written in C++.
 The slicing core is the `libslic3r` library, which can be built and used in a standalone way.
 The command line interface is a thin wrapper over `libslic3r`.
 
-### What are PrusaSlicer's main features?
+### Main features
 
 Key features are:
 
@@ -61,14 +63,12 @@ these documentation pages:
 ### Can I help?
 
 Sure! You can do the following to find things that are available to help with:
-* Add an [issue](https://github.com/prusa3d/PrusaSlicer/issues) to the github tracker if it isn't already present.
-* Look at [issues labeled "volunteer needed"](https://github.com/prusa3d/PrusaSlicer/issues?utf8=%E2%9C%93&q=is%3Aopen+is%3Aissue+label%3A%22volunteer+needed%22)
+* Report current project issues in the [project issue tracker](https://github.com/NianBroken/QF_PrusaSlicer/issues).
 
-### What's PrusaSlicer license?
+### License
 
-PrusaSlicer is licensed under the _GNU Affero General Public License, version 3_.
-The PrusaSlicer is originally based on Slic3r by Alessandro Ranellucci.
+勤奋PPS系统 is licensed under the _GNU Affero General Public License, version 3_.
 
-### How can I use PrusaSlicer from the command line?
+### Command line
 
-Please refer to the [Command Line Interface](https://github.com/prusa3d/PrusaSlicer/wiki/Command-Line-Interface) wiki page.
+Run `勤奋PPS系统-控制台.exe --help` on Windows or `qinfen-pps --help` on Linux. The [upstream command-line guide](https://github.com/prusa3d/PrusaSlicer/wiki/Command-Line-Interface) describes the common options.

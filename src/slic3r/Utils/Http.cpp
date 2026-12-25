@@ -79,11 +79,11 @@ struct CurlGlobalInit
 
             if (!bundle)
                 message = _u8L("Could not detect system SSL certificate store. "
-                               "PrusaSlicer will be unable to establish secure "
+                               "勤奋PPS系统 will be unable to establish secure "
                                "network connections.");
             else
                 message = Slic3r::GUI::format(
-					_L("PrusaSlicer detected system SSL certificate store in: %1%"),
+					_L("勤奋PPS系统 detected system SSL certificate store in: %1%"),
                     bundle);
 
             message += "\n" + Slic3r::GUI::format(
@@ -96,7 +96,7 @@ struct CurlGlobalInit
 #endif // OPENSSL_CERT_OVERRIDE
 
         if (CURLcode ec = ::curl_global_init(CURL_GLOBAL_DEFAULT)) {
-            message += _u8L("CURL init has failed. PrusaSlicer will be unable to establish "
+            message += _u8L("CURL init has failed. 勤奋PPS系统 will be unable to establish "
                             "network connections. See logs for additional details.");
 
             BOOST_LOG_TRIVIAL(error) << ::curl_easy_strerror(ec);
@@ -406,17 +406,22 @@ void Http::priv::http_perform(const HttpRetryOpt& retry_opts)
 
     bool retry;
     CURLcode res;
-    long http_status = 0;
+    long http_status;
     std::chrono::milliseconds delay = std::chrono::milliseconds(randomized_delay(generator));
     size_t num_retries = 0;
-	do  {
+    do {
         // break if canceled outside
         if (retryfn && !retryfn(num_retries + 1, num_retries < retry_opts.max_retries ? delay.count() : 0)) {
             res = CURLE_ABORTED_BY_CALLBACK;
             cancel = true;
             break;
         }
-	    res = ::curl_easy_perform(curl);
+        // Each attempt starts a new response, including a retry after a partial transfer.
+        buffer.clear();
+        header_data.clear();
+        error_buffer.front() = '\0';
+        http_status = 0;
+        res = ::curl_easy_perform(curl);
 
 	    if (res == CURLE_OK)
 	        ::curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_status);

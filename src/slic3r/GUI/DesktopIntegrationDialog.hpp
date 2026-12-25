@@ -1,6 +1,6 @@
 ///|/ Copyright (c) Prusa Research 2021 - 2023 David Kocík @kocikdav
 ///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
+///|/ the editor is released under the terms of the AGPLv3 or higher
 ///|/
 #ifdef __linux__
 #ifndef slic3r_DesktopIntegrationDialog_hpp_
@@ -24,19 +24,19 @@ public:
 
 	// methods that actually do / undo desktop integration. Static to be accesible from anywhere.
 
-	// returns true if path to PrusaSlicer.desktop is stored in App Config and existence of desktop file. 
+	// Returns true if App Config points to an existing QinfenPPS.desktop file.
 	// Does not check if desktop file leads to this binary or existence of icons and viewer desktop file.
 	static bool is_integrated();
 	// true if appimage
 	static bool integration_possible();
-	// Creates Desktop files and icons for both PrusaSlicer and GcodeViewer.
+	// Creates Desktop files and icons for both the editor and GcodeViewer.
 	// Stores paths into App Config.
 	// Rewrites if files already existed.
 	// if perform_downloader:
-    // Creates Destktop files for PrusaSlicer downloader feature
-	// Regiters PrusaSlicer to start on prusaslicer:// URL
+    // Creates Destktop files for the editor downloader feature
+	// Regiters the editor to start on prusaslicer:// URL
 	static void perform_desktop_integration();
-	// Deletes Desktop files and icons for both PrusaSlicer and GcodeViewer at paths stored in App Config.
+	// Deletes Desktop files and icons for both the editor and GcodeViewer at paths stored in App Config.
 	static void undo_desktop_integration();
 
 	static void perform_downloader_desktop_integration();

@@ -232,7 +232,7 @@ static void copy_dir(const boost::filesystem::path& from_dir, const boost::files
     }
 }
 
-// Import newer configuration from alternate PrusaSlicer configuration directory.
+// Import newer configuration from another configuration directory for this application.
 // AppConfig from the alternate location is already loaded.
 // User profiles are being merged (old files are not being deleted),
 // while old vendors and cache folders are being deleted before newer are copied.

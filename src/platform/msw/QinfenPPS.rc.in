@@ -1,0 +1,26 @@
+#pragma code_page(65001)
+1 VERSIONINFO
+FILEVERSION @SLIC3R_RC_VERSION@
+PRODUCTVERSION @SLIC3R_RC_VERSION@
+{
+ BLOCK "StringFileInfo"
+ {
+  BLOCK "040904E4"
+  {
+   VALUE "CompanyName", "@SLIC3R_MANUFACTURER_NAME@"
+   VALUE "FileDescription", "@SLIC3R_APP_NAME@"
+   VALUE "FileVersion", "@SLIC3R_RC_VERSION_DOTS@"
+   VALUE "ProductName", "@SLIC3R_APP_NAME@"
+   VALUE "ProductVersion", "@SLIC3R_VERSION@"
+   VALUE "InternalName", "@SLIC3R_APP_NAME@"
+   VALUE "LegalCopyright", "Copyright © 2016-2026 Prusa Research, © 2011-2018 Alessandro Ranellucci"
+   VALUE "OriginalFilename", "@SLIC3R_WIN_ENTRY@.exe"
+  }
+ }
+ BLOCK "VarFileInfo"
+ {
+   VALUE "Translation", 0x409, 1252
+ }
+}
+2 ICON "@SLIC3R_RESOURCES_DIR@/icons/QinfenPPS.ico"
+1 24 "QinfenPPS.manifest" 

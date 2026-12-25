@@ -501,7 +501,7 @@ namespace Slic3r {
         unsigned int m_version;
         bool m_check_version;
 
-        // Semantic version of PrusaSlicer, that generated this 3MF.
+        // Semantic version of the application that generated this 3MF.
         boost::optional<Semver> m_prusaslicer_generator_version;
         unsigned int m_fdm_supports_painting_version = 0;
         unsigned int m_seam_painting_version         = 0;
@@ -2275,24 +2275,28 @@ namespace Slic3r {
         } else if (m_curr_metadata_name == "Application") {
             // Generator application of the 3MF.
             // SLIC3R_APP_KEY - SLIC3R_VERSION
-            if (boost::starts_with(m_curr_characters, "PrusaSlicer-"))
-                m_prusaslicer_generator_version = Semver::parse(m_curr_characters.substr(12));
+            for (const std::string_view prefix : {std::string_view(SLIC3R_APP_NAME "-"), std::string_view("PrusaSlicer-")}) {
+                if (m_curr_characters.compare(0, prefix.size(), prefix) == 0) {
+                    m_prusaslicer_generator_version = Semver::parse(m_curr_characters.substr(prefix.size()));
+                    break;
+                }
+            }
         } else if (m_curr_metadata_name == SLIC3RPE_FDM_SUPPORTS_PAINTING_VERSION) {
             m_fdm_supports_painting_version = (unsigned int) atoi(m_curr_characters.c_str());
             check_painting_version(m_fdm_supports_painting_version, FDM_SUPPORTS_PAINTING_VERSION,
-                _u8L("The selected 3MF contains FDM supports painted object using a newer version of PrusaSlicer and is not compatible."));
+                _u8L("The selected 3MF contains FDM supports painted object using a newer version of 勤奋PPS系统 and is not compatible."));
         } else if (m_curr_metadata_name == SLIC3RPE_SEAM_PAINTING_VERSION) {
             m_seam_painting_version = (unsigned int) atoi(m_curr_characters.c_str());
             check_painting_version(m_seam_painting_version, SEAM_PAINTING_VERSION,
-                _u8L("The selected 3MF contains seam painted object using a newer version of PrusaSlicer and is not compatible."));
+                _u8L("The selected 3MF contains seam painted object using a newer version of 勤奋PPS系统 and is not compatible."));
         } else if (m_curr_metadata_name == SLIC3RPE_FUZZY_SKIN_PAINTING_VERSION) {
             m_fuzzy_skin_painting_version = (unsigned int) atoi(m_curr_characters.c_str());
             check_painting_version(m_fuzzy_skin_painting_version, FUZZY_SKIN_PAINTING_VERSION,
-                _u8L("The selected 3MF contains fuzzy skin painted object using a newer version of PrusaSlicer and is not compatible."));
+                _u8L("The selected 3MF contains fuzzy skin painted object using a newer version of 勤奋PPS系统 and is not compatible."));
         } else if (m_curr_metadata_name == SLIC3RPE_MM_PAINTING_VERSION) {
             m_mm_painting_version = (unsigned int) atoi(m_curr_characters.c_str());
             check_painting_version(m_mm_painting_version, MM_PAINTING_VERSION,
-                _u8L("The selected 3MF contains multi-material painted object using a newer version of PrusaSlicer and is not compatible."));
+                _u8L("The selected 3MF contains multi-material painted object using a newer version of 勤奋PPS系统 and is not compatible."));
         }
 
         return true;
@@ -2473,7 +2477,7 @@ namespace Slic3r {
             return false;
         }
 
-        // Added because of github #3435, currently not used by PrusaSlicer
+        // Added because of github #3435, unused by 勤奋PPS系统
         // int instances_count_id = get_attribute_value_int(attributes, num_attributes, INSTANCESCOUNT_ATTR);
 
         m_objects_metadata.insert({ object_id, ObjectMetadata() });
@@ -2853,7 +2857,7 @@ namespace Slic3r {
         }
 
         // Adds content types file ("[Content_Types].xml";).
-        // The content of this file is the same for each PrusaSlicer 3mf.
+        // The content of this file is the same for each 勤奋PPS系统 3MF project.
         if (!_add_content_types_file_to_archive(archive)) {
             close_zip_writer(&archive);
             boost::filesystem::remove(filename);
@@ -2870,7 +2874,7 @@ namespace Slic3r {
         }
 
         // Adds relationships file ("_rels/.rels"). 
-        // The content of this file is the same for each PrusaSlicer 3mf.
+        // The content of this file is the same for each 勤奋PPS系统 3MF project.
         // The relationshis file contains a reference to the geometry file "3D/3dmodel.model", the name was chosen to be compatible with CURA.
         if (!_add_relationships_file_to_archive(archive)) {
             close_zip_writer(&archive);
@@ -3107,7 +3111,7 @@ namespace Slic3r {
             date = date.substr(0, 10);
             stream << " <" << METADATA_TAG << " name=\"CreationDate\">" << date << "</" << METADATA_TAG << ">\n";
             stream << " <" << METADATA_TAG << " name=\"ModificationDate\">" << date << "</" << METADATA_TAG << ">\n";
-            stream << " <" << METADATA_TAG << " name=\"Application\">" << SLIC3R_APP_KEY << "-" << SLIC3R_VERSION << "</" << METADATA_TAG << ">\n";
+            stream << " <" << METADATA_TAG << " name=\"Application\">" << SLIC3R_APP_NAME << "-" << SLIC3R_VERSION << "</" << METADATA_TAG << ">\n";
             stream << " <" << RESOURCES_TAG << ">\n";
             std::string buf = stream.str();
             if (! buf.empty() && ! mz_zip_writer_add_staged_data(&context, buf.data(), buf.size())) {
@@ -3761,7 +3765,7 @@ namespace Slic3r {
         for (const IdToObjectDataMap::value_type& obj_metadata : objects_data) {
             const ModelObject* obj = obj_metadata.second.object;
             if (obj == nullptr) continue;
-            // Output of instances count added because of github #3435, currently not used by PrusaSlicer
+            // Output of instances count added because of github #3435, unused by 勤奋PPS系统
             stream << " <" << OBJECT_TAG << " " << ID_ATTR << "=\"" << obj_metadata.first << "\" " << INSTANCESCOUNT_ATTR << "=\"" << obj->instances.size() << "\">\n";
 
             // stores object's name
@@ -4086,7 +4090,7 @@ std::pair<bool, std::optional<Semver>> is_project_3mf(const std::string& filenam
                     memset(buffer, 0, sizeof(buffer));
                     if (size_t bytes_read = mz_zip_reader_extract_iter_read(iter, buffer, sizeof(buffer)); bytes_read > 0) {
                         std::string header(buffer);
-                        boost::regex pattern(R"(^\s*<metadata name="Application".*?PrusaSlicer-(.*?)</metadata>$)");
+                        boost::regex pattern(R"(^\s*<metadata name="Application".*?(?:)" SLIC3R_APP_NAME R"(|PrusaSlicer)-(.*?)</metadata>$)");
                         boost::sregex_iterator it(header.begin(), header.end(), pattern);
                         boost::sregex_iterator end;
                         if (it != end) {

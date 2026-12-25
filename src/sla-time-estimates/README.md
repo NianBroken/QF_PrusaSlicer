@@ -2,7 +2,7 @@ To build the standalone SLA estimate testing app:
 
 git clone https://github.com/prusa3d/PrusaSlicer
 
-cd PrusaSlicer/deps
+cd QinfenPPS/deps
 mkdir build && cd build
 cmake ..
 cmake --build . --target dep_json

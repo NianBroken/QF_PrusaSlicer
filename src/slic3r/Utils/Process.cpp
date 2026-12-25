@@ -43,7 +43,7 @@ static void start_new_slicer_or_gcodeviewer(const NewSlicerInstanceType instance
 	wxString path;
 	wxFileName::SplitPath(wxStandardPaths::Get().GetExecutablePath(), &path, nullptr, nullptr, wxPATH_NATIVE);
 	path += "\\";
-	path += (instance_type == NewSlicerInstanceType::Slicer) ? "prusa-slicer.exe" : "prusa-gcodeviewer.exe";
+	path += (instance_type == NewSlicerInstanceType::Slicer) ? SLIC3R_WIN_EDITOR_EXE : SLIC3R_WIN_VIEWER_EXE;
 	std::vector<const wchar_t*> args;
 	args.reserve(4);
 	args.emplace_back(path.wc_str());
@@ -71,7 +71,7 @@ static void start_new_slicer_or_gcodeviewer(const NewSlicerInstanceType instance
 		// process refuses Apps with multiple binaries and Vojtech does not know any workaround.
 		// ((instance_type == NewSlicerInstanceType::Slicer) ? "PrusaSlicer" : "PrusaGCodeViewer");
 		// Just run PrusaSlicer and give it a --gcodeviewer parameter.
-		bin_path = bin_path.parent_path() / "PrusaSlicer";
+		bin_path = bin_path.parent_path() / SLIC3R_APP_KEY;
 		// On Apple the wxExecute fails, thus we use boost::process instead.
 		BOOST_LOG_TRIVIAL(info) << "Trying to spawn a new slicer \"" << bin_path.string() << "\"";
 		try {
@@ -87,8 +87,8 @@ static void start_new_slicer_or_gcodeviewer(const NewSlicerInstanceType instance
 			if (delete_after_load && !paths_to_open.empty())
 				args.emplace_back("--delete-after-load=1");
 			boost::process::spawn(bin_path, args);
-		    // boost::process::spawn() sets SIGCHLD to SIGIGN for the child process, thus if a child PrusaSlicer spawns another
-		    // subprocess and the subrocess dies, the child PrusaSlicer will not receive information on end of subprocess
+		    // boost::process::spawn() sets SIGCHLD to SIGIGN for the child process, thus if a child process spawns another
+		    // subprocess and the subprocess exits, that child process will not receive information on end of subprocess
 		    // (posix waitpid() call will always fail).
 		    // https://jmmv.dev/2008/10/boostprocess-and-sigchld.html
 		    // The child instance of PrusaSlicer has to reset SIGCHLD to its default, so that posix waitpid() and similar continue to work.
@@ -118,7 +118,7 @@ static void start_new_slicer_or_gcodeviewer(const NewSlicerInstanceType instance
 		std::string my_path;
 		if (args.empty()) {
 			// Binary path was not set to the AppImage in the Linux specific block above, call the application directly.
-			my_path = (bin_path.parent_path() / ((instance_type == NewSlicerInstanceType::Slicer) ? "prusa-slicer" : "prusa-gcodeviewer")).string();
+			my_path = (bin_path.parent_path() / ((instance_type == NewSlicerInstanceType::Slicer) ? "qinfen-pps" : "qinfen-pps-gcodeviewer")).string();
 			args.emplace_back(my_path.c_str());
 		}
 		std::string to_open;
