@@ -969,7 +969,7 @@ msgstr "호스트 이름(Hostname), IP or URL"
 
 #: src/libslic3r/PrintConfig.cpp:464
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field should contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
 "the hostname, IP address or URL of the printer host instance. Print host "
 "behind HAProxy with basic auth enabled can be accessed by putting the user "
 "name and password into the URL in the following format: https://username:"
@@ -987,7 +987,7 @@ msgstr "API 키 / 암호"
 
 #: src/libslic3r/PrintConfig.cpp:474
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field should contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
 "the API Key or the password required for authentication."
 msgstr ""
 "Slic3r는 프린터 호스트에 G 코드 파일을 업로드할 수 있습니다. 이 필드에는 API "
@@ -1265,10 +1265,10 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:678
 msgid ""
 "This custom code is inserted at every layer change, right before the Z move. "
-"Note that you can use placeholder variables for all Slic3r settings as well "
+"Note that you can use placeholder variables for all 勤奋PPS系统 settings as well "
 "as [layer_num] and [layer_z]."
 msgstr ""
-"이 사용자 정의 코드는 Z 이동 직전의 모든 레이어 변경에 삽입됩니다. Slic3r 설"
+"이 사용자 정의 코드는 Z 이동 직전의 모든 레이어 변경에 삽입됩니다. 勤奋PPS系统 설"
 "정과 [layer_num] 및 [layer_z]에 대한 자리 표시 자 변수를 사용할 수 있습니다."
 
 #: src/libslic3r/PrintConfig.cpp:688
@@ -1279,15 +1279,15 @@ msgstr "객체 간 G 코드"
 msgid ""
 "This code is inserted between objects when using sequential printing. By "
 "default extruder and bed temperature are reset using non-wait command; "
-"however if M104, M109, M140 or M190 are detected in this custom code, Slic3r "
+"however if M104, M109, M140 or M190 are detected in this custom code, 勤奋PPS系统 "
 "will not add temperature commands. Note that you can use placeholder "
-"variables for all Slic3r settings, so you can put a \"M109 "
+"variables for all 勤奋PPS系统 settings, so you can put a \"M109 "
 "S[first_layer_temperature]\" command wherever you want."
 msgstr ""
 "이 코드는 순차 인쇄를 사용할 때 객체간에 삽입됩니다. 기본적으로 익스트루더 "
 "및 베드 온도는 대기 모드가 아닌 명령을 사용하여 재설정됩니다. 그러나 이 사용"
 "자 코드에서 M104, M109, M140 또는 M190이 감지되면 Slic3r은 온도 명령을 추가하"
-"지 않습니다. 모든 Slic3r 설정에 자리 표시 변수를 사용할 수 있으므로 원하는 위"
+"지 않습니다. 모든 勤奋PPS系统 설정에 자리 표시 변수를 사용할 수 있으므로 원하는 위"
 "치에 \"M109 S[first_layer_temperature]\"명령을 넣을 수 있습니다."
 
 #. TRN Print Settings: "Bottom solid layers"
@@ -1649,7 +1649,7 @@ msgstr "개별 개체 완성"
 msgid ""
 "When printing multiple objects or copies, this feature will complete each "
 "object before moving onto next one (and starting it from its bottom layer). "
-"This feature is useful to avoid the risk of ruined prints. Slic3r should "
+"This feature is useful to avoid the risk of ruined prints. 勤奋PPS系统 should "
 "warn and prevent you from extruder collisions, but beware."
 msgstr ""
 "여러 객체 또는 사본을 인쇄 할 때이 객체는 다음 객체로 이동하기 전에 각 객체"
@@ -1952,7 +1952,7 @@ msgstr "필요한 경우 추가 둘레"
 
 #: src/libslic3r/PrintConfig.cpp:1171
 msgid ""
-"Add more perimeters when needed for avoiding gaps in sloping walls. Slic3r "
+"Add more perimeters when needed for avoiding gaps in sloping walls. 勤奋PPS系统 "
 "keeps adding perimeters, until more than 70% of the loop immediately above "
 "is supported."
 msgstr ""
@@ -2034,8 +2034,8 @@ msgstr "익스트루더 컬러"
 
 #: src/libslic3r/PrintConfig.cpp:1218 src/libslic3r/PrintConfig.cpp:1281
 #: src/libslic3r/PrintConfig.cpp:4525
-msgid "This is only used in the Slic3r interface as a visual help."
-msgstr "이것은 시각적 도움말로 Slic3r 인터페이스에서만 사용된다."
+msgid "This is only used in the 勤奋PPS系统 interface as a visual help."
+msgstr "이것은 시각적 도움말로 勤奋PPS系统 인터페이스에서만 사용된다."
 
 #: src/libslic3r/PrintConfig.cpp:1224
 msgid "Extruder offset"
@@ -2087,7 +2087,7 @@ msgstr "기본 압출 폭"
 #: src/libslic3r/PrintConfig.cpp:1252
 msgid ""
 "Set this to a non-zero value to allow a manual extrusion width. If left to "
-"zero, Slic3r derives extrusion widths from the nozzle diameter (see the "
+"zero, 勤奋PPS系统 derives extrusion widths from the nozzle diameter (see the "
 "tooltips for perimeter extrusion width, infill extrusion width etc). If "
 "expressed as percentage (for example: 230%), it will be computed over layer "
 "height."
@@ -2289,7 +2289,7 @@ msgid ""
 "After a tool change, the exact position of the newly loaded filament inside "
 "the nozzle may not be known, and the filament pressure is likely not yet "
 "stable. Before purging the print head into an infill or a sacrificial "
-"object, Slic3r will always prime this amount of material into the wipe tower "
+"object, 勤奋PPS系统 will always prime this amount of material into the wipe tower "
 "to produce successive infill or sacrificial object extrusions reliably."
 msgstr ""
 "공구가 변경 된 후 노즐 내부에 새로 로드 된 필라멘트의 정확한 위치를 알 수 없"
@@ -2538,7 +2538,7 @@ msgstr "채움 각도"
 #: src/libslic3r/PrintConfig.cpp:1607
 msgid ""
 "Default base angle for infill orientation. Cross-hatching will be applied to "
-"this. Bridges will be infilled using the best direction Slic3r can detect, "
+"this. Bridges will be infilled using the best direction 勤奋PPS系统 can detect, "
 "so this setting does not affect them."
 msgstr ""
 "방향의 기본 각도입니다. 해칭이 적용될 것입니다. Slic3r이 감지 할 수있는 최상"
@@ -3221,11 +3221,11 @@ msgstr "다림질선 사이의 거리"
 msgid ""
 "This custom code is inserted at every layer change, right after the Z move "
 "and before the extruder moves to the first layer point. Note that you can "
-"use placeholder variables for all Slic3r settings as well as [layer_num] and "
+"use placeholder variables for all 勤奋PPS系统 settings as well as [layer_num] and "
 "[layer_z]."
 msgstr ""
 "이 사용자 정의 코드는 Z 이동 직후와 압출부가 첫 번째 레이어 포인트로 이동하"
-"기 전에 모든 레이어 변경 시 삽입된다. 모든 Slic3r 설정뿐만 아니라 "
+"기 전에 모든 레이어 변경 시 삽입된다. 모든 勤奋PPS系统 설정뿐만 아니라 "
 "[layer_num] 및 [layer_z]에 자리 표시자 변수를 사용할 수 있다는 점에 유의하십"
 "시오."
 
@@ -3469,7 +3469,7 @@ msgstr "최대 프린트 속도"
 
 #: src/libslic3r/PrintConfig.cpp:2392
 msgid ""
-"When setting other speed settings to 0 Slic3r will autocalculate the optimal "
+"When setting other speed settings to 0 勤奋PPS系统 will autocalculate the optimal "
 "speed in order to keep constant extruder pressure. This experimental setting "
 "is used to set the highest print speed you want to allow."
 msgstr ""
@@ -3536,7 +3536,7 @@ msgid "Min print speed"
 msgstr "최소 인쇄 속도"
 
 #: src/libslic3r/PrintConfig.cpp:2453
-msgid "Slic3r will not scale speed down below this speed."
+msgid "勤奋PPS系统 will not scale speed down below this speed."
 msgstr "Slic3r는 이 속도 이하로 속도를 낮추지 않을 것이다."
 
 #: src/libslic3r/PrintConfig.cpp:2460
@@ -3595,7 +3595,7 @@ msgstr "호스트 유형"
 
 #: src/libslic3r/PrintConfig.cpp:2503
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field must contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field must contain "
 "the kind of the host."
 msgstr ""
 "Slic3r는 프린터 호스트에 G 코드 파일을 업로드할 수 있습니다. 이 필드에는 호스"
@@ -3738,7 +3738,7 @@ msgstr "둘레의 속도 (등고선, 일명 세로 셸). 자동으로 0으로 �
 #: src/libslic3r/PrintConfig.cpp:2630
 msgid ""
 "This option sets the number of perimeters to generate for each layer. Note "
-"that Slic3r may increase this number automatically when it detects sloping "
+"that 勤奋PPS系统 may increase this number automatically when it detects sloping "
 "surfaces which benefit from a higher number of perimeters if the Extra "
 "Perimeters option is enabled."
 msgstr ""
@@ -3759,12 +3759,12 @@ msgid ""
 "If you want to process the output G-code through custom scripts, just list "
 "their absolute paths here. Separate multiple scripts with a semicolon. "
 "Scripts will be passed the absolute path to the G-code file as the first "
-"argument, and they can access the Slic3r config settings by reading "
+"argument, and they can access the 勤奋PPS系统 config settings by reading "
 "environment variables."
 msgstr ""
 "사용자 정의 스크립트를 통해 출력 G 코드를 처리하려면 여기에 절대 경로를 나열"
 "하십시오. 여러 개의 스크립트를 세미콜론으로 구분하십시오. 스크립트는 G 코드 "
-"파일의 절대 경로를 첫 번째 인수로 전달되며 환경 변수를 읽음으로써 Slic3r 구"
+"파일의 절대 경로를 첫 번째 인수로 전달되며 환경 변수를 읽음으로써 勤奋PPS系统 구"
 "성 설정에 액세스 할 수 있습니다."
 
 #: src/libslic3r/PrintConfig.cpp:2654
@@ -4333,7 +4333,7 @@ msgstr "솔리드 인필 간격"
 #: src/libslic3r/PrintConfig.cpp:3098 src/libslic3r/PrintConfig.cpp:3941
 msgid ""
 "This feature allows to force a solid layer every given number of layers. "
-"Zero to disable. You can set this to any value (for example 9999); Slic3r "
+"Zero to disable. You can set this to any value (for example 9999); 勤奋PPS系统 "
 "will automatically choose the maximum possible number of layers to combine "
 "according to nozzle diameter and layer height."
 msgstr ""
@@ -4609,7 +4609,7 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:3344
 msgid ""
 "The vertical distance between object and support material interface. Setting "
-"this to 0 will also prevent Slic3r from using bridge flow and speed for the "
+"this to 0 will also prevent 勤奋PPS系统 from using bridge flow and speed for the "
 "first object layer."
 msgstr ""
 "물체와 서포트 사이의 수직 거리. 이 값을 0으로 설정하면 Slic3r이 첫 번째 객체 "
@@ -5129,13 +5129,13 @@ msgid ""
 "instead of linear millimeters. If your firmware doesn't already know "
 "filament diameter(s), you can put commands like 'M200 D[filament_diameter_0] "
 "T0' in your start G-code in order to turn volumetric mode on and use the "
-"filament diameter associated to the filament selected in Slic3r. This is "
+"filament diameter associated to the filament selected in 勤奋PPS系统. This is "
 "only supported in recent Marlin."
 msgstr ""
 "이 실험 설정은 선형 밀리미터 대신에 입방 밀리미터 단위의 E 값을 출력으로 사용"
 "합니다. 펌웨어가 필라멘트 직경을 모르는 경우 볼륨 모드를 켜고 선택한 필라멘트"
 "와 연결된 필라멘트 직경을 사용하기 위해 시작 G 코드에 'M200 D "
-"[filament_diameter_0] T0'과 같은 명령을 입력 할 수 있습니다 Slic3r. 이것은 최"
+"[filament_diameter_0] T0'과 같은 명령을 입력 할 수 있습니다 勤奋PPS系统. 이것은 최"
 "근의 말린에서만 지원됩니다."
 
 #: src/libslic3r/PrintConfig.cpp:3821
@@ -7537,10 +7537,6 @@ msgstr ""
 msgid "Abort"
 msgstr ""
 
-#: src/slic3r/GUI/AboutDialog.cpp:56 src/slic3r/GUI/AboutDialog.cpp:316
-msgid "Portions copyright"
-msgstr "다른 저작권"
-
 #: src/slic3r/GUI/AboutDialog.cpp:154 src/slic3r/GUI/AboutDialog.cpp:280
 msgid "Copyright"
 msgstr "저작권"
@@ -7563,22 +7559,9 @@ msgstr "%s 정보"
 msgid "Version"
 msgstr "버전"
 
-#. TRN AboutDialog: "Slic3r %1% GNU Affero General Public License"
-#: src/slic3r/GUI/AboutDialog.cpp:282
-msgid "is licensed under the"
-msgstr "이 라이센스는"
-
 #: src/slic3r/GUI/AboutDialog.cpp:283
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero 일반 공공 라이센스, 버전 3"
-
-#: src/slic3r/GUI/AboutDialog.cpp:284
-msgid ""
-"勤奋PPS系统 is based on Slic3r by Alessandro Ranellucci and the RepRap "
-"community."
-msgstr ""
-"프루사슬라이서는 알레산드로 라넬루치와 RepRap 커뮤니티 Slic3r를 기반으로합니"
-"다."
 
 #: src/slic3r/GUI/AboutDialog.cpp:285
 msgid ""
@@ -8328,15 +8311,6 @@ msgstr "필 라 멘 트"
 msgid "SLA materials"
 msgstr ""
 
-#. TRN PrusaSlicer-Medical ConfigWizard: Materials"
-#: src/slic3r/GUI/ConfigWizard.cpp:996
-msgid ""
-"The list of validated workflows for Medical One can be found in this <a href="
-"\"prusa.io/m1-validation\">article</a>. Profiles for other materials are not "
-"verified by the material manufacturer and therefore may not correspond to "
-"the current version of the material."
-msgstr ""
-
 #. TRN ConfigWizard: Materials : "%1%" = "Filaments"/"SLA materials"
 #: src/slic3r/GUI/ConfigWizard.cpp:1001
 #, boost-format
@@ -8406,22 +8380,6 @@ msgstr "자동 업데이트"
 msgid "Updates"
 msgstr "업데이트"
 
-#: src/slic3r/GUI/ConfigWizard.cpp:1505
-msgid "Check for application updates"
-msgstr "응용 프로그램 업데이트 확인"
-
-#: src/slic3r/GUI/ConfigWizard.cpp:1509
-#, c-format, boost-format
-msgid ""
-"If enabled, %s checks for new application versions online. When a new "
-"version becomes available, a notification is displayed at the next "
-"application startup (never during program usage). This is only a "
-"notification mechanisms, no automatic installation is done."
-msgstr ""
-"활성화 된 경우 %s은 온라인의 새 버전을 확인합니다. 새 버전을 사용할 수 있게 "
-"되면, 다음 응용 프로그램 시작시 알림이 표시됩니다 (프로그램 사용 중에는 절대"
-"로 사용하지 마십시오).이것은 단순한 알림 일뿐 자동으로 설치가 되지 않습니다."
-
 #: src/slic3r/GUI/ConfigWizard.cpp:1515 src/slic3r/GUI/Preferences.cpp:344
 msgid "Update built-in Presets automatically"
 msgstr "기본 제공 사전 설정 자동 업데이트"
@@ -8483,14 +8441,6 @@ msgstr ""
 #. "For a list of supported websites, follow this link"
 #: src/slic3r/GUI/ConfigWizard.cpp:1658
 msgid "link"
-msgstr ""
-
-#. TRN ConfigWizard : Downloader : %1% = "printables.com", "%2%" = "link"
-#: src/slic3r/GUI/ConfigWizard.cpp:1661
-#, boost-format
-msgid ""
-"Enable this option to open models from supported websites (e.g. %1%) with a "
-"single click. For a list of supported websites, follow this %2%."
 msgstr ""
 
 #: src/slic3r/GUI/ConfigWizard.cpp:1681
@@ -9281,8 +9231,7 @@ msgid "The download has failed"
 msgstr ""
 
 #. TRN %1% = file path
-#: src/slic3r/GUI/DownloaderFileGet.cpp:203 src/slic3r/Utils/AppUpdater.cpp:231
-#: src/slic3r/Utils/AppUpdater.cpp:282
+#: src/slic3r/GUI/DownloaderFileGet.cpp:203
 #, boost-format
 msgid "Can't create file at %1%"
 msgstr ""
@@ -9296,12 +9245,6 @@ msgstr ""
 #. TRN this word-combination is a part of phraze "For more information about placeholders and its use visit our help page"
 #: src/slic3r/GUI/EditGCodeDialog.cpp:59
 msgid "help page"
-msgstr ""
-
-#. TRN ConfigWizard : Downloader : %1% = "help page"
-#: src/slic3r/GUI/EditGCodeDialog.cpp:62
-#, boost-format
-msgid "For more information about placeholders and its use visit our %1%."
 msgstr ""
 
 #: src/slic3r/GUI/EditGCodeDialog.cpp:79
@@ -12797,20 +12740,6 @@ msgstr ""
 msgid "the following characters are not allowed:"
 msgstr "다음 문자는 허용되지 않습니다:"
 
-#: src/slic3r/GUI/GUI_App.cpp:306
-msgid "is based on Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr ""
-"프루사슬라이서는 알레산드로 라넬루치와 RepRap 커뮤니티 Slic3r를 기반으로합니"
-"다."
-
-#: src/slic3r/GUI/GUI_App.cpp:307
-msgid "Developed by Prusa Research."
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:308
-msgid "Licensed under GNU AGPLv3."
-msgstr ""
-
 #: src/slic3r/GUI/GUI_App.cpp:443
 #, boost-format
 msgid ""
@@ -12970,15 +12899,6 @@ msgstr "선택 기억"
 #: src/slic3r/GUI/GUI_App.cpp:1483
 msgid "Loading configuration"
 msgstr "로딩 구성"
-
-#: src/slic3r/GUI/GUI_App.cpp:1513
-#, boost-format
-msgid "New prerelease version %1% is available."
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:1514
-msgid "See Releases page."
-msgstr "릴리스 페이지를 참조하십시오."
 
 #. TRN Notification text, %1% is list of vendors.
 #: src/slic3r/GUI/GUI_App.cpp:1544
@@ -13143,14 +13063,6 @@ msgstr ""
 #: src/slic3r/GUI/GUI_App.cpp:2727
 msgid "Check for configuration updates"
 msgstr "구성 업데이트 확인"
-
-#: src/slic3r/GUI/GUI_App.cpp:2728
-msgid "Check for Application Updates"
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:2728
-msgid "Check for new version of application"
-msgstr ""
 
 #: src/slic3r/GUI/GUI_App.cpp:2736 src/slic3r/GUI/GUI_App.cpp:2738
 msgid "&Preferences"
@@ -13336,28 +13248,9 @@ msgstr ""
 msgid "勤奋PPS系统: Open Log in page"
 msgstr ""
 
-#: src/slic3r/GUI/GUI_App.cpp:3753
-msgid "Check for application update has failed."
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:3754
-#, boost-format
-msgid "You are currently running the latest released version %1%."
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:3757
-#, boost-format
-msgid ""
-"There are no new released versions online. The latest release version is %1%."
-msgstr ""
-
 #: src/slic3r/GUI/GUI_App.cpp:3822 src/slic3r/GUI/WebViewPanel.cpp:1760
 #, boost-format
 msgid "Downloading %1%"
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:3832
-msgid "Downloading of the new version is in progress. Do you want to continue?"
 msgstr ""
 
 #: src/slic3r/GUI/GUI_App.cpp:3860 src/slic3r/GUI/GUI_App.cpp:4204
@@ -15125,10 +15018,6 @@ msgstr ""
 msgid "Untitled"
 msgstr ""
 
-#: src/slic3r/GUI/MainFrame.cpp:599
-msgid "based on Slic3r"
-msgstr "Slic3r 기반"
-
 #: src/slic3r/GUI/MainFrame.cpp:639
 msgid "Show Log in button in application top bar"
 msgstr ""
@@ -15156,43 +15045,6 @@ msgstr "%s 정보"
 msgid "Show about dialog"
 msgstr "대화상자 표시"
 
-#: src/slic3r/GUI/MainFrame.cpp:1366
-#, c-format, boost-format
-msgid "%s &Website"
-msgstr "%s 및 웹사이트"
-
-#: src/slic3r/GUI/MainFrame.cpp:1367 src/slic3r/GUI/MainFrame.cpp:1371
-#: src/slic3r/GUI/MainFrame.cpp:1375
-#, c-format, boost-format
-msgid "Open the %s website in your browser"
-msgstr "브라우저에서 %s 웹 사이트 열기"
-
-#. TRN Item from "Help" menu
-#: src/slic3r/GUI/MainFrame.cpp:1370
-msgid "&Quick Start"
-msgstr ""
-
-#. TRN Item from "Help" menu
-#: src/slic3r/GUI/MainFrame.cpp:1374
-msgid "Sample &G-codes and Models"
-msgstr ""
-
-#: src/slic3r/GUI/MainFrame.cpp:1378
-msgid "Prusa 3D &Drivers"
-msgstr "프라사 3D 및 드라이버"
-
-#: src/slic3r/GUI/MainFrame.cpp:1378
-msgid "Open the Prusa3D drivers download page in your browser"
-msgstr "브라우저에서 Prusa3D 드라이버 다운로드 페이지를 엽니다."
-
-#: src/slic3r/GUI/MainFrame.cpp:1380
-msgid "Software &Releases"
-msgstr "소프트웨어 및 릴리스"
-
-#: src/slic3r/GUI/MainFrame.cpp:1380
-msgid "Open the software releases page in your browser"
-msgstr "브라우저에서 소프트웨어 릴리스 페이지 열기"
-
 #: src/slic3r/GUI/MainFrame.cpp:1390
 msgid "System &Info"
 msgstr "시스템 및 정보"
@@ -15208,15 +15060,6 @@ msgstr "폴더 표시 및 구성"
 #: src/slic3r/GUI/MainFrame.cpp:1392
 msgid "Show user configuration folder (datadir)"
 msgstr "사용자 구성 폴더를 표시 (datadir)"
-
-#: src/slic3r/GUI/MainFrame.cpp:1394
-msgid "Report an I&ssue"
-msgstr " 이슈내용 신고"
-
-#: src/slic3r/GUI/MainFrame.cpp:1394
-#, c-format, boost-format
-msgid "Report an issue on %s"
-msgstr "%s 문제 보고"
 
 #: src/slic3r/GUI/MainFrame.cpp:1399
 msgid "Show Tip of the Day"
@@ -17120,7 +16963,7 @@ msgstr "출력 디렉토리 기억하기"
 
 #: src/slic3r/GUI/Preferences.cpp:302
 msgid ""
-"If this is enabled, Slic3r will prompt the last output directory instead of "
+"If this is enabled, 勤奋PPS系统 will prompt the last output directory instead of "
 "the one containing the input files."
 msgstr ""
 "이 옵션을 사용하면 Slic3r은 입력 파일이 들어있는 디렉터리 대신, 마지막 출력 "
@@ -17132,7 +16975,7 @@ msgstr "백그라운드 프로세싱"
 
 #: src/slic3r/GUI/Preferences.cpp:307
 msgid ""
-"If this is enabled, Slic3r will pre-process objects as soon as they're "
+"If this is enabled, 勤奋PPS系统 will pre-process objects as soon as they're "
 "loaded in order to save time when exporting G-code."
 msgstr ""
 "이 사용 하는 경우 Slic3r는 최대한 빨리 시간을 절약 하기 위해 로드된 G-코드를 "
@@ -17144,7 +16987,7 @@ msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:313
 msgid ""
-"If this is enabled, Slic3r will raise alerts when it detects issues in the "
+"If this is enabled, 勤奋PPS系统 will raise alerts when it detects issues in the "
 "sliced object, that can be resolved with supports (and brim). Examples of "
 "such issues are floating object parts, unsupported extrusions and low bed "
 "adhesion."
@@ -17176,7 +17019,7 @@ msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:345
 msgid ""
-"If enabled, Slic3r downloads updates of built-in system presets in the "
+"If enabled, 勤奋PPS系统 downloads updates of built-in system presets in the "
 "background. These updates are downloaded into a separate temporary location. "
 "When a new preset version becomes available it is offered at application "
 "startup."
@@ -17458,16 +17301,6 @@ msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:571
 msgid "If enabled, useful hints are displayed at startup."
-msgstr ""
-
-#: src/slic3r/GUI/Preferences.cpp:575
-msgid "Notify about new releases"
-msgstr ""
-
-#: src/slic3r/GUI/Preferences.cpp:576
-msgid ""
-"You will be notified about new release after startup acordingly: All = "
-"Regular release and alpha / beta releases. Release only = regular release."
 msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:579
@@ -19670,11 +19503,6 @@ msgstr "수정됨"
 msgid "Update available"
 msgstr "사용가능한 업데이트"
 
-#: src/slic3r/GUI/UpdateDialogs.cpp:46
-#, c-format, boost-format
-msgid "New version of %s is available"
-msgstr "%s의 새 버전을 사용할 수 있습니다"
-
 #: src/slic3r/GUI/UpdateDialogs.cpp:51 src/slic3r/GUI/UpdateDialogs.cpp:106
 msgid "Current version:"
 msgstr "현재 버전:"
@@ -19682,23 +19510,6 @@ msgstr "현재 버전:"
 #: src/slic3r/GUI/UpdateDialogs.cpp:53 src/slic3r/GUI/UpdateDialogs.cpp:108
 msgid "New version:"
 msgstr "새로운 버전:"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:61
-msgid "Changelog & Download"
-msgstr ""
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:68 src/slic3r/GUI/UpdateDialogs.cpp:327
-#: src/slic3r/GUI/UpdateDialogs.cpp:399
-msgid "Open changelog page"
-msgstr "변경 로그 페이지 열기"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:74
-msgid "Open download page"
-msgstr "다운로드 페이지 열기"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:81 src/slic3r/GUI/UpdateDialogs.cpp:114
-msgid "Don't notify about new releases any more"
-msgstr "새로운 수정사항에 대해 더 이상 알림 안 함"
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:103
 msgid "App Update available"
@@ -19728,10 +19539,6 @@ msgstr ""
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:152
 msgid "New version"
-msgstr ""
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:157
-msgid "Run installer after download. (Otherwise file explorer will be opened)"
 msgstr ""
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:162
@@ -19909,16 +19716,6 @@ msgstr ""
 "다음의 %s를 계속 진행하여 새 프리셋을 설정하고 자동 프리셋 업데이트를 사용할"
 "지 여부를 선택하십시오."
 
-#: src/slic3r/GUI/UpdateDialogs.cpp:487
-msgid "For more information please visit our wiki page:"
-msgstr "자세한 정보는 위키 페이지를 참조하십시오 :"
-
-#. TRN %s = PrusaSlicer
-#: src/slic3r/GUI/UpdateDialogs.cpp:491
-#, c-format, boost-format
-msgid "%s 1.40 configuration update"
-msgstr ""
-
 #: src/slic3r/GUI/UpdateDialogs.cpp:505
 msgid "Configuration updates"
 msgstr "구성 업데이트"
@@ -19952,15 +19749,6 @@ msgstr ""
 
 #: src/slic3r/GUI/UpdatesUIManager.cpp:49
 msgid "Local sources"
-msgstr ""
-
-#: src/slic3r/GUI/UpdatesUIManager.cpp:68
-#, boost-format
-msgid ""
-"As an alternative to online sources, profiles can also be updated by "
-"manually loading files containing the updates. This is mostly useful on "
-"computers that are not connected to the internet. Files containing the "
-"configuration updates can be downloaded from <a href=%1%>our website</a>."
 msgstr ""
 
 #: src/slic3r/GUI/UpdatesUIManager.cpp:143
@@ -20208,46 +19996,6 @@ msgstr "익스트루더 번경"
 #: src/slic3r/GUI/WipeTowerDialog.cpp:374
 msgid "From"
 msgstr "발신자"
-
-#: src/slic3r/Utils/AppUpdater.cpp:48
-#, boost-format
-msgid ""
-"Running downloaded instaler of %1% has failed:\n"
-"%2%"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:213
-#, boost-format
-msgid "Internal download error for url %1%:"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:214
-msgid "Destination path is empty."
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:230
-#, boost-format
-msgid "Download from %1% couldn't start:"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:278
-#, boost-format
-msgid "Downloaded file has wrong size. Expected size: %1% Downloaded size: %2%"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:293
-#, boost-format
-msgid ""
-"Failed to write to file or to move %1% to %2%:\n"
-"%3%"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:312
-#, boost-format
-msgid ""
-"Downloading new %1% has failed:\n"
-"%2%"
-msgstr ""
 
 #: src/slic3r/Utils/AstroBox.cpp:76 src/slic3r/Utils/OctoPrint.cpp:219
 #: src/slic3r/Utils/OctoPrint.cpp:268 src/slic3r/Utils/OctoPrint.cpp:673

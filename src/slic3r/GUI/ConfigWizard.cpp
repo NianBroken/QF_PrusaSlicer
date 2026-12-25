@@ -67,7 +67,7 @@
 #include "UnsavedChangesDialog.hpp"
 #include "UpdatesUIManager.hpp"
 #include "Plater.hpp" // #ysFIXME - implement getter for preset_archive_database from GetApp()???
-#include "slic3r/Utils/AppUpdater.hpp"
+#include <wx/stdpaths.h>
 #include "slic3r/GUI/I18N.hpp"
 #include "slic3r/Config/Version.hpp"
 
@@ -87,11 +87,10 @@ namespace GUI {
 using Config::Snapshot;
 using Config::SnapshotDB;
 
-bool Bundle::load(fs::path source_path, BundleLocation location, bool ais_prusa_bundle)
+bool Bundle::load(fs::path source_path, BundleLocation location)
 {
     this->preset_bundle = std::make_unique<PresetBundle>();
     this->location = location;
-    this->is_prusa_bundle = ais_prusa_bundle;
 
     std::string path_string = source_path.string();
     size_t presets_loaded;
@@ -128,7 +127,6 @@ Bundle::Bundle(Bundle &&other)
     : preset_bundle(std::move(other.preset_bundle))
     , vendor_profile(other.vendor_profile)
     , location(other.location)
-    , is_prusa_bundle(other.is_prusa_bundle)
 {
     other.vendor_profile = nullptr;
 }
@@ -145,19 +143,7 @@ BundleMap BundleMap::load()
     using DirData = std::pair<const fs::path&, BundleLocation>;
     const std::vector<DirData> dir_list { {vendor_dir, BundleLocation::IN_VENDOR}, {archive_dir, BundleLocation::IN_ARCHIVE}, {rsrc_vendor_dir, BundleLocation::IN_RESOURCES} };
 
-    // The wizard requires the primary bundle. Prefer the installed and cached copies before the packaged copy.
-    for (const auto& [directory, location] : dir_list) {
-        auto bundle_path = (directory / PresetBundle::PRUSA_BUNDLE).replace_extension(".ini");
-        if (!fs::exists(bundle_path))
-            continue;
-        Bundle prusa_bundle;
-        if (prusa_bundle.load(std::move(bundle_path), location, true)) {
-            res.emplace(PresetBundle::PRUSA_BUNDLE, std::move(prusa_bundle));
-            break;
-        }
-    }
-
-    // Load the other bundles in the datadir/vendor directory
+    // Load selected bundles from the installed, cached and packaged profiles.
     // and then additionally from datadir/cache/vendor (archive) and resources/profiles.
     // Should we concider case where archive has older profiles than resources (shouldnt happen)? -> YES, it happens during re-configuration when running older PS after newer version
     for (const auto& dir : dir_list) {
@@ -233,22 +219,6 @@ BundleMap BundleMap::load()
 
     return res;
 }
-
-Bundle& BundleMap::prusa_bundle()
-{
-    auto it = find(PresetBundle::PRUSA_BUNDLE);
-    if (it == end()) {
-        throw Slic3r::RuntimeError("ConfigWizard: Internal error in BundleMap: PRUSA_BUNDLE not loaded");
-    }
-
-    return it->second;
-}
-
-const Bundle& BundleMap::prusa_bundle() const
-{
-    return const_cast<BundleMap*>(this)->prusa_bundle();
-}
-
 
 // Printer model picker GUI control
 
@@ -639,22 +609,7 @@ PageUpdateManager::PageUpdateManager(ConfigWizard* parent_in)
 
     manager = std::make_unique<RepositoryUpdateUIManager>(this, wxGetApp().get_preset_updater_wrapper(), em);
 
-    warning_text = new wxStaticText(this, wxID_ANY, _L("WARNING: Select at least one source."));
-    warning_text->SetFont(wxGetApp().bold_font());
-    warning_text->Hide();
-
-    warning_text->Bind(wxEVT_UPDATE_UI, [this](wxUpdateUIEvent& event) {
-        const bool show_warning = !manager->has_selections();
-        if (warning_text->IsShown() != show_warning) {
-            warning_text->Show(show_warning);
-            this->Layout();
-        }
-    });
-
-    auto sizer = manager->get_sizer();
-    sizer->Add(warning_text, 0, wxEXPAND | wxTOP, 2 * em);
-
-    append(sizer, 0, wxTOP, 2 * em);
+    append(manager->get_sizer(), 0, wxTOP, 2 * em);
 
     this->Bind(wxEVT_SHOW, [this, parent_in](wxShowEvent& evt) {
 
@@ -666,27 +621,15 @@ PageUpdateManager::PageUpdateManager(ConfigWizard* parent_in)
             });
         };
 
-        if (evt.IsShown())
+        if (evt.IsShown()) {
             is_active = true;
-        else if (is_active && parent_in->IsShown()) {
-            if (manager->has_selections()) {
-
-                if (wizard_p()->can_clear_printer_pages()) {
-                    wxBusyCursor wait;
-                    if (manager->set_selected_repositories()) {
-                        wizard_p()->is_config_from_archive = true;
-                        wizard_p()->set_config_updated_from_archive(true, true);
-                    }
-                    else
-                        revert_page_selection();
-                }
-                else
-                    revert_page_selection();
-            }
-            else 
-                revert_page_selection();
-
+        } else if (is_active && parent_in->IsShown()) {
             is_active = false;
+            if (!wizard_p()->can_clear_printer_pages() || !manager->set_selected_repositories()) {
+                revert_page_selection();
+                return;
+            }
+            wizard_p()->set_config_updated_from_archive(true, manager->has_selections());
         }
     });
 }
@@ -818,17 +761,6 @@ std::set<std::string> PagePrinters::get_selected_models()
     return ret_set;
 }
 
-void PagePrinters::set_run_reason(ConfigWizard::RunReason run_reason)
-{
-    if (is_primary_printer_page
-        && (run_reason == ConfigWizard::RR_DATA_EMPTY || run_reason == ConfigWizard::RR_DATA_LEGACY)
-        && printer_pickers.size() > 0 
-        && printer_pickers[0]->vendor_id == PresetBundle::PRUSA_BUNDLE) {
-        printer_pickers[0]->select_one(0, true);
-    }
-}
-
-
 const std::string PageMaterials::EMPTY;
 const std::string PageMaterials::TEMPLATES = "templates";
 
@@ -898,7 +830,6 @@ PageMaterials::PageMaterials(ConfigWizard *parent, Materials *materials, wxStrin
     html_window = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition,
         wxSize(60 * em, 20 * em), wxHW_SCROLLBAR_AUTO);
     html_window->Bind(wxEVT_HTML_LINK_CLICKED, [](wxHtmlLinkEvent& event) {
-        wxGetApp().open_browser_with_warning_dialog(event.GetLinkInfo().GetHref());
         event.Skip(false);
         });
     append(html_window, 0, wxEXPAND);
@@ -997,7 +928,7 @@ void PageMaterials::set_compatible_printers_html_window(const std::vector<std::s
             }
         }
         // TRN PrusaSlicer-Medical ConfigWizard: Materials"
-        wxString zero_line = _L("The list of validated workflows for Medical One can be found in this <a href=\"prusa.io/m1-validation\">article</a>. Profiles for other materials are not verified by the material manufacturer and therefore may not correspond to the current version of the material.");
+        wxString zero_line = _L("Unverified material profiles may not correspond to the current version of the material. Verify the material profile before use.");
         if (!has_medical) {
             zero_line.Clear();
         }
@@ -1476,7 +1407,7 @@ void PageMaterials::on_activate()
 }
 
 
-const char *PageCustom::default_profile_name = "My Settings";
+const char *PageCustom::default_profile_name = L("Generic FFF Printer");
 
 PageCustom::PageCustom(ConfigWizard *parent)
     : ConfigWizardPage(parent, _L("Custom Printer Setup"), _L("Custom Printer"))
@@ -1485,7 +1416,7 @@ PageCustom::PageCustom(ConfigWizard *parent)
     auto *label = new wxStaticText(this, wxID_ANY, _L("Custom profile name:"));
 
     wxBoxSizer* profile_name_sizer = new wxBoxSizer(wxVERTICAL);
-    profile_name_editor = new SavePresetDialog::Item{ this, profile_name_sizer, default_profile_name, wxGetApp().preset_bundle};
+    profile_name_editor = new SavePresetDialog::Item{ this, profile_name_sizer, _u8L(default_profile_name), wxGetApp().preset_bundle};
     profile_name_editor->Enable(false);
 
     cb_custom->Bind(wxEVT_CHECKBOX, [this](wxCommandEvent &) {
@@ -1498,23 +1429,18 @@ PageCustom::PageCustom(ConfigWizard *parent)
     append(profile_name_sizer);
 }
 
+void PageCustom::set_custom_wanted(bool wanted)
+{
+    cb_custom->SetValue(wanted);
+    profile_name_editor->Enable(wanted);
+}
+
 PageUpdate::PageUpdate(ConfigWizard *parent)
     : ConfigWizardPage(parent, _L("Automatic updates"), _L("Updates"))
-    , version_check(true)
     , preset_update(true)
 {
     const AppConfig *app_config = wxGetApp().app_config;
     auto boldfont = wxGetApp().bold_font();
-
-    auto *box_slic3r = new wxCheckBox(this, wxID_ANY, _L("Check for application updates"));
-    box_slic3r->SetValue(app_config->get("notify_release") != "none");
-    append(box_slic3r);
-    append_text(wxString::Format(_L(
-        "If enabled, %s checks for new application versions online. When a new version becomes available, "
-         "a notification is displayed at the next application startup (never during program usage). "
-         "This is only a notification mechanisms, no automatic installation is done."), SLIC3R_APP_NAME));
-
-    append_spacer(VERTICAL_SPACING);
 
     auto *box_presets = new wxCheckBox(this, wxID_ANY, _L("Update built-in Presets automatically"));
     box_presets->SetValue(app_config->get_bool("preset_update"));
@@ -1530,7 +1456,6 @@ PageUpdate::PageUpdate(ConfigWizard *parent)
     append(label_bold);
     append_text(_L("Additionally a backup snapshot of the whole configuration is created before an update is applied."));
 
-    box_slic3r->Bind(wxEVT_CHECKBOX, [this](wxCommandEvent &event) { this->version_check = event.IsChecked(); });
     box_presets->Bind(wxEVT_CHECKBOX, [this](wxCommandEvent &event) { this->preset_update = event.IsChecked(); });
 }
 
@@ -1555,7 +1480,7 @@ namespace {
     wxString get_downloads_path()
     {
         // call objective-c implementation
-        return wxString::FromUTF8(get_downloads_path_mac());
+        return wxStandardPaths::Get().GetUserDir(wxStandardPaths::Dir_Downloads);
     }
 #else
     wxString get_downloads_path()
@@ -1639,46 +1564,7 @@ PageDownloader::PageDownloader(ConfigWizard* parent)
     bool box_allow_value = (app_config->has("downloader_url_registered") ? app_config->get_bool("downloader_url_registered") : true);
     box_allow_downloads->SetValue(box_allow_value);
     append(box_allow_downloads);
-
-    // append info line with link on printables.com
-    {
-        const int em = parent->em_unit();
-        wxHtmlWindow* html_window = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxSize(60 * em, 5 * em), wxHW_SCROLLBAR_NEVER);
-
-        html_window->Bind(wxEVT_HTML_LINK_CLICKED, [](wxHtmlLinkEvent& event) {
-            wxGetApp().open_browser_with_warning_dialog(event.GetLinkInfo().GetHref());
-            event.Skip(false);
-            });
-
-        append(html_window);
-
-        const auto text_clr = wxGetApp().get_label_clr_default();
-        const auto bgr_clr_str = wxGetApp().get_html_bg_color(parent);
-        const auto text_clr_str = encode_color(ColorRGB(text_clr.Red(), text_clr.Green(), text_clr.Blue()));
-
-        const wxString link_web = format_wxstr("<a href = \"%1%\">%1%</a>", "Printables.com");
-        // TRN ConfigWizard : "link" is a word from phrase
-        // "For a list of supported websites, follow this link"
-        const wxString link_help = format_wxstr("<a href = \"%1%\">%2%</a>", "https://help.prusa3d.com/article/opening-models-in-prusaslicer-from-supported-websites_399198", _L("link"));
-
-        // TRN ConfigWizard : Downloader : %1% = "printables.com", "%2%" = "link"
-        const wxString main_text = format_wxstr(_L("Enable this option to open models from supported websites (e.g. %1%) with a single click. For a list of supported websites, follow this %2%."
-        ), link_web, link_help);
-
-        const wxFont& font = this->GetFont();
-        const int fs = font.GetPointSize();
-        int size[] = { fs,fs,fs,fs,fs,fs,fs };
-        html_window->SetFonts(font.GetFaceName(), font.GetFaceName(), size);
-
-        html_window->SetPage(format_wxstr(
-            "<html><body bgcolor=%1% link=%2%>"
-            "<font color=%2% size=\"3\">%3%</font>"
-            "</body></html>"
-            , bgr_clr_str
-            , text_clr_str
-            , main_text
-        ));
-    }
+    append_text(_L("Enable this option to import models from supported websites, such as Printables.com."));
 
 #if defined(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION) 
     append_text(wxString::Format(_L(
@@ -1906,7 +1792,6 @@ PageVendors::PageVendors(ConfigWizard* parent, std::string repo_id /*= wxEmptySt
 
     for (const std::pair<std::wstring, const VendorProfile*>& v : vendors) {
         const VendorProfile* vendor = v.second;
-//!        if (vendor->id == PresetBundle::PRUSA_BUNDLE) { continue; }
         if (vendor && vendor->templates_profile)
             continue;
 
@@ -2554,17 +2439,6 @@ const std::string& Materials::get_material_vendor(const Preset *preset)
 
 // priv
 
-static const std::unordered_map<std::string, std::pair<std::string, std::string>> legacy_preset_map {{
-    { "Original Prusa i3 MK2.ini",                           std::make_pair("MK2S", "0.4") },
-    { "Original Prusa i3 MK2 MM Single Mode.ini",            std::make_pair("MK2SMM", "0.4") },
-    { "Original Prusa i3 MK2 MM Single Mode 0.6 nozzle.ini", std::make_pair("MK2SMM", "0.6") },
-    { "Original Prusa i3 MK2 MultiMaterial.ini",             std::make_pair("MK2SMM", "0.4") },
-    { "Original Prusa i3 MK2 MultiMaterial 0.6 nozzle.ini",  std::make_pair("MK2SMM", "0.6") },
-    { "Original Prusa i3 MK2 0.25 nozzle.ini",               std::make_pair("MK2S", "0.25") },
-    { "Original Prusa i3 MK2 0.6 nozzle.ini",                std::make_pair("MK2S", "0.6") },
-    { "Original Prusa i3 MK3.ini",                           std::make_pair("MK3",  "0.4") },
-}};
-
 void ConfigWizard::priv::load_pages()
 {
     wxWindowUpdateLocker freeze_guard(q);
@@ -2578,80 +2452,68 @@ void ConfigWizard::priv::load_pages()
     index->add_page(page_login);
     index->add_page(page_update_manager);
 
-    if (is_config_from_archive) {
+    for (auto *page : pages_fff)
+        index->add_page(page);
 
-        // Printers
-        if (!only_sla_mode)
-            for (const auto page : pages_fff)
-                index->add_page(page);
+    for (const auto page : pages_msla)
+        index->add_page(page);
 
-        for (const auto page : pages_msla)
-            index->add_page(page);
 
-        if (!only_sla_mode) {
+    for (const auto& repos : repositories) {
+        if (!repos.vendors_page)
+            continue;
+        index->add_page(repos.vendors_page);
 
-            for (const auto& repos : repositories) {
-                if (!repos.vendors_page)
-                    continue;
-                index->add_page(repos.vendors_page);
-
-                // Copy pages names from map to vector, so we can sort it without case sensitivity
-                std::vector<std::pair<std::wstring, std::string>> sorted_vendors;
-                for (const auto& pages : repos.printers_pages) {
-                    sorted_vendors.emplace_back(boost::algorithm::to_lower_copy(boost::nowide::widen(pages.first)), pages.first);
-                }
-                std::sort(sorted_vendors.begin(), sorted_vendors.end(), [](const std::pair<std::wstring, std::string>& a, const std::pair<std::wstring, std::string>& b) {
-                    return a.first < b.first;
-                    });
-
-                for (const std::pair<std::wstring, std::string>& v : sorted_vendors) {
-                    const auto& pages = repos.printers_pages.find(v.second);
-                    if (pages == repos.printers_pages.end())
-                        continue; // Should not happen
-                    for (PagePrinters* page : { pages->second.first, pages->second.second })
-                        if (page && page->install)
-                            index->add_page(page);
-                }
-            }
-
-            index->add_page(page_custom);
-            if (page_custom->custom_wanted()) {
-                index->add_page(page_firmware);
-                index->add_page(page_bed);
-                index->add_page(page_bvolume);
-                index->add_page(page_diams);
-                index->add_page(page_temps);
-            }
-
-            // Filaments & Materials
-            if (any_fff_selected) { index->add_page(page_filaments); }
-            // Filaments page if only custom printer is selected 
-            const AppConfig* app_config = wxGetApp().app_config;
-            if (!any_fff_selected && (custom_printer_selected || custom_printer_in_bundle) && (app_config->get("no_templates") == "0")) {
-                update_materials(T_ANY);
-                index->add_page(page_filaments);
-            }
+        // Copy pages names from map to vector, so we can sort it without case sensitivity
+        std::vector<std::pair<std::wstring, std::string>> sorted_vendors;
+        for (const auto& pages : repos.printers_pages) {
+            sorted_vendors.emplace_back(boost::algorithm::to_lower_copy(boost::nowide::widen(pages.first)), pages.first);
         }
+        std::sort(sorted_vendors.begin(), sorted_vendors.end(), [](const std::pair<std::wstring, std::string>& a, const std::pair<std::wstring, std::string>& b) {
+            return a.first < b.first;
+            });
 
-        if (any_sla_selected) 
-            index->add_page(page_sla_materials);
-
-        index->add_page(page_update);
-        index->add_page(page_downloader);
-        index->add_page(page_reload_from_disk);
-    #ifdef _WIN32
-        index->add_page(page_files_association);
-    #endif // _WIN32
-        index->add_page(page_mode);
-
+        for (const std::pair<std::wstring, std::string>& v : sorted_vendors) {
+            const auto& pages = repos.printers_pages.find(v.second);
+            if (pages == repos.printers_pages.end())
+                continue; // Should not happen
+            for (PagePrinters* page : { pages->second.first, pages->second.second })
+                if (page && page->install)
+                    index->add_page(page);
+        }
     }
 
-    if (former_active != page_update_manager) {
-        if (pages_fff.empty() && pages_msla.empty() && installed_multivendors_repos())
-            index->go_to(repositories[0].vendors_page); // Activate Vendor page, if no one printer is selected
-        else
-            index->go_to(former_active);   // Will restore the active item/page if possible
+    index->add_page(page_custom);
+    if (page_custom->custom_wanted()) {
+        index->add_page(page_firmware);
+        index->add_page(page_bed);
+        index->add_page(page_bvolume);
+        index->add_page(page_diams);
+        index->add_page(page_temps);
     }
+
+    // Filaments & Materials
+    if (any_fff_selected) { index->add_page(page_filaments); }
+    // Filaments page for a custom printer.
+    const AppConfig* app_config = wxGetApp().app_config;
+    if (!any_fff_selected && (custom_printer_selected || custom_printer_in_bundle) && (app_config->get("no_templates") == "0")) {
+        update_materials(T_ANY);
+        index->add_page(page_filaments);
+    }
+
+    if (any_sla_selected)
+        index->add_page(page_sla_materials);
+
+    index->add_page(page_update);
+    index->add_page(page_downloader);
+    index->add_page(page_reload_from_disk);
+#ifdef _WIN32
+    index->add_page(page_files_association);
+#endif // _WIN32
+    index->add_page(page_mode);
+
+    if (former_active != page_update_manager)
+        index->go_to(former_active);
 
     q->Layout();
 // This Refresh() is needed to avoid ugly artifacts after printer selection, when no one vendor was selected from the very beginnig
@@ -2673,12 +2535,10 @@ void ConfigWizard::priv::init_dialog_size()
         9*disp_rect.height / 10);
 
     int min_width = em();
-    if (only_sla_mode)
-        for (auto page : pages_msla)
-            min_width = std::max(min_width, page->get_width());
-    else
-        for (auto page : pages_fff)
-            min_width = std::max(min_width, page->get_width());
+    for (const auto *page : pages_fff)
+        min_width = std::max(min_width, page->get_width());
+    for (const auto *page : pages_msla)
+        min_width = std::max(min_width, page->get_width());
 
     const int width_hint = index->GetSize().GetWidth() + std::max(90 * em(), min_width + 30 * em());    // XXX: magic constant, I found no better solution
     if (width_hint < window_rect.width) {
@@ -2695,21 +2555,7 @@ void ConfigWizard::priv::load_vendors()
 
     // Load up the set of vendors / models / variants the user has had enabled up till now
     AppConfig *app_config = wxGetApp().app_config;
-    if (! app_config->legacy_datadir()) {
-        appconfig_new.set_vendors(*app_config);
-    } else {
-        // In case of legacy datadir, try to guess the preference based on the printer preset files that are present
-        const auto printer_dir = fs::path(Slic3r::data_dir()) / "printer";
-        for (auto &dir_entry : boost::filesystem::directory_iterator(printer_dir))
-            if (Slic3r::is_ini_file(dir_entry)) {
-                auto needle = legacy_preset_map.find(dir_entry.path().filename().string());
-                if (needle == legacy_preset_map.end()) { continue; }
-
-                const auto &model = needle->second.first;
-                const auto &variant = needle->second.second;
-                appconfig_new.set_variant("PrusaResearch", model, variant, true);
-            }
-    }
+    appconfig_new.set_vendors(*app_config);
 
     for (const auto& printer : wxGetApp().preset_bundle->printers) {
         if (!printer.is_default && !printer.is_system && printer.is_visible) {
@@ -2841,21 +2687,18 @@ void ConfigWizard::priv::create_vendor_printers_page(const std::string& repo_id,
     PagePrinters* pageFFF = nullptr;
     PagePrinters* pageSLA = nullptr;
 
-    const bool is_prusa_vendor = vendor->name.find("Prusa") != std::string::npos;
     const unsigned indent = from_single_vendor_repo ? 0 : 1;
 
     if (is_fff_technology) 
     {
-        pageFFF = new PagePrinters(q, vendor->name + " " +_L("FFF Technology Printers"), vendor->name + (is_prusa_vendor ? "" : " FFF"), *vendor, indent, T_FFF);
+        pageFFF = new PagePrinters(q, vendor->name + " " +_L("FFF Technology Printers"), vendor->name + (from_single_vendor_repo ? "" : " FFF"), *vendor, indent, T_FFF);
         pageFFF->install = install;
-        if (only_sla_mode)
-            only_sla_mode = false;
         add_page(pageFFF);
     }
 
     if (is_sla_technology) 
     {
-        pageSLA = new PagePrinters(q, vendor->name + " " + _L("SLA Technology Printers"), vendor->name + (is_prusa_vendor ? "" : " MLSA"), *vendor, indent, T_SLA);
+        pageSLA = new PagePrinters(q, vendor->name + " " + _L("SLA Technology Printers"), vendor->name + (from_single_vendor_repo ? "" : " SLA"), *vendor, indent, T_SLA);
         pageSLA->install = install;
         add_page(pageSLA);
     }
@@ -2882,6 +2725,9 @@ void ConfigWizard::priv::create_vendor_printers_page(const std::string& repo_id,
 void ConfigWizard::priv::set_run_reason(RunReason run_reason)
 {
     this->run_reason = run_reason;
+    custom_choice_set_by_user = false;
+    custom_printer_selected = run_reason == ConfigWizard::RR_DATA_EMPTY;
+    page_custom->set_custom_wanted(custom_printer_selected);
     for (auto &page : all_pages) {
         page->set_run_reason(run_reason);
     }
@@ -2946,7 +2792,8 @@ void ConfigWizard::priv::update_materials(Technology technology)
 
 void ConfigWizard::priv::on_custom_setup(const bool custom_wanted)
 {
-	custom_printer_selected = custom_wanted;
+    custom_choice_set_by_user = true;
+    custom_printer_selected = custom_wanted;
     load_pages();
 }
 
@@ -2956,7 +2803,10 @@ void ConfigWizard::priv::on_printer_pick(PagePrinters *page, const PrinterPicker
         check_fff_selected() != any_fff_selected) {
         any_fff_selected = check_fff_selected();
         any_sla_selected = check_sla_selected();
-
+        if (run_reason == ConfigWizard::RR_DATA_EMPTY && !custom_choice_set_by_user) {
+            custom_printer_selected = !any_fff_selected && !any_sla_selected;
+            page_custom->set_custom_wanted(custom_printer_selected);
+        }
         load_pages();
     }
 
@@ -3086,25 +2936,14 @@ bool ConfigWizard::priv::can_finish()
 {
     if (index->active_page() == page_update_manager)
         return false;
-    // Set enabling fo "Finish" button -> there should to be selected at least one printer
+    if (custom_printer_selected && !page_custom->is_valid_profile_name())
+        return false;
     return any_fff_selected || any_sla_selected || custom_printer_selected || custom_printer_in_bundle;
-}
-
-bool ConfigWizard::priv::can_go_next()
-{
-    if (index->active_page() == page_update_manager)
-        return page_update_manager->manager->has_selections();
-    return true;
 }
 
 bool ConfigWizard::priv::can_show_next()
 {
-    const bool is_last = index->active_is_last();
-
-    if (index->active_page() == page_update_manager && is_last)
-        return true;
-
-    return !is_last;
+    return !index->active_is_last();
 }
 
 bool ConfigWizard::priv::can_select_all()
@@ -3128,10 +2967,8 @@ bool ConfigWizard::priv::on_bnt_finish()
      * than last changes wouldn't be updated for filaments/materials.
      * SO, do that before check_and_install_missing_materials()
      */
-    if (page_filaments)
-        page_filaments->check_and_update_presets();
-    if (page_sla_materials)
-        page_sla_materials->check_and_update_presets();
+    page_filaments->check_and_update_presets();
+    page_sla_materials->check_and_update_presets();
     
     // Even if we have only custom printer installed, check filament selection. 
     // Template filaments could be selected in this case. 
@@ -3352,18 +3189,10 @@ bool ConfigWizard::priv::apply_config(AppConfig *app_config, PresetBundle *prese
         }
         return ptAny;
     };
-    // Prusa printers are considered first, then 3rd party.
-    if (preferred_pt = get_preferred_printer_technology("PrusaResearch", bundles.prusa_bundle());
-        preferred_pt == ptAny || (preferred_pt == ptSLA && suppress_sla_printer)) {
-        for (const auto& bundle : bundles) {
-            if (bundle.second.is_prusa_bundle) { continue; }
-            if (PrinterTechnology pt = get_preferred_printer_technology(bundle.first, bundle.second); pt == ptAny)
-                continue;
-            else if (preferred_pt == ptAny)
-                preferred_pt = pt;
-            if(!(preferred_pt == ptAny || (preferred_pt == ptSLA && suppress_sla_printer)))
-                break;
-        }
+    for (const auto& [vendor_id, bundle] : bundles) {
+        preferred_pt = get_preferred_printer_technology(vendor_id, bundle);
+        if (preferred_pt != ptAny)
+            break;
     }
 
     if (show_info_msg)
@@ -3381,13 +3210,6 @@ bool ConfigWizard::priv::apply_config(AppConfig *app_config, PresetBundle *prese
     std::vector<std::string> install_bundles;
     for (const auto &pair : bundles) {
         if (pair.second.location == BundleLocation::IN_VENDOR) { continue; }
-
-        if (pair.second.is_prusa_bundle) {
-            // Always install Prusa bundle, because it has a lot of filaments/materials
-            // likely to be referenced by other profiles.
-            install_bundles.emplace_back(pair.first);
-            continue;
-        }
 
         const auto vendor = enabled_vendors.find(pair.first);
         if (vendor == enabled_vendors.end()) {
@@ -3493,18 +3315,12 @@ bool ConfigWizard::priv::apply_config(AppConfig *app_config, PresetBundle *prese
             variant.clear();
         return std::string();
     };
-    // Prusa printers are considered first, then 3rd party.
-    if (preferred_model = get_preferred_printer_model("PrusaResearch", bundles.prusa_bundle(), preferred_variant);
-        preferred_model.empty()) {
-        for (const auto& bundle : bundles) {
-            if (bundle.second.is_prusa_bundle) { continue; }
-            if (preferred_model = get_preferred_printer_model(bundle.first, bundle.second, preferred_variant);
-                !preferred_model.empty())
-                    break;
-        }
+    for (const auto& [vendor_id, bundle] : bundles) {
+        preferred_model = get_preferred_printer_model(vendor_id, bundle, preferred_variant);
+        if (!preferred_model.empty())
+            break;
     }
 
-    // if unsaved changes was not cheched till this moment
     if (!check_unsaved_preset_changes) {
         if ((check_unsaved_preset_changes = !preferred_model.empty())) {
             header = _L("A new Printer was installed and it will be activated.");
@@ -3591,7 +3407,6 @@ bool ConfigWizard::priv::apply_config(AppConfig *app_config, PresetBundle *prese
 
     app_config->set_vendors(appconfig_new);
 
-    app_config->set("notify_release", page_update->version_check ? "all" : "none");
     app_config->set("preset_update", page_update->preset_update ? "1" : "0");
     app_config->set("export_sources_full_pathnames", page_reload_from_disk->full_pathnames ? "1" : "0");
 
@@ -3618,7 +3433,7 @@ bool ConfigWizard::priv::apply_config(AppConfig *app_config, PresetBundle *prese
         preset_bundle->load_presets(*app_config, ForwardCompatibilitySubstitutionRule::EnableSilentDisableSystem, 
                                     {preferred_model, preferred_variant, first_added_filament, first_added_sla_material});
 
-    if (!only_sla_mode && page_custom->custom_wanted() && page_custom->is_valid_profile_name()) {
+    if (page_custom->custom_wanted()) {
         // if unsaved changes was not cheched till this moment
         if (!check_unsaved_preset_changes && 
             !wxGetApp().check_and_keep_current_preset_changes(caption, _L("Custom printer was installed and it will be activated."), act_btns, &apply_keeped_changes))
@@ -3795,47 +3610,36 @@ bool ConfigWizard::priv::can_clear_printer_pages()
 
 void ConfigWizard::priv::clear_printer_pages()
 {
-    auto delelete_page = [this](PagePrinters* page) {
-        // unselect page to correct process those changes in app_config
+    auto delete_page = [this](PagePrinters* page) {
         unselect(page);
-
-        // remove page
-        hscroll->RemoveChild(page);// Under OSX call of Reparent(nullptr) causes a crash, so as a workaround use RemoveChild() instead
+        all_pages.erase(std::remove(all_pages.begin(), all_pages.end(), page), all_pages.end());
+        hscroll->RemoveChild(page);
         page->Destroy();
     };
 
     for (PagePrinters* page : pages_fff)
-        delelete_page(page);
-    pages_fff.clear();
-
+        delete_page(page);
     for (PagePrinters* page : pages_msla)
-        delelete_page(page);
-    pages_msla.clear();
+        delete_page(page);
 
     for (Repository& repo : repositories) {
         if (!repo.vendors_page)
             continue;
-        for (auto& [name, printers] : repo.printers_pages) {
-            if (printers.first) delelete_page(printers.first);
-            if (printers.second) delelete_page(printers.second);
+        for (const auto& entry : repo.printers_pages) {
+            if (entry.second.first) delete_page(entry.second.first);
+            if (entry.second.second) delete_page(entry.second.second);
         }
+        all_pages.erase(std::remove(all_pages.begin(), all_pages.end(), repo.vendors_page), all_pages.end());
+        hscroll->RemoveChild(repo.vendors_page);
+        repo.vendors_page->Destroy();
     }
+    pages_fff.clear();
+    pages_msla.clear();
     repositories.clear();
-}
-
-bool ConfigWizard::priv::installed_multivendors_repos()
-{
-    for (const auto& repo : repositories)
-        if (repo.vendors_page)
-            return true;
-    return false;
 }
 
 void ConfigWizard::priv::load_pages_from_archive()
 {
-    if (!is_config_from_archive)
-        return;
-
     wxBusyCursor wait; 
     wxWindowUpdateLocker freeze_guard(q);
 
@@ -3847,9 +3651,6 @@ void ConfigWizard::priv::load_pages_from_archive()
     const auto* puw = wxGetApp().get_preset_updater_wrapper();
 
     const SharedArchiveRepositoryVector& archs = puw->get_all_archive_repositories();
-
-    only_sla_mode = true;
-    bool is_primary_printer_page_set = false;
 
     for (const auto* archive : archs) {
         const auto& data = archive->get_manifest();
@@ -3880,43 +3681,14 @@ void ConfigWizard::priv::load_pages_from_archive()
             }
             else
             {
-                // it's single prusa vendor repository
                 create_vendor_printers_page(data.id, vendors[0], true, true);
-
-                if (!is_primary_printer_page_set && !pages_fff.empty())
-                {
-                    pages_fff.back()->is_primary_printer_page = true;
-                    is_primary_printer_page_set = true;
-                }
-                else if (!is_primary_printer_page_set && !pages_msla.empty())
-                {
-                    pages_msla.back()->is_primary_printer_page = true;
-                    is_primary_printer_page_set = true;
-                }
             }
         }
-
-    }
-
-    if (only_sla_mode && installed_multivendors_repos()) {
-        only_sla_mode = false;
-    }
-
-    if (!only_sla_mode) {
-        add_page(page_custom = new PageCustom(q));
-        custom_printer_selected = page_custom->custom_wanted();
     }
 
     any_sla_selected = check_sla_selected();
-    any_fff_selected = !only_sla_mode && check_fff_selected();
+    any_fff_selected = check_fff_selected();
 
-    if(!only_sla_mode && !page_filaments)
-        add_page(page_filaments = new PageMaterials(q, &filaments,
-            _L("Filament Profiles Selection"), _L("Filaments"), _L("Type:")));
-    if (!page_sla_materials)
-        add_page(page_sla_materials = new PageMaterials(q, &sla_materials,
-            _L("SLA Material Profiles Selection") + " ", _L("SLA Materials"), _L("Type:")));
-    
     check_and_install_missing_materials(T_ANY);
     update_materials(T_ANY);
     if (any_fff_selected)
@@ -3992,12 +3764,12 @@ ConfigWizard::ConfigWizard(wxWindow *parent)
     p->add_page(p->page_welcome = new PageWelcome(this));
     p->add_page(p->page_login = new ConfigWizardWebViewPage(this));
     p->add_page(p->page_update_manager = new PageUpdateManager(this));
+    p->add_page(p->page_custom = new PageCustom(this));
+    p->add_page(p->page_filaments = new PageMaterials(this, &p->filaments,
+        _L("Filament Profiles Selection"), _L("Filaments"), _L("Type:")));
+    p->add_page(p->page_sla_materials = new PageMaterials(this, &p->sla_materials,
+        _L("SLA Material Profiles Selection") + " ", _L("SLA Materials"), _L("Type:")));
 
-    // other pages will be loaded later after confirm repositories selection
-
-    p->load_pages();
-    p->index->go_to(size_t{ 0 });
-    
     p->add_page(p->page_update   = new PageUpdate(this));
     p->add_page(p->page_downloader = new PageDownloader(this));
     p->add_page(p->page_reload_from_disk = new PageReloadFromDisk(this));
@@ -4010,6 +3782,9 @@ ConfigWizard::ConfigWizard(wxWindow *parent)
     p->add_page(p->page_bvolume  = new PageBuildVolume(this));
     p->add_page(p->page_diams    = new PageDiameters(this));
     p->add_page(p->page_temps    = new PageTemperatures(this));
+
+    p->load_pages();
+    p->index->go_to(size_t{ 0 });
 
     vsizer->Add(topsizer, 1, wxEXPAND | wxALL, DIALOG_MARGIN);
     vsizer->Add(hline, 0, wxEXPAND | wxLEFT | wxRIGHT, VERTICAL_SPACING);
@@ -4027,11 +3802,6 @@ ConfigWizard::ConfigWizard(wxWindow *parent)
 
     p->btn_prev->Bind(wxEVT_BUTTON, [this](const wxCommandEvent &) { this->p->index->go_prev(); });
 
-    p->btn_prev->Bind(wxEVT_UPDATE_UI, [this](wxUpdateUIEvent& evt)
-    {
-        evt.Enable(p->can_go_next());
-    });
-
     p->btn_next->Bind(wxEVT_BUTTON, [this](const wxCommandEvent &)
     {
         // check, that there is selected at least one filament/material
@@ -4042,18 +3812,7 @@ ConfigWizard::ConfigWizard(wxWindow *parent)
         	! p->check_and_install_missing_materials(dynamic_cast<PageMaterials*>(active_page)->materials->technology))
         	// In that case don't leave the page and the function above queried the user whether to install default materials.
             return;
-        if (active_page == p->page_update_manager && p->index->active_is_last()) {
-            size_t next_active = p->index->pages_cnt();
-            p->page_update_manager->Hide();
-            p->index->go_to(next_active);
-            return;
-        }
         this->p->index->go_next();
-    });
-
-    p->btn_next->Bind(wxEVT_UPDATE_UI, [this](wxUpdateUIEvent& evt)
-    {
-        evt.Enable(p->can_go_next());
     });
 
     p->btn_finish->Bind(wxEVT_BUTTON, [this](const wxCommandEvent &)
@@ -4120,9 +3879,8 @@ bool ConfigWizard::run(RunReason reason, StartPage start_page)
     GUI_App &app = wxGetApp();
 
     p->set_run_reason(reason);
+    p->set_config_updated_from_archive(true, false);
     p->set_start_page(start_page);
-    p->is_config_from_archive = reason == RR_USER;
-    p->set_config_updated_from_archive(p->is_config_from_archive, false);
 
     if (ShowModal() == wxID_OK) {
         bool apply_keeped_changes = false;

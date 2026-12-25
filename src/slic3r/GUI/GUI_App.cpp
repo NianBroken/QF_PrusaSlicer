@@ -79,7 +79,6 @@
 #include "../Utils/PrintHost.hpp"
 #include "../Utils/Process.hpp"
 #include "../Utils/MacDarkMode.hpp"
-#include "../Utils/AppUpdater.hpp"
 #include "../Utils/WinRegistry.hpp"
 #include "slic3r/Config/Snapshot.hpp"
 #include "ConfigSnapshotDialog.hpp"
@@ -289,12 +288,7 @@ private:
             // dynamically get the version to display
             version = _L("Version") + " " + std::string(SLIC3R_VERSION);
 
-            // credits infornation
-            credits = "\n" + title + " " +
-                _L("is based on Slic3r by Alessandro Ranellucci and the RepRap community.") + "\n\n" +
-                _L("Developed by Prusa Research.") + "\n\n" +
-                _L("Licensed under GNU AGPLv3.") + "\n\n\n\n\n\n\n";
-
+            credits = format_wxstr(_L("Published by %1%"), SLIC3R_PUBLISHER_WNAME);
             title_font = version_font = credits_font = init_font;
         }
     } 
@@ -448,22 +442,6 @@ bool static check_old_linux_datadir(const wxString& app_name) {
     return true;
 }
 #endif
-
-#ifdef _WIN32
-#if 0 // External Updater is replaced with AppUpdater.cpp
-static bool run_updater_win()
-{
-    // find updater exe
-    boost::filesystem::path path_updater = boost::dll::program_location().parent_path() / "prusaslicer-updater.exe";
-    // run updater. Original args: /silent -restartapp prusa-slicer.exe -startappfirst
-    std::string msg;
-    bool res = create_process(path_updater, L"/silent", msg);
-    if (!res)
-        BOOST_LOG_TRIVIAL(error) << msg; 
-    return res;
-}
-#endif // 0
-#endif // _WIN32
 
 struct FileWildcards {
     std::string_view              title;
@@ -835,6 +813,8 @@ void GUI_App::post_init()
     // Neither wxShowEvent nor wxWindowCreateEvent work reliably.
     if (this->get_preset_updater_wrapper()) { // G-Code Viewer does not initialize preset_updater.
         CallAfter([this] {
+            if (!plater_)
+                return;
             // preset_updater->sync downloads profile updates and than via event checks updates and incompatible presets. We need to run it on startup.
             // start before cw so it is canceled by cw if needed?
             this->get_preset_updater_wrapper()->sync_preset_updater(this, preset_bundle);
@@ -845,8 +825,6 @@ void GUI_App::post_init()
                 // sees something else than "we want something" on the first start.
                 show_send_system_info_dialog_if_needed();   
             }  
-            // app version check is asynchronous and triggers blocking dialog window, better call it last
-            this->app_version_check(false);
         });
     }
 
@@ -872,8 +850,6 @@ GUI_App::GUI_App(EAppMode mode)
 {
 	//app config initializes early becasuse it is used in instance checking in PrusaSlicer.cpp
 	this->init_app_config();
-    // init app downloader after path to datadir is set
-    m_app_updater = std::make_unique<AppUpdater>();
 }
 
 GUI_App::~GUI_App()
@@ -1059,156 +1035,6 @@ void GUI_App::legacy_app_config_vendor_check()
     copy_vendor_ini(vendors_to_create);  
 }
 
-std::array<std::string, 3> get_possible_app_names() {
-    const std::array<std::string, 3> suffixes{"-alpha", "-beta", ""};
-    std::array<std::string, 3> result;
-    std::transform(
-        suffixes.begin(),
-        suffixes.end(),
-        result.begin(),
-        [](const std::string &suffix){
-            return SLIC3R_APP_KEY + suffix;
-        }
-    );
-    return result;
-}
-
-constexpr bool is_linux =
-#if defined(__linux__)
-true
-#else
-false
-#endif
-;
-
-namespace fs = boost::filesystem;
-
-std::vector<fs::path> get_app_config_dir_candidates(
-    const std::string &current_app_name
-) {
-    std::vector<fs::path> candidates;
-
-    // e.g. $HOME/.config
-    const fs::path config_dir{fs::path{data_dir()}.parent_path()};
-    const std::array<std::string, 3> possible_app_names{get_possible_app_names()};
-
-    for (const std::string &possible_app_name : possible_app_names){
-        if (possible_app_name != current_app_name) {
-            candidates.emplace_back(config_dir / possible_app_name);
-        }
-    }
-
-    if constexpr (is_linux) {
-        const std::optional<fs::path> home_config_dir{get_home_config_dir()};
-        if (home_config_dir && config_dir != home_config_dir) {
-            for (const std::string &possible_app_name : possible_app_names){
-                candidates.emplace_back(*home_config_dir / possible_app_name);
-            }
-        }
-    }
-
-    return candidates;
-}
-
-
-// returns old config path to copy from if such exists,
-// returns an empty string if such config path does not exists or if it cannot be loaded.
-std::string GUI_App::check_older_app_config(Semver current_version, bool backup)
-{
-    std::string older_data_dir_path;
-
-    // If the config folder is redefined - do not check
-    if (data_dir() != get_default_datadir())
-        return {};
-
-    // find other version app config (alpha / beta / release)
-    const fs::path app_config_path{app_config->config_path()};
-    const std::string filename{app_config_path.filename().string()};
-
-    const std::string current_app_name{GetAppName().ToStdString()};
-    const std::vector<fs::path> app_config_dir_candidates{get_app_config_dir_candidates(
-        current_app_name
-    )};
-
-    Semver last_semver = current_version;
-    for (const fs::path& candidate_dir : app_config_dir_candidates) {
-        const fs::path candidate{candidate_dir / filename};
-        if (boost::filesystem::exists(candidate)) {
-            // parse
-            const boost::optional<Semver>other_semver = parse_semver_from_ini(candidate.string());
-            if (other_semver && *other_semver > last_semver) {
-                last_semver = *other_semver;
-                older_data_dir_path = candidate.parent_path().string();
-            }
-        }
-    }
-    if (older_data_dir_path.empty())
-        return {};
-    BOOST_LOG_TRIVIAL(info) << "last app config file used: " << older_data_dir_path;
-    // ask about using older data folder
-    InfoDialog msg(nullptr
-        , format_wxstr(_L("You are opening %1% version %2%."), SLIC3R_APP_NAME, SLIC3R_VERSION)
-        , backup ? 
-        format_wxstr(_L(
-            "The active configuration was created by <b>%1% %2%</b>,"
-            "\nwhile a newer configuration was found in <b>%3%</b>"
-            "\ncreated by <b>%1% %4%</b>."
-            "\n\nShall the newer configuration be imported?"
-            "\nIf so, your active configuration will be backed up before importing the new configuration."
-        )
-            , SLIC3R_APP_NAME, current_version.to_string(), older_data_dir_path, last_semver.to_string())
-        : format_wxstr(_L(
-            "An existing configuration was found in <b>%3%</b>"
-            "\ncreated by <b>%1% %2%</b>."
-            "\n\nShall this configuration be imported?"
-        )
-            , SLIC3R_APP_NAME, last_semver.to_string(), older_data_dir_path)
-        , true, wxYES_NO);
-
-    if (backup) {
-        msg.SetButtonLabel(wxID_YES, _L("Import"));
-        msg.SetButtonLabel(wxID_NO, _L("Don't import"));
-    }
-
-    if (msg.ShowModal() == wxID_YES) {
-        std::string snapshot_id;
-        if (backup) {
-            const Config::Snapshot* snapshot{ nullptr };
-            if (! GUI::Config::take_config_snapshot_cancel_on_error(*app_config, Config::Snapshot::SNAPSHOT_USER, "",
-                _u8L("Continue and import newer configuration?"), &snapshot))
-                return {};
-            if (snapshot) {
-                // Save snapshot ID before loading the alternate AppConfig, as loading the alternate AppConfig may fail.
-                snapshot_id = snapshot->id;
-                assert(! snapshot_id.empty());
-                app_config->set("on_snapshot", snapshot_id);
-            } else
-                BOOST_LOG_TRIVIAL(error) << "Failed to take congiguration snapshot";
-        }
-
-        // load app config from older file
-        std::string error = app_config->load((boost::filesystem::path(older_data_dir_path) / filename).string());
-        if (!error.empty()) {
-            // Error while parsing config file. We'll customize the error message and rethrow to be displayed.
-            if (is_editor()) {
-                throw Slic3r::RuntimeError(format("Error parsing 勤奋PPS系统 config file, it is probably corrupted. "
-                        "Try to manually delete the file to recover from the error. Your user profiles will not be affected."
-                        "\n\n%1%\n\n%2%", app_config->config_path(), error));
-            }
-            else {
-                throw Slic3r::RuntimeError(format("Error parsing the G-code viewer configuration, it is probably corrupted. "
-                        "Try to manually delete the file to recover from the error."
-                        "\n\n%1%\n\n%2%", app_config->config_path(), error));
-            }
-        }
-        if (!snapshot_id.empty())
-            app_config->set("on_snapshot", snapshot_id);
-        m_app_conf_exists = true;
-        return older_data_dir_path;
-    }
-    return {};
-}
-
 void GUI_App::init_single_instance_checker(const std::string &name, const std::string &path)
 {
     BOOST_LOG_TRIVIAL(debug) << "init wx instance checker " << name << " "<< path; 
@@ -1378,7 +1204,6 @@ bool GUI_App::on_init_inner()
 //     Slic3r::debugf "wxWidgets version %s, Wx version %s\n", wxVERSION_STRING, wxVERSION;
 
     // !!! Initialization of UI settings as a language, application color mode, fonts... have to be done before first UI action.
-    // Like here, before the show InfoDialog in check_older_app_config()
 
     // If load_language() fails, the application closes.
     load_language(wxString(), true);
@@ -1390,33 +1215,6 @@ bool GUI_App::on_init_inner()
     // initialize label colors and fonts
     init_ui_colours();
     init_fonts();
-
-    std::string older_data_dir_path;
-    if (m_app_conf_exists) {
-        if (app_config->orig_version().valid() && app_config->orig_version() < *Semver::parse(SLIC3R_VERSION)) {
-            // Only copying configuration if it was saved with a newer slicer than the one currently running.
-            older_data_dir_path = check_older_app_config(app_config->orig_version(), true);
-            m_last_app_conf_lower_version = true;
-        }
-    } else {
-        // No AppConfig exists, fresh install. Always try to copy from an alternate location, don't make backup of the current configuration.
-        older_data_dir_path = check_older_app_config(Semver(), false);
-        if (!older_data_dir_path.empty())
-            m_last_app_conf_lower_version = true;
-    }
-
-#ifdef _MSW_DARK_MODE
-    // app_config can be updated in check_older_app_config(), so check if dark_color_mode and sys_menu_enabled was changed
-    if (bool new_dark_color_mode = app_config->get_bool("dark_color_mode");
-        init_dark_color_mode != new_dark_color_mode) {
-        NppDarkMode::SetDarkMode(new_dark_color_mode);
-        init_ui_colours();
-        update_ui_colours_from_appconfig();
-    }
-    if (bool new_sys_menu_enabled = app_config->get_bool("sys_menu_enabled");
-        init_sys_menu_enabled != new_sys_menu_enabled)
-        NppDarkMode::SetSystemMenuForApp(new_sys_menu_enabled);
-#endif
 
     if (is_editor()) {
         std::string msg = Http::tls_global_init();
@@ -1479,10 +1277,6 @@ bool GUI_App::on_init_inner()
     // supplied as argument to --datadir; in that case we should still run the wizard
     preset_bundle->setup_directories();
     
-    if (! older_data_dir_path.empty()) {
-        preset_bundle->import_newer_configs(older_data_dir_path);
-    }
-
     if (is_editor()) {
 #ifdef __WXMSW__ 
         if (app_config->get_bool("associate_3mf"))
@@ -1492,38 +1286,6 @@ bool GUI_App::on_init_inner()
 #endif // __WXMSW__
 
         m_preset_updater_wrapper = std::make_unique<PresetUpdaterWrapper>();
-        Bind(EVT_SLIC3R_VERSION_ONLINE, &GUI_App::on_version_read, this);
-        Bind(EVT_SLIC3R_EXPERIMENTAL_VERSION_ONLINE, [this](const wxCommandEvent& evt) {
-            if (this->plater_ != nullptr && (m_app_updater->get_triggered_by_user() || app_config->get("notify_release") == "all")) {
-                std::string evt_string = into_u8(evt.GetString());
-                if (*Semver::parse(SLIC3R_VERSION) < *Semver::parse(evt_string)) {
-                    auto notif_type = (evt_string.find("beta") != std::string::npos ? NotificationType::NewBetaAvailable : NotificationType::NewAlphaAvailable);
-                    this->plater_->get_notification_manager()->push_version_notification( notif_type
-                        , NotificationManager::NotificationLevel::ImportantNotificationLevel
-                        , Slic3r::format(_u8L("New prerelease version %1% is available."), evt_string)
-                        , _u8L("See Releases page.")
-                        , [](wxEvtHandler* evnthndlr) {wxGetApp().open_browser_with_warning_dialog(SLIC3R_PROJECT_URL "/releases"); return true; }
-                    );
-                }
-            }
-            });
-        Bind(EVT_SLIC3R_APP_DOWNLOAD_PROGRESS, [this](const wxCommandEvent& evt) {
-            //lm:This does not force a render. The progress bar only updateswhen the mouse is moved.
-            if (this->plater_ != nullptr)
-                this->plater_->get_notification_manager()->set_download_progress_percentage((float)std::stoi(into_u8(evt.GetString())) / 100.f );
-        });
-
-        Bind(EVT_SLIC3R_APP_DOWNLOAD_FAILED, [this](const wxCommandEvent& evt) {
-            if (this->plater_ != nullptr)
-                this->plater_->get_notification_manager()->close_notification_of_type(NotificationType::AppDownload);
-            if(!evt.GetString().IsEmpty())
-                show_error(nullptr, evt.GetString());
-        });
-
-        Bind(EVT_SLIC3R_APP_OPEN_FAILED, [](const wxCommandEvent& evt) {
-            show_error(nullptr, evt.GetString());
-        }); 
-
         Bind(EVT_CONFIG_UPDATER_SYNC_DONE, [this](const wxCommandEvent& evt) {
             this->check_updates(false);
         });
@@ -1678,12 +1440,9 @@ bool GUI_App::on_init_inner()
             format_wxstr(_L("勤奋PPS系统 crashed last time when attempting to set window position.\n"
                 "We are sorry for the inconvenience, it unfortunately happens with certain multiple-monitor setups.\n"
                 "More precise reason for the crash: \"%1%\".\n"
-                "For more information see our GitHub issue tracker: \"%2%\" and \"%3%\"\n\n"
-                "To avoid this problem, consider disabling \"%4%\" in \"Preferences\". "
+                "To avoid this problem, consider disabling \"%2%\" in \"Preferences\". "
                 "Otherwise, the application will most likely crash again next time."),
                 "<b>" + from_u8(crash_reason) + "</b>",
-                "<a href=http://github.com/prusa3d/PrusaSlicer/issues/2939>#2939</a>",
-                "<a href=http://github.com/prusa3d/PrusaSlicer/issues/5573>#5573</a>",
                 "<b>" + preferences_item + "</b>"),
             true, wxYES_NO);
 
@@ -2715,7 +2474,6 @@ wxMenu* GUI_App::get_config_menu(MainFrame* main_frame)
         local_menu->Append(config_id_base + ConfigMenuSnapshots, _L("&Configuration Snapshots") + dots, _L("Inspect / activate configuration snapshots"));
         local_menu->Append(config_id_base + ConfigMenuTakeSnapshot, _L("Take Configuration &Snapshot"), _L("Capture a configuration snapshot"));
         local_menu->Append(config_id_base + ConfigMenuUpdateConf, _L("Check for Configuration Updates"), _L("Check for configuration updates"));
-        local_menu->Append(config_id_base + ConfigMenuUpdateApp, _L("Check for Application Updates"), _L("Check for new version of application"));
 #if defined(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION) 
         //if (DesktopIntegrationDialog::integration_possible())
         local_menu->Append(config_id_base + ConfigMenuDesktopIntegration, _L("Desktop Integration"), _L("Desktop Integration"));    
@@ -2747,9 +2505,6 @@ wxMenu* GUI_App::get_config_menu(MainFrame* main_frame)
         case ConfigMenuUpdateConf:
             this->plater_->fetch_workflows_file_online_start();
             check_updates(true);
-            break;
-        case ConfigMenuUpdateApp:
-            app_version_check(true);
             break;
 #ifdef __linux__
         case ConfigMenuDesktopIntegration:
@@ -3309,37 +3064,6 @@ int GUI_App::virtual_extruders_cnt() const
     return static_cast<int>(plater_->model().virtual_extruders.size());
 }
 
-wxString GUI_App::current_language_code_safe() const
-{
-	// Translate the language code to a code, for which Prusa Research maintains translations.
-	const std::map<wxString, wxString> mapping {
-		{ "cs", 	"cs_CZ", },
-		{ "sk", 	"cs_CZ", },
-		{ "de", 	"de_DE", },
-		{ "es", 	"es_ES", },
-		{ "fr", 	"fr_FR", },
-		{ "it", 	"it_IT", },
-		{ "ja", 	"ja_JP", },
-		{ "ko", 	"ko_KR", },
-		{ "pl", 	"pl_PL", },
-		//{ "uk", 	"uk_UA", },
-		//{ "zh", 	"zh_CN", },
-		//{ "ru", 	"ru_RU", },
-	};
-	wxString language_code = this->current_language_code().BeforeFirst('_');
-	auto it = mapping.find(language_code);
-	if (it != mapping.end())
-		language_code = it->second;
-	else
-		language_code = "en_US";
-	return language_code;
-}
-
-void GUI_App::open_web_page_localized(const std::string &http_address)
-{
-    open_browser_with_warning_dialog(from_u8(http_address + "&lng=") + this->current_language_code_safe(), nullptr, false);
-}
-
 // If we are switching from the FFF-preset to the SLA, we should to control the printed objects if they have modifiers.
 // Modifiers are not supported in SLA mode.
 bool GUI_App::may_switch_to_SLA_preset(const wxString& caption)
@@ -3362,7 +3086,8 @@ bool GUI_App::run_wizard(ConfigWizard::RunReason reason, ConfigWizard::StartPage
     // First part is to download neccessary data.
     // That is done on worker thread while nice modal progress is shown.
     // TRN: Progress dialog title
-    get_preset_updater_wrapper()->wizard_sync(preset_bundle, app_config->orig_version(), mainframe, reason == ConfigWizard::RunReason::RR_USER, _L("Opening Configuration Wizard"));
+    if (reason == ConfigWizard::RR_USER)
+        get_preset_updater_wrapper()->wizard_sync(preset_bundle, app_config->orig_version(), mainframe, true, _L("Opening Configuration Wizard"));
     // Then the wizard itself will start and that also takes time.
     // But for now no ui is shown until then. (Showing modal progress dialog while showing another would be a headacke)
     m_config_wizard = new ConfigWizard(mainframe);
@@ -3406,29 +3131,6 @@ void GUI_App::show_desktop_integration_dialog()
     dialog.ShowModal();
 #endif //__linux__
 }
-
-void GUI_App::show_downloader_registration_dialog()
-{
-    InfoDialog msg(nullptr
-        , format_wxstr(_L("Welcome to %1% version %2%."), SLIC3R_APP_NAME, SLIC3R_VERSION)
-        , format_wxstr(_L(
-            "Do you wish to register downloads from supported websites"
-            "\nfor this <b>%1% %2%</b> executable?"
-            "\n\nDownloads can be registered for only 1 executable at a time."
-            ), SLIC3R_APP_NAME, SLIC3R_VERSION)
-        , true, wxYES_NO);
-    if (msg.ShowModal() == wxID_YES) {
-        auto downloader_worker = new DownloaderUtils::Worker(nullptr);
-        downloader_worker->perform_download_register(app_config->get("url_downloader_dest"));
-#if defined(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION) 
-        if (DownloaderUtils::Worker::perform_registration_linux)
-            DesktopIntegrationDialog::perform_downloader_desktop_integration();
-#endif //(__linux__) && defined(SLIC3R_DESKTOP_INTEGRATION)
-    } else {
-        app_config->set("downloader_url_registered", "0");
-    }
-}
-
 
 #if ENABLE_THUMBNAIL_GENERATOR_DEBUG
 void GUI_App::gcode_thumbnails_debug()
@@ -3574,12 +3276,6 @@ bool GUI_App::config_wizard_startup()
         run_wizard(ConfigWizard::RR_DATA_LEGACY);
         return true;
     } 
-#ifndef __APPLE__    
-    else if (is_editor() && m_last_app_conf_lower_version && app_config->get_bool("downloader_url_registered")) {
-        show_downloader_registration_dialog();
-        return true;
-    }
-#endif
     return false;
 }
 
@@ -3727,106 +3423,6 @@ void GUI_App::associate_bgcode_files()
     associate_file_type(L".bgcode", L"QinfenPPS.GCodeViewer.1", GCODEVIEWER_APP_WNAME, false);
 }
 #endif // __WXMSW__
-
-void GUI_App::on_version_read(wxCommandEvent& evt)
-{
-    app_config->set("version_online", into_u8(evt.GetString()));
-    std::string opt = app_config->get("notify_release");
-    if (this->plater_ == nullptr || (!m_app_updater->get_triggered_by_user() && opt != "all" && opt != "release")) {
-        BOOST_LOG_TRIVIAL(info) << "Version online: " << evt.GetString() << ". User does not wish to be notified.";
-        return;
-    }
-    if (*Semver::parse(SLIC3R_VERSION) >= *Semver::parse(into_u8(evt.GetString()))) {
-        if (m_app_updater->get_triggered_by_user())
-        {
-            std::string text = (*Semver::parse(into_u8(evt.GetString())) == Semver()) 
-                ? _u8L("Check for application update has failed.")
-                : Slic3r::format(_u8L("You are currently running the latest released version %1%."), evt.GetString());
-
-            if (*Semver::parse(SLIC3R_VERSION) > *Semver::parse(into_u8(evt.GetString())))
-                text = Slic3r::format(_u8L("There are no new released versions online. The latest release version is %1%."), evt.GetString());
-
-            this->plater_->get_notification_manager()->push_version_notification(NotificationType::NoNewReleaseAvailable
-                , NotificationManager::NotificationLevel::RegularNotificationLevel
-                , text
-                , std::string()
-                , std::function<bool(wxEvtHandler*)>()
-            );
-        }
-        return;
-    }
-    // notification
-    /*
-    this->plater_->get_notification_manager()->push_notification(NotificationType::NewAppAvailable
-        , NotificationManager::NotificationLevel::ImportantNotificationLevel
-        , Slic3r::format(_u8L("New release version %1% is available."), evt.GetString())
-        , _u8L("See Download page.")
-        , [](wxEvtHandler* evnthndlr) {wxGetApp().open_web_page_localized("https://www.prusa3d.com/slicerweb"); return true; }
-    );
-    */
-    // updater 
-    // read triggered_by_user that was set when calling  GUI_App::app_version_check
-    app_updater(m_app_updater->get_triggered_by_user());
-}
-
-void GUI_App::app_updater(bool from_user)
-{
-    DownloadAppData app_data = m_app_updater->get_app_data();
-
-    if (from_user && (!app_data.version || *app_data.version <= *Semver::parse(SLIC3R_VERSION)))
-    {
-        BOOST_LOG_TRIVIAL(info) << "There is no newer version online.";
-        MsgNoAppUpdates no_update_dialog;
-        no_update_dialog.ShowModal();
-        return;
-
-    }
-
-    assert(!app_data.url.empty());
-    assert(!app_data.target_path.empty());
-
-    // dialog with new version info
-    AppUpdateAvailableDialog dialog(*Semver::parse(SLIC3R_VERSION), *app_data.version, from_user, app_data.action == AppUpdaterURLAction::AUUA_OPEN_IN_BROWSER);
-    auto dialog_result = dialog.ShowModal();
-    // checkbox "do not show again"
-    if (dialog.disable_version_check()) {
-        app_config->set("notify_release", "none");
-    }
-    // Doesn't wish to update
-    if (dialog_result != wxID_OK) {
-        return;
-    }
-    if (app_data.action == AppUpdaterURLAction::AUUA_OPEN_IN_BROWSER) {
-        open_browser_with_warning_dialog(from_u8(app_data.url), nullptr, false);
-        return;
-    }
-    // dialog with new version download (installer or app dependent on system) including path selection
-    AppUpdateDownloadDialog dwnld_dlg(*app_data.version, app_data.target_path);
-    dialog_result = dwnld_dlg.ShowModal();
-    //  Doesn't wish to download
-    if (dialog_result != wxID_OK) {
-        return;
-    }
-    app_data.target_path =dwnld_dlg.get_download_path();
-    // start download
-    this->plater_->get_notification_manager()->push_download_progress_notification(GUI::format(_L("Downloading %1%"), app_data.target_path.filename().string()), std::bind(&AppUpdater::cancel_callback, this->m_app_updater.get()));
-    app_data.start_after = dwnld_dlg.run_after_download();
-    m_app_updater->set_app_data(std::move(app_data));
-    m_app_updater->sync_download();
-}
-
-void GUI_App::app_version_check(bool from_user)
-{
-    if (from_user) {
-        if (m_app_updater->get_download_ongoing()) {
-            MessageDialog msgdlg(nullptr, _L("Downloading of the new version is in progress. Do you want to continue?"), _L("Notice"), wxYES_NO);
-            if (msgdlg.ShowModal() != wxID_YES)
-                return;
-        }
-    }
-    std::string version_check_url = app_config->version_check_url();
-    m_app_updater->sync_version(version_check_url, from_user);
-}
 
 void GUI_App::start_download(std::string url)
 {

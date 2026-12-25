@@ -22,7 +22,6 @@ struct HintData
 	std::string		   disabled_tags;
 	std::string        enabled_tags;
 	bool               runtime_disable; // if true - hyperlink will check before every click if not in disabled mode
-	std::string        documentation_link;
 	std::function<void(void)> callback { nullptr };
 };
 
@@ -97,26 +96,20 @@ protected:
 	void			render_right_arrow_button(
 								const float win_size_x, const float win_size_y,
 								const float win_pos_x, const float win_pos_y);
-	void			render_documentation_button(
-								const float win_size_x, const float win_size_y,
-								const float win_pos_x, const float win_pos_y);
 	void			render_logo(
 								const float win_size_x, const float win_size_y,
 								const float win_pos_x, const float win_pos_y);
 	// recursion counter -1 tells to retrieve same hint as last time
 	void			retrieve_data(bool new_hint = true);
-	void			open_documentation();
 
 	bool						m_has_hint_data { false };
 	std::function<void(void)>	m_hypertext_callback;
 	std::string					m_disabled_tags;
 	std::string					m_enabled_tags;
 	bool                        m_runtime_disable;
-	std::string                 m_documentation_link;
 	float						m_close_b_y { 0 };
 	float						m_close_b_w { 0 };
 	// hover of buttons
-	long                      m_docu_hover_time { 0 };
 	long                      m_prefe_hover_time{ 0 };
 };
 

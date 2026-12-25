@@ -38,7 +38,6 @@ class PresetUpdaterWrapper;
 class ModelObject;
 class PrintHostJobQueue;
 class Model;
-class AppUpdater;
 
 namespace Search {
     class OptionsSearcher;
@@ -96,7 +95,6 @@ enum ConfigMenuIDs {
     ConfigMenuSnapshots,
     ConfigMenuTakeSnapshot,
     ConfigMenuUpdateConf,
-    ConfigMenuUpdateApp,
     ConfigMenuDesktopIntegration,
     ConfigMenuPreferences,
     ConfigMenuModeSimple,
@@ -146,7 +144,6 @@ private:
     bool            m_initialized { false };
     bool            m_post_initialized { false };
     bool            m_app_conf_exists{ false };
-    bool            m_last_app_conf_lower_version{ false };
     EAppMode        m_app_mode{ EAppMode::Editor };
     bool            m_is_recreating_gui{ false };
     bool            m_opengl_initialized{ false };
@@ -187,7 +184,6 @@ private:
     std::unique_ptr<ImGuiWrapper>                   m_imgui;
     std::unique_ptr<PrintHostJobQueue>              m_printhost_job_queue;
 	std::unique_ptr<OtherInstanceMessageHandler>    m_other_instance_message_handler;
-    std::unique_ptr<AppUpdater>                     m_app_updater;
     std::unique_ptr<wxSingleInstanceChecker>        m_single_instance_checker;
     std::unique_ptr<Downloader>                     m_downloader;
     
@@ -323,7 +319,6 @@ public:
 
     wxString        current_language_code() const { return m_wxLocale->GetCanonicalName(); }
 	// Translate the language code to a code, for which Prusa Research maintains translations. Defaults to "en_US".
-    wxString 		current_language_code_safe() const;
     bool            is_localized() const { return m_wxLocale->GetLocale() != "English"; }
 
     void            open_preferences(const std::string& highlight_option = std::string(), const std::string& tab_name = std::string());
@@ -381,12 +376,10 @@ public:
 
     PrintHostJobQueue& printhost_job_queue() { return *m_printhost_job_queue.get(); }
 
-    void            open_web_page_localized(const std::string &http_address);
     bool            may_switch_to_SLA_preset(const wxString& caption);
     bool            run_wizard(ConfigWizard::RunReason reason, ConfigWizard::StartPage start_page = ConfigWizard::SP_WELCOME);
     void            update_wizard_login_page();
     void            show_desktop_integration_dialog();
-    void            show_downloader_registration_dialog();
 
 #if ENABLE_THUMBNAIL_GENERATOR_DEBUG
     // temporary and debug only -> extract thumbnails from selected gcode and save them as png files
@@ -439,7 +432,6 @@ private:
 	void            init_app_config();
     // returns old config path to copy from if such exists,
     // returns an empty string if such config path does not exists or if it cannot be loaded.
-    std::string     check_older_app_config(Semver current_version, bool backup);
     void            legacy_app_config_vendor_check();
     void            window_pos_save(wxTopLevelWindow* window, const std::string &name);
     void            window_pos_restore(wxTopLevelWindow* window, const std::string &name, bool default_maximized = false);
@@ -450,11 +442,6 @@ private:
     // Returns true if the configuration is fine. 
     // Returns true if the configuration is not compatible and the user decided to rather close the slicer instead of reconfiguring.
 	bool            check_updates(const bool invoked_automatically);
-    void            on_version_read(wxCommandEvent& evt);
-    // if the data from version file are already downloaded, shows dialogs to start download of new version of app
-    void            app_updater(bool from_user);
-    // inititate read of version file online in separate thread
-    void            app_version_check(bool from_user);
 #if defined(__linux__) && !defined(SLIC3R_DESKTOP_INTEGRATION) 
     void            remove_desktop_files_dialog();
 #endif //(__linux__) && !defined(SLIC3R_DESKTOP_INTEGRATION)

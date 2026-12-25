@@ -123,14 +123,14 @@ static void print_help(const ConfigDef& config_def, bool show_defaults, std::fun
 void print_help(bool include_print_options/* = false*/, PrinterTechnology printer_technology/* = ptAny*/)
 {
     boost::nowide::cout
-        << SLIC3R_BUILD_ID << " " << "based on Slic3r"
+        << SLIC3R_BUILD_ID
 #ifdef SLIC3R_GUI
         << " (with GUI support)"
 #else /* SLIC3R_GUI */
         << " (without GUI support)"
 #endif /* SLIC3R_GUI */
         << std::endl
-        << SLIC3R_PROJECT_URL << std::endl << std::endl
+        << SLIC3R_APP_ENGLISH_NAME << std::endl << std::endl
         << "Usage: "
 #ifdef _WIN32
         << SLIC3R_WIN_CONSOLE_EXE

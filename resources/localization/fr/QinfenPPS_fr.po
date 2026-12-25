@@ -1056,13 +1056,13 @@ msgstr "Nom d'hôte, IP ou URL"
 
 #: src/libslic3r/PrintConfig.cpp:464
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field should contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
 "the hostname, IP address or URL of the printer host instance. Print host "
 "behind HAProxy with basic auth enabled can be accessed by putting the user "
 "name and password into the URL in the following format: https://username:"
 "password@your-octopi-address/"
 msgstr ""
-"Slic3r peut télécharger des fichiers G-code vers un hôte d'impression. Ce "
+"勤奋PPS系统 peut télécharger des fichiers G-code vers un hôte d'impression. Ce "
 "champ doit contenir le nom de l'hôte, l'adresse IP ou l'URL d'instance de "
 "l'hôte d'impression. Vous pouvez accéder à un hôte d'impression se trouvant "
 "derrière HAProxy avec basic auth activé en mettant le nom d'utilisateur et "
@@ -1075,10 +1075,10 @@ msgstr "Clé API / Mot de Passe"
 
 #: src/libslic3r/PrintConfig.cpp:474
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field should contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
 "the API Key or the password required for authentication."
 msgstr ""
-"Slic3r peut envoyer des fichiers G-code à un hôte d'impression. Ce champ "
+"勤奋PPS系统 peut envoyer des fichiers G-code à un hôte d'impression. Ce champ "
 "doit contenir la clé d'API ou le mot de passe requis pour l'authentification."
 
 #: src/libslic3r/PrintConfig.cpp:481 src/slic3r/GUI/GCodeViewer.cpp:2843
@@ -1392,12 +1392,12 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:678
 msgid ""
 "This custom code is inserted at every layer change, right before the Z move. "
-"Note that you can use placeholder variables for all Slic3r settings as well "
+"Note that you can use placeholder variables for all 勤奋PPS系统 settings as well "
 "as [layer_num] and [layer_z]."
 msgstr ""
 "Ce code personnalisé est inséré à chaque changement de couche, juste avant "
 "le mouvement en Z. Notez que vous pouvez utiliser des variables génériques "
-"pour tous les réglages de Slic3r de même que [layer_num] et [layer_z]."
+"pour tous les réglages de 勤奋PPS系统 de même que [layer_num] et [layer_z]."
 
 #: src/libslic3r/PrintConfig.cpp:688
 msgid "Between objects G-code"
@@ -1407,17 +1407,17 @@ msgstr "Entre le G-code des objets"
 msgid ""
 "This code is inserted between objects when using sequential printing. By "
 "default extruder and bed temperature are reset using non-wait command; "
-"however if M104, M109, M140 or M190 are detected in this custom code, Slic3r "
+"however if M104, M109, M140 or M190 are detected in this custom code, 勤奋PPS系统 "
 "will not add temperature commands. Note that you can use placeholder "
-"variables for all Slic3r settings, so you can put a \"M109 "
+"variables for all 勤奋PPS系统 settings, so you can put a \"M109 "
 "S[first_layer_temperature]\" command wherever you want."
 msgstr ""
 "Ce code est inséré entre des objets lorsque vous utilisez l'impression "
 "séquentielle. Par défaut la température de l'extrudeur et du plateau est "
 "réinitialisée et utilise la commande  sans-attente ; toutefois si des "
 "commandes M104, M109, M140 ou M190 sont détectées dans ce code personnalisé, "
-"Slic3r n'ajoutera pas de commandes de température. Notez que vous pouvez "
-"utiliser des variables génériques pour tous les réglages de Slic3r, donc "
+"勤奋PPS系统 n'ajoutera pas de commandes de température. Notez que vous pouvez "
+"utiliser des variables génériques pour tous les réglages de 勤奋PPS系统, donc "
 "vous pouvez entrer une commande \"M109S[first_layer_temperature]\" où vous "
 "le souhaitez."
 
@@ -1814,13 +1814,13 @@ msgstr "Compléter les objets individuels"
 msgid ""
 "When printing multiple objects or copies, this feature will complete each "
 "object before moving onto next one (and starting it from its bottom layer). "
-"This feature is useful to avoid the risk of ruined prints. Slic3r should "
+"This feature is useful to avoid the risk of ruined prints. 勤奋PPS系统 should "
 "warn and prevent you from extruder collisions, but beware."
 msgstr ""
 "Lorsque vous imprimez plusieurs objets ou copies, ce réglage permet de "
 "terminer un objet avant de passer au suivant (en repartant de sa première "
 "couche). Cette fonction est utile pour éviter les risques d'impressions "
-"gâchées. Slic3r doit vous avertir et éviter les collisions entre les objets "
+"gâchées. 勤奋PPS系统 doit vous avertir et éviter les collisions entre les objets "
 "et l'extrudeur, mais soyez vigilant."
 
 #: src/libslic3r/PrintConfig.cpp:980
@@ -2152,12 +2152,12 @@ msgstr "Périmètres supplémentaires si nécessaire"
 
 #: src/libslic3r/PrintConfig.cpp:1171
 msgid ""
-"Add more perimeters when needed for avoiding gaps in sloping walls. Slic3r "
+"Add more perimeters when needed for avoiding gaps in sloping walls. 勤奋PPS系统 "
 "keeps adding perimeters, until more than 70% of the loop immediately above "
 "is supported."
 msgstr ""
 "Ajouter plus de périmètres si nécessaire pour éviter des trous dans les "
-"parois inclinées. Slic3r ajoute des périmètres, jusqu'à ce que plus de 70% "
+"parois inclinées. 勤奋PPS系统 ajoute des périmètres, jusqu'à ce que plus de 70% "
 "de la boucle immédiatement au-dessus soit supportée."
 
 #: src/libslic3r/PrintConfig.cpp:1178
@@ -2252,9 +2252,9 @@ msgstr "Couleur de l'extrudeur"
 
 #: src/libslic3r/PrintConfig.cpp:1218 src/libslic3r/PrintConfig.cpp:1281
 #: src/libslic3r/PrintConfig.cpp:4525
-msgid "This is only used in the Slic3r interface as a visual help."
+msgid "This is only used in the 勤奋PPS系统 interface as a visual help."
 msgstr ""
-"Ceci est utilisé dans l'interface de Slic3r uniquement en tant que "
+"Ceci est utilisé dans l'interface de 勤奋PPS系统 uniquement en tant que "
 "indication visuelle."
 
 #: src/libslic3r/PrintConfig.cpp:1224
@@ -2309,13 +2309,13 @@ msgstr "Largeur d'extrusion par défaut"
 #: src/libslic3r/PrintConfig.cpp:1252
 msgid ""
 "Set this to a non-zero value to allow a manual extrusion width. If left to "
-"zero, Slic3r derives extrusion widths from the nozzle diameter (see the "
+"zero, 勤奋PPS系统 derives extrusion widths from the nozzle diameter (see the "
 "tooltips for perimeter extrusion width, infill extrusion width etc). If "
 "expressed as percentage (for example: 230%), it will be computed over layer "
 "height."
 msgstr ""
 "Réglez ce paramètre sur une valeur non-nulle pour définir manuellement la "
-"largeur d’extrusion. Si la valeur reste sur zéro, Slic3r calcule la largeur "
+"largeur d’extrusion. Si la valeur reste sur zéro, 勤奋PPS系统 calcule la largeur "
 "d’extrusion en se basant sur le diamètre de la buse (voir l’info-bulle "
 "concernant la largeur d’extrusion du périmètre, la largeur d’extrusion du "
 "remplissage, etc…). Si la valeur est exprimée en pourcentage (par exemple : "
@@ -2532,13 +2532,13 @@ msgid ""
 "After a tool change, the exact position of the newly loaded filament inside "
 "the nozzle may not be known, and the filament pressure is likely not yet "
 "stable. Before purging the print head into an infill or a sacrificial "
-"object, Slic3r will always prime this amount of material into the wipe tower "
+"object, 勤奋PPS系统 will always prime this amount of material into the wipe tower "
 "to produce successive infill or sacrificial object extrusions reliably."
 msgstr ""
 "Après un changement d'outil, la position exacte dans la buse du filament qui "
 "vient d'être chargé peut ne pas être connue, et la pression du filament "
 "n'est probablement pas encore stable. Avant de purger la tête d'impression "
-"dans un remplissage ou un objet sacrificiel, Slic3r va toujours utiliser "
+"dans un remplissage ou un objet sacrificiel, 勤奋PPS系统 va toujours utiliser "
 "cette quantité de matériau dans la tour de nettoyage pour produire un "
 "remplissage successif ou des extrusions d'objet sacrificiel de façon fiable."
 
@@ -2819,12 +2819,12 @@ msgstr "Angle du remplissage"
 #: src/libslic3r/PrintConfig.cpp:1607
 msgid ""
 "Default base angle for infill orientation. Cross-hatching will be applied to "
-"this. Bridges will be infilled using the best direction Slic3r can detect, "
+"this. Bridges will be infilled using the best direction 勤奋PPS系统 can detect, "
 "so this setting does not affect them."
 msgstr ""
 "Angle de base par défaut pour l'orientation du remplissage. Des croisements "
 "seront appliqués à cette valeur. Les ponts seront remplis avec la meilleure "
-"direction que Slic3r peut détecter,ce réglage de les affectera donc pas."
+"direction que 勤奋PPS系统 peut détecter,ce réglage de les affectera donc pas."
 
 #: src/libslic3r/PrintConfig.cpp:1618
 msgid "Fill density"
@@ -3598,13 +3598,13 @@ msgstr "Distance entre les lignes de lissage"
 msgid ""
 "This custom code is inserted at every layer change, right after the Z move "
 "and before the extruder moves to the first layer point. Note that you can "
-"use placeholder variables for all Slic3r settings as well as [layer_num] and "
+"use placeholder variables for all 勤奋PPS系统 settings as well as [layer_num] and "
 "[layer_z]."
 msgstr ""
 "Ce code personnalisé est inséré à chaque changement de couche, juste après "
 "le mouvement Z et avant le déplacement de l'extrudeur au point de départ de "
 "la couche suivante. Notez que vous pouvez utiliser des variables génériques "
-"pour tous les réglages de Slic3r de même que [layer_num] et [layer_z]."
+"pour tous les réglages de 勤奋PPS系统 de même que [layer_num] et [layer_z]."
 
 #: src/libslic3r/PrintConfig.cpp:2203
 msgid "Supports remaining times"
@@ -3858,11 +3858,11 @@ msgstr "Vitesse d'impression maximale"
 
 #: src/libslic3r/PrintConfig.cpp:2392
 msgid ""
-"When setting other speed settings to 0 Slic3r will autocalculate the optimal "
+"When setting other speed settings to 0 勤奋PPS系统 will autocalculate the optimal "
 "speed in order to keep constant extruder pressure. This experimental setting "
 "is used to set the highest print speed you want to allow."
 msgstr ""
-"Lorsque vous réglez les autres vitesses à 0, Slic3r calculera "
+"Lorsque vous réglez les autres vitesses à 0, 勤奋PPS系统 calculera "
 "automatiquement la vitesse optimale de façon à garder une pression constante "
 "dans l'extrudeur. Cette fonction expérimentale est utilisée pour régler la "
 "plus haute vitesse que vous souhaitez autoriser."
@@ -3942,8 +3942,8 @@ msgid "Min print speed"
 msgstr "Vitesse d'impression minimale"
 
 #: src/libslic3r/PrintConfig.cpp:2453
-msgid "Slic3r will not scale speed down below this speed."
-msgstr "Slic3r ne descendra pas en-dessous de cette vitesse."
+msgid "勤奋PPS系统 will not scale speed down below this speed."
+msgstr "勤奋PPS系统 ne descendra pas en-dessous de cette vitesse."
 
 #: src/libslic3r/PrintConfig.cpp:2460
 msgid "Minimal filament extrusion length"
@@ -4013,10 +4013,10 @@ msgstr "Type d'hôte"
 
 #: src/libslic3r/PrintConfig.cpp:2503
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field must contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field must contain "
 "the kind of the host."
 msgstr ""
-"Slic3r peut envoyer des fichiers G-codes vers un hôte d'imprimante. Ce champ "
+"勤奋PPS系统 peut envoyer des fichiers G-codes vers un hôte d'imprimante. Ce champ "
 "doit contenir le type d'hôte."
 
 #: src/libslic3r/PrintConfig.cpp:2521
@@ -4178,12 +4178,12 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:2630
 msgid ""
 "This option sets the number of perimeters to generate for each layer. Note "
-"that Slic3r may increase this number automatically when it detects sloping "
+"that 勤奋PPS系统 may increase this number automatically when it detects sloping "
 "surfaces which benefit from a higher number of perimeters if the Extra "
 "Perimeters option is enabled."
 msgstr ""
 "Cette option définit le nombre de périmètres à générer pour chaque couche. "
-"Notez que Slic3r peut augmenter cette valeur automatiquement si il détecte "
+"Notez que 勤奋PPS系统 peut augmenter cette valeur automatiquement si il détecte "
 "une surface inclinée qui nécessite un plus grand nombre de périmètres, si "
 "l'option \"Périmètres supplémentaires\" est sélectionnée."
 
@@ -4200,14 +4200,14 @@ msgid ""
 "If you want to process the output G-code through custom scripts, just list "
 "their absolute paths here. Separate multiple scripts with a semicolon. "
 "Scripts will be passed the absolute path to the G-code file as the first "
-"argument, and they can access the Slic3r config settings by reading "
+"argument, and they can access the 勤奋PPS系统 config settings by reading "
 "environment variables."
 msgstr ""
 "Si vous voulez traiter le G-code de sortie à l'aide de scripts "
 "personnalisés, listez simplement leurs chemins absolus ici. Séparez les "
 "divers scripts avec un point virgule. Les scripts vont recevoir en premier "
 "argument le chemin absolu du fichier G-code, et ils peuvent accéder aux "
-"réglages de configuration de Slic3r en lisant des variables d'environnement."
+"réglages de configuration de 勤奋PPS系统 en lisant des variables d'environnement."
 
 #: src/libslic3r/PrintConfig.cpp:2654
 msgid "Printer type"
@@ -4830,13 +4830,13 @@ msgstr "Remplissage solide toutes les"
 #: src/libslic3r/PrintConfig.cpp:3098 src/libslic3r/PrintConfig.cpp:3941
 msgid ""
 "This feature allows to force a solid layer every given number of layers. "
-"Zero to disable. You can set this to any value (for example 9999); Slic3r "
+"Zero to disable. You can set this to any value (for example 9999); 勤奋PPS系统 "
 "will automatically choose the maximum possible number of layers to combine "
 "according to nozzle diameter and layer height."
 msgstr ""
 "Cette fonction permet de forcer l'impression d'une couche solide après le "
 "nombre de couches indiqué. Réglez sur zéro pour la désactiver. Vous pouvez "
-"indiquer n'importe quelle valeur (par exemple 9999); Slic3r choisira "
+"indiquer n'importe quelle valeur (par exemple 9999); 勤奋PPS系统 choisira "
 "automatiquement le nombre maximum de couches a combiner en fonction du "
 "diamètre de la buse et de l'épaisseur des couches."
 
@@ -5149,11 +5149,11 @@ msgstr "Distance Z du contact supérieur"
 #: src/libslic3r/PrintConfig.cpp:3344
 msgid ""
 "The vertical distance between object and support material interface. Setting "
-"this to 0 will also prevent Slic3r from using bridge flow and speed for the "
+"this to 0 will also prevent 勤奋PPS系统 from using bridge flow and speed for the "
 "first object layer."
 msgstr ""
 "Distance verticale entre l'objet et l'interface du support. Régler cette "
-"valeur sur zéro empêchera Slic3r d'utiliser la vitesse et le débit des ponts "
+"valeur sur zéro empêchera 勤奋PPS系统 d'utiliser la vitesse et le débit des ponts "
 "pour la première couche de l'objet."
 
 #: src/libslic3r/PrintConfig.cpp:3350
@@ -5761,7 +5761,7 @@ msgid ""
 "instead of linear millimeters. If your firmware doesn't already know "
 "filament diameter(s), you can put commands like 'M200 D[filament_diameter_0] "
 "T0' in your start G-code in order to turn volumetric mode on and use the "
-"filament diameter associated to the filament selected in Slic3r. This is "
+"filament diameter associated to the filament selected in 勤奋PPS系统. This is "
 "only supported in recent Marlin."
 msgstr ""
 "Cette fonction expérimentale génère des valeurs de E en millimètres cubiques "
@@ -5769,7 +5769,7 @@ msgstr ""
 "diamètre du filament, vous pouvez saisir une commande comme 'M200 "
 "D[filament_diameter_0] T0' dans votre G-Code de début pour activer le mode "
 "volumétrique, et utiliser le diamètre de filament associé au filament choisi "
-"dans Slic3r. Cette fonction n'est utilisable que dans les versions récentes "
+"dans 勤奋PPS系统. Cette fonction n'est utilisable que dans les versions récentes "
 "de Marlin."
 
 #: src/libslic3r/PrintConfig.cpp:3821
@@ -8483,10 +8483,6 @@ msgstr "Continuer"
 msgid "Abort"
 msgstr "Annuler"
 
-#: src/slic3r/GUI/AboutDialog.cpp:56 src/slic3r/GUI/AboutDialog.cpp:316
-msgid "Portions copyright"
-msgstr "Copyright des sections"
-
 #: src/slic3r/GUI/AboutDialog.cpp:154 src/slic3r/GUI/AboutDialog.cpp:280
 msgid "Copyright"
 msgstr "Droits d'auteur"
@@ -8509,22 +8505,9 @@ msgstr "Au sujet de %s"
 msgid "Version"
 msgstr "Version"
 
-#. TRN AboutDialog: "Slic3r %1% GNU Affero General Public License"
-#: src/slic3r/GUI/AboutDialog.cpp:282
-msgid "is licensed under the"
-msgstr "est sous licence"
-
 #: src/slic3r/GUI/AboutDialog.cpp:283
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero Licence Publique Générale, version 3"
-
-#: src/slic3r/GUI/AboutDialog.cpp:284
-msgid ""
-"勤奋PPS系统 is based on Slic3r by Alessandro Ranellucci and the RepRap "
-"community."
-msgstr ""
-"勤奋PPS系统 est basé sur Slic3r par Alessandro Ranellucci et la communauté "
-"RepRap."
 
 #: src/slic3r/GUI/AboutDialog.cpp:285
 msgid ""
@@ -9325,19 +9308,6 @@ msgstr "Filaments"
 msgid "SLA materials"
 msgstr "Matériaux SLA"
 
-#. TRN PrusaSlicer-Medical ConfigWizard: Materials"
-#: src/slic3r/GUI/ConfigWizard.cpp:996
-msgid ""
-"The list of validated workflows for Medical One can be found in this <a href="
-"\"prusa.io/m1-validation\">article</a>. Profiles for other materials are not "
-"verified by the material manufacturer and therefore may not correspond to "
-"the current version of the material."
-msgstr ""
-"La liste des Workflows validés pour Medical One se trouve dans cet <a href="
-"\"prusa.io/m1-validation\">article</a>. Les profils pour d'autres matériaux "
-"ne sont pas vérifiés par le fabricant du matériau et peuvent donc ne pas "
-"correspondre à la version actuelle du matériau."
-
 #. TRN ConfigWizard: Materials : "%1%" = "Filaments"/"SLA materials"
 #: src/slic3r/GUI/ConfigWizard.cpp:1001
 #, boost-format
@@ -9419,24 +9389,6 @@ msgstr "Mises à jour automatiques"
 msgid "Updates"
 msgstr "Mises à jour"
 
-#: src/slic3r/GUI/ConfigWizard.cpp:1505
-msgid "Check for application updates"
-msgstr "Vérifier les mises à jour de l'application"
-
-#: src/slic3r/GUI/ConfigWizard.cpp:1509
-#, c-format, boost-format
-msgid ""
-"If enabled, %s checks for new application versions online. When a new "
-"version becomes available, a notification is displayed at the next "
-"application startup (never during program usage). This is only a "
-"notification mechanisms, no automatic installation is done."
-msgstr ""
-"Si activé, %s vérifie en ligne l'existence de nouvelles versions de Slic3r "
-"PE. Lorsqu'une nouvelle version est disponible, une notification est "
-"affichée au démarrage suivant de l'application (jamais pendant l'utilisation "
-"du programme). Ceci est uniquement un mécanisme de notification, aucune "
-"installation automatique n'est faite."
-
 #: src/slic3r/GUI/ConfigWizard.cpp:1515 src/slic3r/GUI/Preferences.cpp:344
 msgid "Update built-in Presets automatically"
 msgstr "Mettre à jour automatiquement les Préréglages intégrés"
@@ -9501,17 +9453,6 @@ msgstr "Autoriser le téléchargeur intégré"
 #: src/slic3r/GUI/ConfigWizard.cpp:1658
 msgid "link"
 msgstr "lien"
-
-#. TRN ConfigWizard : Downloader : %1% = "printables.com", "%2%" = "link"
-#: src/slic3r/GUI/ConfigWizard.cpp:1661
-#, boost-format
-msgid ""
-"Enable this option to open models from supported websites (e.g. %1%) with a "
-"single click. For a list of supported websites, follow this %2%."
-msgstr ""
-"Activez cette option pour ouvrir les modèles des sites web pris en charge "
-"(par exemple %1%) en un seul clic. Pour une liste des sites web pris en "
-"charge, suivez ce %2%."
 
 #: src/slic3r/GUI/ConfigWizard.cpp:1681
 msgid ""
@@ -10383,8 +10324,7 @@ msgid "The download has failed"
 msgstr "Le téléchargement a échoué"
 
 #. TRN %1% = file path
-#: src/slic3r/GUI/DownloaderFileGet.cpp:203 src/slic3r/Utils/AppUpdater.cpp:231
-#: src/slic3r/Utils/AppUpdater.cpp:282
+#: src/slic3r/GUI/DownloaderFileGet.cpp:203
 #, boost-format
 msgid "Can't create file at %1%"
 msgstr "Impossible de créer le fichier à l'emplacement %1%"
@@ -10399,14 +10339,6 @@ msgstr "Modifier le G-code personnalisé (%1%)"
 #: src/slic3r/GUI/EditGCodeDialog.cpp:59
 msgid "help page"
 msgstr "page d'aide"
-
-#. TRN ConfigWizard : Downloader : %1% = "help page"
-#: src/slic3r/GUI/EditGCodeDialog.cpp:62
-#, boost-format
-msgid "For more information about placeholders and its use visit our %1%."
-msgstr ""
-"Pour plus d'informations sur les espaces réservés et leur utilisation, "
-"visitez notre %1%."
 
 #: src/slic3r/GUI/EditGCodeDialog.cpp:79
 msgid "Built-in placeholders (Double click item to add to G-code)"
@@ -14055,18 +13987,6 @@ msgstr "Le nom fourni n'est pas valide ;"
 msgid "the following characters are not allowed:"
 msgstr "les caractères suivant ne sont pas autorisés :"
 
-#: src/slic3r/GUI/GUI_App.cpp:306
-msgid "is based on Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr "est basé sur Slic3r par Alessandro Ranellucci et la communauté RepRap."
-
-#: src/slic3r/GUI/GUI_App.cpp:307
-msgid "Developed by Prusa Research."
-msgstr "Développé par Prusa Research.Développé par Prusa Research."
-
-#: src/slic3r/GUI/GUI_App.cpp:308
-msgid "Licensed under GNU AGPLv3."
-msgstr "Sous licence GNU AGPLv3."
-
 #: src/slic3r/GUI/GUI_App.cpp:443
 #, boost-format
 msgid ""
@@ -14245,15 +14165,6 @@ msgstr "Se souvenir de mon choix"
 #: src/slic3r/GUI/GUI_App.cpp:1483
 msgid "Loading configuration"
 msgstr "Chargement de la configuration"
-
-#: src/slic3r/GUI/GUI_App.cpp:1513
-#, boost-format
-msgid "New prerelease version %1% is available."
-msgstr "La nouvelle version préliminaire %1% est disponible."
-
-#: src/slic3r/GUI/GUI_App.cpp:1514
-msgid "See Releases page."
-msgstr "Voir la page des versions."
 
 #. TRN Notification text, %1% is list of vendors.
 #: src/slic3r/GUI/GUI_App.cpp:1544
@@ -14440,14 +14351,6 @@ msgstr "Vérifier les mises à jour de configuration"
 #: src/slic3r/GUI/GUI_App.cpp:2727
 msgid "Check for configuration updates"
 msgstr "Vérifier les mises à jour de configuration"
-
-#: src/slic3r/GUI/GUI_App.cpp:2728
-msgid "Check for Application Updates"
-msgstr "Rechercher les Mises à Jour de l'Application"
-
-#: src/slic3r/GUI/GUI_App.cpp:2728
-msgid "Check for new version of application"
-msgstr "Rechercher une nouvelle version de l'application"
 
 #: src/slic3r/GUI/GUI_App.cpp:2736 src/slic3r/GUI/GUI_App.cpp:2738
 msgid "&Preferences"
@@ -14654,33 +14557,10 @@ msgstr ""
 msgid "勤奋PPS系统: Open Log in page"
 msgstr "勤奋PPS系统 : ouvrir la page de connexion"
 
-#: src/slic3r/GUI/GUI_App.cpp:3753
-msgid "Check for application update has failed."
-msgstr "La recherche de mise à jour de l'application a échoué."
-
-#: src/slic3r/GUI/GUI_App.cpp:3754
-#, boost-format
-msgid "You are currently running the latest released version %1%."
-msgstr "Vous utilisez actuellement la dernière version publiée %1%."
-
-#: src/slic3r/GUI/GUI_App.cpp:3757
-#, boost-format
-msgid ""
-"There are no new released versions online. The latest release version is %1%."
-msgstr ""
-"Il n'y a pas de nouvelles versions publiées en ligne. La dernière version "
-"est %1%."
-
 #: src/slic3r/GUI/GUI_App.cpp:3822 src/slic3r/GUI/WebViewPanel.cpp:1760
 #, boost-format
 msgid "Downloading %1%"
 msgstr "Téléchargement de %1%"
-
-#: src/slic3r/GUI/GUI_App.cpp:3832
-msgid "Downloading of the new version is in progress. Do you want to continue?"
-msgstr ""
-"Le téléchargement de la nouvelle version est en cours. Voulez-vous "
-"continuer ?"
 
 #: src/slic3r/GUI/GUI_App.cpp:3860 src/slic3r/GUI/GUI_App.cpp:4204
 #: src/slic3r/GUI/GUI_App.cpp:4219
@@ -16532,10 +16412,6 @@ msgstr "Fermeture de 勤奋PPS系统 lorsque certains préréglages sont modifi�
 msgid "Untitled"
 msgstr "Sans titre"
 
-#: src/slic3r/GUI/MainFrame.cpp:599
-msgid "based on Slic3r"
-msgstr "basé sur Slic3r"
-
 #: src/slic3r/GUI/MainFrame.cpp:639
 msgid "Show Log in button in application top bar"
 msgstr ""
@@ -16564,44 +16440,6 @@ msgstr "&Au sujet de %s"
 msgid "Show about dialog"
 msgstr "Afficher la boîte de dialogue à propos"
 
-#: src/slic3r/GUI/MainFrame.cpp:1366
-#, c-format, boost-format
-msgid "%s &Website"
-msgstr "Site &Web de %s"
-
-#: src/slic3r/GUI/MainFrame.cpp:1367 src/slic3r/GUI/MainFrame.cpp:1371
-#: src/slic3r/GUI/MainFrame.cpp:1375
-#, c-format, boost-format
-msgid "Open the %s website in your browser"
-msgstr "Ouvrir le site web de %s dans votre navigateur"
-
-#. TRN Item from "Help" menu
-#: src/slic3r/GUI/MainFrame.cpp:1370
-msgid "&Quick Start"
-msgstr "&Démarrage Rapide"
-
-#. TRN Item from "Help" menu
-#: src/slic3r/GUI/MainFrame.cpp:1374
-msgid "Sample &G-codes and Models"
-msgstr "&G-codes et Modèles d'Exemple"
-
-#: src/slic3r/GUI/MainFrame.cpp:1378
-msgid "Prusa 3D &Drivers"
-msgstr "&Drivers Prusa 3D"
-
-#: src/slic3r/GUI/MainFrame.cpp:1378
-msgid "Open the Prusa3D drivers download page in your browser"
-msgstr ""
-"Ouvrir la page de téléchargement des drivers Prusa3D dans votre navigateur"
-
-#: src/slic3r/GUI/MainFrame.cpp:1380
-msgid "Software &Releases"
-msgstr "Publications du Softwa&re "
-
-#: src/slic3r/GUI/MainFrame.cpp:1380
-msgid "Open the software releases page in your browser"
-msgstr "Ouvrir la page des publications du logiciel dans votre navigateur"
-
 #: src/slic3r/GUI/MainFrame.cpp:1390
 msgid "System &Info"
 msgstr "&Informations sur le Système"
@@ -16617,15 +16455,6 @@ msgstr "Afficher le Répertoire de &Configuration"
 #: src/slic3r/GUI/MainFrame.cpp:1392
 msgid "Show user configuration folder (datadir)"
 msgstr "Afficher le répertoire de configuration utilisateur (datadir)"
-
-#: src/slic3r/GUI/MainFrame.cpp:1394
-msgid "Report an I&ssue"
-msgstr "S&ignaler un Problème"
-
-#: src/slic3r/GUI/MainFrame.cpp:1394
-#, c-format, boost-format
-msgid "Report an issue on %s"
-msgstr "Signaler un problème sur %s"
 
 #: src/slic3r/GUI/MainFrame.cpp:1399
 msgid "Show Tip of the Day"
@@ -18718,10 +18547,10 @@ msgstr "Se souvenir du répertoire de sortie"
 
 #: src/slic3r/GUI/Preferences.cpp:302
 msgid ""
-"If this is enabled, Slic3r will prompt the last output directory instead of "
+"If this is enabled, 勤奋PPS系统 will prompt the last output directory instead of "
 "the one containing the input files."
 msgstr ""
-"Si ceci est activé, Slic3r affichera le dernier répertoire de sortie au lieu "
+"Si ceci est activé, 勤奋PPS系统 affichera le dernier répertoire de sortie au lieu "
 "de celui contenant les fichiers d'entrée."
 
 #: src/slic3r/GUI/Preferences.cpp:306
@@ -18730,10 +18559,10 @@ msgstr "Traitement en arrière plan"
 
 #: src/slic3r/GUI/Preferences.cpp:307
 msgid ""
-"If this is enabled, Slic3r will pre-process objects as soon as they're "
+"If this is enabled, 勤奋PPS系统 will pre-process objects as soon as they're "
 "loaded in order to save time when exporting G-code."
 msgstr ""
-"Si ceci est activé, Slic3r va pré-calculer les objets dès qu'ils sont "
+"Si ceci est activé, 勤奋PPS系统 va pré-calculer les objets dès qu'ils sont "
 "chargés pour gagner du temps lors de l'export du G-code."
 
 #: src/slic3r/GUI/Preferences.cpp:312
@@ -18742,12 +18571,12 @@ msgstr "Alerte lorsque des supports sont nécessaires"
 
 #: src/slic3r/GUI/Preferences.cpp:313
 msgid ""
-"If this is enabled, Slic3r will raise alerts when it detects issues in the "
+"If this is enabled, 勤奋PPS系统 will raise alerts when it detects issues in the "
 "sliced object, that can be resolved with supports (and brim). Examples of "
 "such issues are floating object parts, unsupported extrusions and low bed "
 "adhesion."
 msgstr ""
-"Si cela est activé, Slic3r déclenchera des alertes lorsqu'il détectera des "
+"Si cela est activé, 勤奋PPS系统 déclenchera des alertes lorsqu'il détectera des "
 "problèmes dans l'objet découpé, qui peuvent être résolus avec des supports "
 "(et bordure). Des exemples de tels problèmes sont les parties d'objets en "
 "l'air, les extrusions sans support et la faible adhérence au plateau."
@@ -18778,12 +18607,12 @@ msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:345
 msgid ""
-"If enabled, Slic3r downloads updates of built-in system presets in the "
+"If enabled, 勤奋PPS系统 downloads updates of built-in system presets in the "
 "background. These updates are downloaded into a separate temporary location. "
 "When a new preset version becomes available it is offered at application "
 "startup."
 msgstr ""
-"Si activé, Slic3r télécharge les mises à jours des préréglages système "
+"Si activé, 勤奋PPS系统 télécharge les mises à jours des préréglages système "
 "intégrés en arrière-plan. Ces mises à jour sont téléchargées dans un "
 "répertoire temporaire séparé. Lorsqu'une nouvelle version de préréglages est "
 "disponible, elle est proposée au démarrage de l'application."
@@ -19116,19 +18945,6 @@ msgstr "Afficher la notification \"Astuce du jour\" après le démarrage"
 #: src/slic3r/GUI/Preferences.cpp:571
 msgid "If enabled, useful hints are displayed at startup."
 msgstr "Si activé, des conseils utiles sont affichés au démarrage."
-
-#: src/slic3r/GUI/Preferences.cpp:575
-msgid "Notify about new releases"
-msgstr "Avertir des nouvelles versions"
-
-#: src/slic3r/GUI/Preferences.cpp:576
-msgid ""
-"You will be notified about new release after startup acordingly: All = "
-"Regular release and alpha / beta releases. Release only = regular release."
-msgstr ""
-"Vous serez informé de la nouvelle version après le démarrage de la manière "
-"suivante : Tous = version régulière et versions alpha / bêta. Version "
-"officielle uniquement = version régulière."
 
 #: src/slic3r/GUI/Preferences.cpp:579
 msgid "Release only"
@@ -21542,11 +21358,6 @@ msgstr "Modifié"
 msgid "Update available"
 msgstr "Mise à jour disponible"
 
-#: src/slic3r/GUI/UpdateDialogs.cpp:46
-#, c-format, boost-format
-msgid "New version of %s is available"
-msgstr "Une nouvelle version de %s est disponible"
-
 #: src/slic3r/GUI/UpdateDialogs.cpp:51 src/slic3r/GUI/UpdateDialogs.cpp:106
 msgid "Current version:"
 msgstr "Version actuelle :"
@@ -21554,23 +21365,6 @@ msgstr "Version actuelle :"
 #: src/slic3r/GUI/UpdateDialogs.cpp:53 src/slic3r/GUI/UpdateDialogs.cpp:108
 msgid "New version:"
 msgstr "Nouvelle version :"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:61
-msgid "Changelog & Download"
-msgstr "Téléchargement du Journal des Modifications"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:68 src/slic3r/GUI/UpdateDialogs.cpp:327
-#: src/slic3r/GUI/UpdateDialogs.cpp:399
-msgid "Open changelog page"
-msgstr "Ouvrir la page du journal des modifications"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:74
-msgid "Open download page"
-msgstr "Ouvrir la page de téléchargement"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:81 src/slic3r/GUI/UpdateDialogs.cpp:114
-msgid "Don't notify about new releases any more"
-msgstr "Ne plus me notifier au sujet des nouvelles publications"
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:103
 msgid "App Update available"
@@ -21610,12 +21404,6 @@ msgstr "Une nouvelle version de %1% est disponible."
 #: src/slic3r/GUI/UpdateDialogs.cpp:152
 msgid "New version"
 msgstr "Nouvelle version"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:157
-msgid "Run installer after download. (Otherwise file explorer will be opened)"
-msgstr ""
-"Exécuter le programme d'installation après le téléchargement. (Sinon "
-"l'explorateur de fichiers sera ouvert)"
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:162
 msgid "Target directory"
@@ -21805,16 +21593,6 @@ msgstr ""
 "Veuillez utiliser les %s qui suivent pour paramétrer les nouveaux réglages "
 "et éventuellement accepter les mises à jour de réglage automatiques."
 
-#: src/slic3r/GUI/UpdateDialogs.cpp:487
-msgid "For more information please visit our wiki page:"
-msgstr "Pour plus d'informations, merci de visiter notre page wiki :"
-
-#. TRN %s = PrusaSlicer
-#: src/slic3r/GUI/UpdateDialogs.cpp:491
-#, c-format, boost-format
-msgid "%s 1.40 configuration update"
-msgstr "%s mise à jour de la configuration 1.40"
-
 #: src/slic3r/GUI/UpdateDialogs.cpp:505
 msgid "Configuration updates"
 msgstr "Mises à jour de la configuration"
@@ -21851,20 +21629,6 @@ msgstr ""
 #: src/slic3r/GUI/UpdatesUIManager.cpp:49
 msgid "Local sources"
 msgstr "Sources locales"
-
-#: src/slic3r/GUI/UpdatesUIManager.cpp:68
-#, boost-format
-msgid ""
-"As an alternative to online sources, profiles can also be updated by "
-"manually loading files containing the updates. This is mostly useful on "
-"computers that are not connected to the internet. Files containing the "
-"configuration updates can be downloaded from <a href=%1%>our website</a>."
-msgstr ""
-"Au lieu des sources en ligne, les profils peuvent également être mis à jour "
-"en chargeant manuellement les fichiers contenant les mises à jour. Ceci est "
-"surtout utile sur les ordinateurs qui ne sont pas connectés à Internet. Les "
-"fichiers contenant les mises à jour de configuration peuvent être "
-"téléchargés depuis <a href=%1%>notre site web</a>."
 
 #: src/slic3r/GUI/UpdatesUIManager.cpp:143
 #: src/slic3r/GUI/UpdatesUIManager.cpp:198
@@ -22138,54 +21902,6 @@ msgstr "Extrudeur changé à"
 #: src/slic3r/GUI/WipeTowerDialog.cpp:374
 msgid "From"
 msgstr "De"
-
-#: src/slic3r/Utils/AppUpdater.cpp:48
-#, boost-format
-msgid ""
-"Running downloaded instaler of %1% has failed:\n"
-"%2%"
-msgstr ""
-"L'exécution du programme d'installation téléchargé de %1% a échoué :\n"
-"%2%"
-
-#: src/slic3r/Utils/AppUpdater.cpp:213
-#, boost-format
-msgid "Internal download error for url %1%:"
-msgstr "Erreur de téléchargement interne pour l'URL %1% :"
-
-#: src/slic3r/Utils/AppUpdater.cpp:214
-msgid "Destination path is empty."
-msgstr "Le chemin de destination est vide."
-
-#: src/slic3r/Utils/AppUpdater.cpp:230
-#, boost-format
-msgid "Download from %1% couldn't start:"
-msgstr "Le téléchargement depuis %1% n'a pas pu démarrer :"
-
-#: src/slic3r/Utils/AppUpdater.cpp:278
-#, boost-format
-msgid "Downloaded file has wrong size. Expected size: %1% Downloaded size: %2%"
-msgstr ""
-"Le fichier téléchargé a une taille incorrecte. Taille attendue : %1% Taille "
-"téléchargée : %2%"
-
-#: src/slic3r/Utils/AppUpdater.cpp:293
-#, boost-format
-msgid ""
-"Failed to write to file or to move %1% to %2%:\n"
-"%3%"
-msgstr ""
-"Impossible d'écrire dans le fichier ou de déplacer %1% vers %2% :\n"
-"%3%"
-
-#: src/slic3r/Utils/AppUpdater.cpp:312
-#, boost-format
-msgid ""
-"Downloading new %1% has failed:\n"
-"%2%"
-msgstr ""
-"Le téléchargement du nouveau %1% a échoué :\n"
-"%2%"
 
 #: src/slic3r/Utils/AstroBox.cpp:76 src/slic3r/Utils/OctoPrint.cpp:219
 #: src/slic3r/Utils/OctoPrint.cpp:268 src/slic3r/Utils/OctoPrint.cpp:673

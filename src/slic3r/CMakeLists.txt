@@ -350,8 +350,6 @@ set(SLIC3R_GUI_SOURCES
     GUI/LoginDialog.hpp
     GUI/PresetArchiveDatabase.cpp
     GUI/PresetArchiveDatabase.hpp
-    Utils/AppUpdater.cpp
-    Utils/AppUpdater.hpp
     Utils/Http.cpp
     Utils/Http.hpp
     Utils/FixModelByWin10.cpp
@@ -417,7 +415,6 @@ if (APPLE)
     list(APPEND SLIC3R_GUI_SOURCES
             Utils/RetinaHelperImpl.mm
             Utils/MacDarkMode.mm
-            Utils/MacUtils.mm
             Utils/WifiScannerMac.h
             Utils/WifiScannerMac.mm
             GUI/RemovableDriveManagerMM.mm

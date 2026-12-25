@@ -461,7 +461,7 @@ void PrintConfigDef::init_common_params()
 
     def = this->add("print_host", coString);
     def->label = L("Hostname, IP or URL");
-    def->tooltip = L("Slic3r can upload G-code files to a printer host. This field should contain "
+    def->tooltip = L("勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
                    "the hostname, IP address or URL of the printer host instance. "
                    "Print host behind HAProxy with basic auth enabled can be accessed by putting the user name and password into the URL "
                    "in the following format: https://username:password@your-octopi-address/");
@@ -471,7 +471,7 @@ void PrintConfigDef::init_common_params()
 
     def = this->add("printhost_apikey", coString);
     def->label = L("API Key / Password");
-    def->tooltip = L("Slic3r can upload G-code files to a printer host. This field should contain "
+    def->tooltip = L("勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
                    "the API Key or the password required for authentication.");
     def->mode = comAdvanced;
     def->cli = ConfigOptionDef::nocli;
@@ -676,7 +676,7 @@ void PrintConfigDef::init_fff_params()
     def = this->add("before_layer_gcode", coString);
     def->label = L("Before layer change G-code");
     def->tooltip = L("This custom code is inserted at every layer change, right before the Z move. "
-                   "Note that you can use placeholder variables for all Slic3r settings as well "
+                   "Note that you can use placeholder variables for all 勤奋PPS系统 settings as well "
                    "as [layer_num] and [layer_z].");
     def->multiline = true;
     def->full_width = true;
@@ -686,7 +686,7 @@ void PrintConfigDef::init_fff_params()
 
     def = this->add("between_objects_gcode", coString);
     def->label = L("Between objects G-code");
-    def->tooltip = L("This code is inserted between objects when using sequential printing. By default extruder and bed temperature are reset using non-wait command; however if M104, M109, M140 or M190 are detected in this custom code, Slic3r will not add temperature commands. Note that you can use placeholder variables for all Slic3r settings, so you can put a \"M109 S[first_layer_temperature]\" command wherever you want.");
+    def->tooltip = L("This code is inserted between objects when using sequential printing. By default extruder and bed temperature are reset using non-wait command; however if M104, M109, M140 or M190 are detected in this custom code, 勤奋PPS系统 will not add temperature commands. Note that you can use placeholder variables for all 勤奋PPS系统 settings, so you can put a \"M109 S[first_layer_temperature]\" command wherever you want.");
     def->multiline = true;
     def->full_width = true;
     def->height = 12;
@@ -972,7 +972,7 @@ void PrintConfigDef::init_fff_params()
     def->tooltip = L("When printing multiple objects or copies, this feature will complete "
                    "each object before moving onto next one (and starting it from its bottom layer). "
                    "This feature is useful to avoid the risk of ruined prints. "
-                   "Slic3r should warn and prevent you from extruder collisions, but beware.");
+                   "勤奋PPS系统 should warn and prevent you from extruder collisions, but beware.");
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionBool(false));
 
@@ -1169,7 +1169,7 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Extra perimeters if needed");
     def->category = L("Layers and Perimeters");
     def->tooltip = L("Add more perimeters when needed for avoiding gaps in sloping walls. "
-                   "Slic3r keeps adding perimeters, until more than 70% of the loop immediately above "
+                   "勤奋PPS系统 keeps adding perimeters, until more than 70% of the loop immediately above "
                    "is supported.");
     def->mode = comExpert;
     def->set_default_value(new ConfigOptionBool(true));
@@ -1215,7 +1215,7 @@ void PrintConfigDef::init_fff_params()
 
     def = this->add("extruder_colour", coStrings);
     def->label = L("Extruder Color");
-    def->tooltip = L("This is only used in the Slic3r interface as a visual help.");
+    def->tooltip = L("This is only used in the 勤奋PPS系统 interface as a visual help.");
     def->gui_type = ConfigOptionDef::GUIType::color;
     // Empty string means no color assigned yet.
     def->set_default_value(new ConfigOptionStrings { "" });
@@ -1250,7 +1250,7 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Default extrusion width");
     def->category = L("Extrusion Width");
     def->tooltip = L("Set this to a non-zero value to allow a manual extrusion width. "
-                   "If left to zero, Slic3r derives extrusion widths from the nozzle diameter "
+                   "If left to zero, 勤奋PPS系统 derives extrusion widths from the nozzle diameter "
                    "(see the tooltips for perimeter extrusion width, infill extrusion width etc). "
                    "If expressed as percentage (for example: 230%), it will be computed over layer height.");
     def->sidetext = L("mm or %");
@@ -1278,7 +1278,7 @@ void PrintConfigDef::init_fff_params()
 
     def = this->add("filament_colour", coStrings);
     def->label = L("Color");
-    def->tooltip = L("This is only used in the Slic3r interface as a visual help.");
+    def->tooltip = L("This is only used in the 勤奋PPS系统 interface as a visual help.");
     def->gui_type = ConfigOptionDef::GUIType::color;
     def->set_default_value(new ConfigOptionStrings { "#29B2B2" });
 
@@ -1402,7 +1402,7 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Minimal purge on wipe tower");
     def->tooltip = L("After a tool change, the exact position of the newly loaded filament inside "
                      "the nozzle may not be known, and the filament pressure is likely not yet stable. "
-                     "Before purging the print head into an infill or a sacrificial object, Slic3r will always prime "
+                     "Before purging the print head into an infill or a sacrificial object, 勤奋PPS系统 will always prime "
                      "this amount of material into the wipe tower to produce successive infill or sacrificial object extrusions reliably.");
     def->sidetext = L("mm³");
     def->min = 0;
@@ -1605,7 +1605,7 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Fill angle");
     def->category = L("Infill");
     def->tooltip = L("Default base angle for infill orientation. Cross-hatching will be applied to this. "
-                   "Bridges will be infilled using the best direction Slic3r can detect, so this setting "
+                   "Bridges will be infilled using the best direction 勤奋PPS系统 can detect, so this setting "
                    "does not affect them.");
     def->sidetext = L("°");
     def->min = 0;
@@ -2191,7 +2191,7 @@ void PrintConfigDef::init_fff_params()
     def->label = L("After layer change G-code");
     def->tooltip = L("This custom code is inserted at every layer change, right after the Z move "
                    "and before the extruder moves to the first layer point. Note that you can use "
-                   "placeholder variables for all Slic3r settings as well as [layer_num] and [layer_z].");
+                   "placeholder variables for all 勤奋PPS系统 settings as well as [layer_num] and [layer_z].");
     def->cli = "after-layer-gcode|layer-gcode";
     def->multiline = true;
     def->full_width = true;
@@ -2389,7 +2389,7 @@ void PrintConfigDef::init_fff_params()
 
     def = this->add("max_print_speed", coFloat);
     def->label = L("Max print speed");
-    def->tooltip = L("When setting other speed settings to 0 Slic3r will autocalculate the optimal speed "
+    def->tooltip = L("When setting other speed settings to 0 勤奋PPS系统 will autocalculate the optimal speed "
                    "in order to keep constant extruder pressure. This experimental setting is used "
                    "to set the highest print speed you want to allow.");
     def->sidetext = L("mm/s");
@@ -2450,7 +2450,7 @@ void PrintConfigDef::init_fff_params()
 
     def = this->add("min_print_speed", coFloats);
     def->label = L("Min print speed");
-    def->tooltip = L("Slic3r will not scale speed down below this speed.");
+    def->tooltip = L("勤奋PPS系统 will not scale speed down below this speed.");
     def->sidetext = L("mm/s");
     def->min = 0;
     def->mode = comExpert;
@@ -2500,7 +2500,7 @@ void PrintConfigDef::init_fff_params()
 
     def = this->add("host_type", coEnum);
     def->label = L("Host Type");
-    def->tooltip = L("Slic3r can upload G-code files to a printer host. This field must contain "
+    def->tooltip = L("勤奋PPS系统 can upload G-code files to a printer host. This field must contain "
                    "the kind of the host.");
     def->set_enum<PrintHostType>({
         { "prusalink",      "PrusaLink" },
@@ -2628,7 +2628,7 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Perimeters");
     def->category = L("Layers and Perimeters");
     def->tooltip = L("This option sets the number of perimeters to generate for each layer. "
-                   "Note that Slic3r may increase this number automatically when it detects "
+                   "Note that 勤奋PPS系统 may increase this number automatically when it detects "
                    "sloping surfaces which benefit from a higher number of perimeters "
                    "if the Extra Perimeters option is enabled.");
     def->sidetext = L("(minimum)");
@@ -2642,7 +2642,7 @@ void PrintConfigDef::init_fff_params()
     def->tooltip = L("If you want to process the output G-code through custom scripts, "
                    "just list their absolute paths here. Separate multiple scripts with a semicolon. "
                    "Scripts will be passed the absolute path to the G-code file as the first argument, "
-                   "and they can access the Slic3r config settings by reading environment variables.");
+                   "and they can access the 勤奋PPS系统 config settings by reading environment variables.");
     def->gui_flags = "serialized";
     def->multiline = true;
     def->full_width = true;
@@ -3097,7 +3097,7 @@ void PrintConfigDef::init_fff_params()
     def->category = L("Infill");
     def->tooltip = L("This feature allows to force a solid layer every given number of layers. "
                    "Zero to disable. You can set this to any value (for example 9999); "
-                   "Slic3r will automatically choose the maximum possible number of layers "
+                   "勤奋PPS系统 will automatically choose the maximum possible number of layers "
                    "to combine according to nozzle diameter and layer height.");
     def->sidetext = L("layers");
     def->min = 0;
@@ -3342,7 +3342,7 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Top contact Z distance");
     def->category = L("Support material");
     def->tooltip = L("The vertical distance between object and support material interface. "
-                   "Setting this to 0 will also prevent Slic3r from using bridge flow and speed "
+                   "Setting this to 0 will also prevent 勤奋PPS系统 from using bridge flow and speed "
                    "for the first object layer.");
     def->sidetext = L("mm");
 //    def->min = 0;
@@ -3812,7 +3812,7 @@ void PrintConfigDef::init_fff_params()
                    "instead of linear millimeters. If your firmware doesn't already know "
                    "filament diameter(s), you can put commands like 'M200 D[filament_diameter_0] T0' "
                    "in your start G-code in order to turn volumetric mode on and use the filament "
-                   "diameter associated to the filament selected in Slic3r. This is only supported "
+                   "diameter associated to the filament selected in 勤奋PPS系统. This is only supported "
                    "in recent Marlin.");
     def->mode = comExpert;
     def->set_default_value(new ConfigOptionBool(false));
@@ -3940,7 +3940,7 @@ void PrintConfigDef::init_fff_params()
     def->category = L("Infill");
     def->tooltip = L("This feature allows to force a solid layer every given number of layers. "
                    "Zero to disable. You can set this to any value (for example 9999); "
-                   "Slic3r will automatically choose the maximum possible number of layers "
+                   "勤奋PPS系统 will automatically choose the maximum possible number of layers "
                    "to combine according to nozzle diameter and layer height.");
     def->sidetext = L("layers");
     def->min = 0;
@@ -4532,7 +4532,7 @@ void PrintConfigDef::init_sla_params()
 
     def = this->add("material_colour", coString);
     def->label = L("Color");
-    def->tooltip = L("This is only used in the Slic3r interface as a visual help.");
+    def->tooltip = L("This is only used in the 勤奋PPS系统 interface as a visual help.");
     def->gui_type = ConfigOptionDef::GUIType::color;
     def->set_default_value(new ConfigOptionString("#29B2B2"));
 
@@ -6279,8 +6279,8 @@ CLIMiscConfigDef::CLIMiscConfigDef()
     def->tooltip = "Enable webdev tools";
 
     def = this->add("single_instance_on_url", coBool);
-    def->label = "Single instance mode for prusaslicer url"; // Not translated on purpose - for internal use only.
-    def->tooltip = "Works as single_instance but only if prusaslicer url is present.";
+    def->label = "Single instance mode for model download links"; // Not translated on purpose - for internal use only.
+    def->tooltip = "Reuse the running instance when opening a model download link.";
 
 #endif // SLIC3R_GUI
 }

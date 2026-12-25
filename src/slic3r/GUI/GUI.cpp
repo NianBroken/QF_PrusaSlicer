@@ -365,52 +365,6 @@ void desktop_execute_get_result(wxString command, wxArrayString& output)
 }
 #endif // __linux__
 
-#ifdef _WIN32
-bool create_process(const boost::filesystem::path& path, const std::wstring& cmd_opt, std::string& error_msg)
-{
-	// find updater exe
-	if (boost::filesystem::exists(path)) {
-		// Using quoted string as mentioned in CreateProcessW docs.
-		std::wstring wcmd = L"\"" + path.wstring() + L"\"";
-		if (!cmd_opt.empty())
-			wcmd += L" " + cmd_opt;
-
-		// additional information
-		STARTUPINFOW si;
-		PROCESS_INFORMATION pi;
-
-		// set the size of the structures
-		ZeroMemory(&si, sizeof(si));
-		si.cb = sizeof(si);
-		ZeroMemory(&pi, sizeof(pi));
-
-		// start the program up
-		if (CreateProcessW(NULL,   // the path
-			wcmd.data(),    // Command line
-			NULL,           // Process handle not inheritable
-			NULL,           // Thread handle not inheritable
-			FALSE,          // Set handle inheritance to FALSE
-			0,              // No creation flags
-			NULL,           // Use parent's environment block
-			NULL,           // Use parent's starting directory 
-			&si,            // Pointer to STARTUPINFO structure
-			&pi             // Pointer to PROCESS_INFORMATION structure (removed extra parentheses)
-		)) {
-			// Close process and thread handles.
-			CloseHandle(pi.hProcess);
-			CloseHandle(pi.hThread);
-			return true;
-		}
-		else
-			error_msg = "CreateProcessW failed to create process " + into_u8(path.wstring());
-	}
-	else
-		error_msg = "Executable doesn't exists. Path: " + into_u8(path.wstring());
-	return false;
-}
-#endif //_WIN32
-
-
 bool has_illegal_characters(const wxString& wxs_name)
 {
 	const std::string name = into_u8(wxs_name);

@@ -1032,13 +1032,13 @@ msgstr "Název serveru, IP nebo URL"
 
 #: src/libslic3r/PrintConfig.cpp:464
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field should contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
 "the hostname, IP address or URL of the printer host instance. Print host "
 "behind HAProxy with basic auth enabled can be accessed by putting the user "
 "name and password into the URL in the following format: https://username:"
 "password@your-octopi-address/"
 msgstr ""
-"Slic3r může nahrávat G-cody do tiskového serveru. Toto pole by mělo "
+"勤奋PPS系统 může nahrávat G-cody do tiskového serveru. Toto pole by mělo "
 "obsahovat název hostitele, IP adresu nebo URL  tiskového serveru. K  "
 "tiskovému serveru za HAProxy se zapnutým ověřením basic auth lze přistupovat "
 "zadáním uživatelského jména a hesla do adresy URL v následujícím formátu: "
@@ -1050,10 +1050,10 @@ msgstr "API klíč / Heslo"
 
 #: src/libslic3r/PrintConfig.cpp:474
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field should contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
 "the API Key or the password required for authentication."
 msgstr ""
-"Slic3r může nahrát soubory do tiskového serveru. Toto pole by mělo obsahovat "
+"勤奋PPS系统 může nahrát soubory do tiskového serveru. Toto pole by mělo obsahovat "
 "klíč API požadovaný pro ověření."
 
 #: src/libslic3r/PrintConfig.cpp:481 src/slic3r/GUI/GCodeViewer.cpp:2843
@@ -1356,7 +1356,7 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:678
 msgid ""
 "This custom code is inserted at every layer change, right before the Z move. "
-"Note that you can use placeholder variables for all Slic3r settings as well "
+"Note that you can use placeholder variables for all 勤奋PPS系统 settings as well "
 "as [layer_num] and [layer_z]."
 msgstr ""
 "Tento vlastní kód je vložen pro každou změnu vrstvy, předtím než se pohne Z. "
@@ -1371,15 +1371,15 @@ msgstr "G-code mezi objekty"
 msgid ""
 "This code is inserted between objects when using sequential printing. By "
 "default extruder and bed temperature are reset using non-wait command; "
-"however if M104, M109, M140 or M190 are detected in this custom code, Slic3r "
+"however if M104, M109, M140 or M190 are detected in this custom code, 勤奋PPS系统 "
 "will not add temperature commands. Note that you can use placeholder "
-"variables for all Slic3r settings, so you can put a \"M109 "
+"variables for all 勤奋PPS系统 settings, so you can put a \"M109 "
 "S[first_layer_temperature]\" command wherever you want."
 msgstr ""
 "Tento kód je vložen mezi objekty, pokud je použit sekvenční tisk. Ve "
 "výchozím nastavení je resetován extruder a tisková podložka pomocí non-wait "
 "(nečekacím) příkazem; nicméně pokud jsou příkazy M104, M109, 140 nebo M190 "
-"detekovány v tomto vlastním kódu, Slic3r nebude přidávat teplotní příkazy. "
+"detekovány v tomto vlastním kódu, 勤奋PPS系统 nebude přidávat teplotní příkazy. "
 "Můžete přidávat zástupné proměnné pro veškeré nastavení Slic3ru, takže "
 "můžete vložit příkaz “M109 S[first_layer_temperature]” kamkoliv chcete."
 
@@ -1770,12 +1770,12 @@ msgstr "Dokončení individuálních objektů"
 msgid ""
 "When printing multiple objects or copies, this feature will complete each "
 "object before moving onto next one (and starting it from its bottom layer). "
-"This feature is useful to avoid the risk of ruined prints. Slic3r should "
+"This feature is useful to avoid the risk of ruined prints. 勤奋PPS系统 should "
 "warn and prevent you from extruder collisions, but beware."
 msgstr ""
 "Při tisku více objektů nebo kopií tiskárna kompletně dokončí jeden objekt, "
 "předtím než začne tisknout druhý (začíná od spodní vrstvy). Tato vlastnost "
-"je výhodná z důvodů snížení rizika zničených výtisků. Slic3r by měl varovat "
+"je výhodná z důvodů snížení rizika zničených výtisků. 勤奋PPS系统 by měl varovat "
 "při možné kolizi extruderu s objektem a zabránit mu, přesto doporučujeme "
 "obezřetnost."
 
@@ -2093,12 +2093,12 @@ msgstr "Extra perimetry (pokud jsou potřeba)"
 
 #: src/libslic3r/PrintConfig.cpp:1171
 msgid ""
-"Add more perimeters when needed for avoiding gaps in sloping walls. Slic3r "
+"Add more perimeters when needed for avoiding gaps in sloping walls. 勤奋PPS系统 "
 "keeps adding perimeters, until more than 70% of the loop immediately above "
 "is supported."
 msgstr ""
 "Přidání více perimetrů, pokud je potřeba, pro vyvarování se tvorbě mezer v "
-"šikmých plochách. Slic3r pokračuje v přidávání perimetrů, dokud není "
+"šikmých plochách. 勤奋PPS系统 pokračuje v přidávání perimetrů, dokud není "
 "podepřeno více než 70% perimetrů v následující vrstvě."
 
 #: src/libslic3r/PrintConfig.cpp:1178
@@ -2194,7 +2194,7 @@ msgstr "Barva extruderu"
 
 #: src/libslic3r/PrintConfig.cpp:1218 src/libslic3r/PrintConfig.cpp:1281
 #: src/libslic3r/PrintConfig.cpp:4525
-msgid "This is only used in the Slic3r interface as a visual help."
+msgid "This is only used in the 勤奋PPS系统 interface as a visual help."
 msgstr "Toto je v Slic3ru jako názorná pomoc."
 
 #: src/libslic3r/PrintConfig.cpp:1224
@@ -2248,13 +2248,13 @@ msgstr "Výchozí šířka extruze"
 #: src/libslic3r/PrintConfig.cpp:1252
 msgid ""
 "Set this to a non-zero value to allow a manual extrusion width. If left to "
-"zero, Slic3r derives extrusion widths from the nozzle diameter (see the "
+"zero, 勤奋PPS系统 derives extrusion widths from the nozzle diameter (see the "
 "tooltips for perimeter extrusion width, infill extrusion width etc). If "
 "expressed as percentage (for example: 230%), it will be computed over layer "
 "height."
 msgstr ""
 "Nastavením kladné hodnoty povolíte manuální nastavení šířky extruze. Pokud "
-"je hodnota ponechána na nule, Slic3r odvozuje šířku extruze z průměru trysky "
+"je hodnota ponechána na nule, 勤奋PPS系统 odvozuje šířku extruze z průměru trysky "
 "(viz nápovědy pro šířku extruze perimetru, šířku extruze výplně apod.). "
 "Pokud je hodnota vyjádřena procenty (například: 230%), vypočítá se z výšky "
 "vrstvy."
@@ -2465,12 +2465,12 @@ msgid ""
 "After a tool change, the exact position of the newly loaded filament inside "
 "the nozzle may not be known, and the filament pressure is likely not yet "
 "stable. Before purging the print head into an infill or a sacrificial "
-"object, Slic3r will always prime this amount of material into the wipe tower "
+"object, 勤奋PPS系统 will always prime this amount of material into the wipe tower "
 "to produce successive infill or sacrificial object extrusions reliably."
 msgstr ""
 "Po výměně nástroje nemusí být známa přesná poloha nově zavedeného filamentu "
 "uvnitř trysky a tlak filamentu pravděpodobně ještě není stabilní. Před "
-"vyčištěním tiskové hlavy do výplně nebo do objektu bude Slic3r toto množství "
+"vyčištěním tiskové hlavy do výplně nebo do objektu bude 勤奋PPS系统 toto množství "
 "materiálu vždy vytlačovat do čistící věže, aby se spolehlivě vytvořily "
 "následné výplně nebo objekty."
 
@@ -2737,11 +2737,11 @@ msgstr "Úhel výplně"
 #: src/libslic3r/PrintConfig.cpp:1607
 msgid ""
 "Default base angle for infill orientation. Cross-hatching will be applied to "
-"this. Bridges will be infilled using the best direction Slic3r can detect, "
+"this. Bridges will be infilled using the best direction 勤奋PPS系统 can detect, "
 "so this setting does not affect them."
 msgstr ""
 "Výchozí úhel pro orientaci výplně. Bude pro něj použito křížové šrafování. "
-"Mosty budou vyplněny nejlepším směrem, který Slic3r dokáže rozpoznat, takže "
+"Mosty budou vyplněny nejlepším směrem, který 勤奋PPS系统 dokáže rozpoznat, takže "
 "toto nastavení je neovlivní."
 
 #: src/libslic3r/PrintConfig.cpp:1618
@@ -3486,7 +3486,7 @@ msgstr "Vzdálenost mezi žehlicími tahy"
 msgid ""
 "This custom code is inserted at every layer change, right after the Z move "
 "and before the extruder moves to the first layer point. Note that you can "
-"use placeholder variables for all Slic3r settings as well as [layer_num] and "
+"use placeholder variables for all 勤奋PPS系统 settings as well as [layer_num] and "
 "[layer_z]."
 msgstr ""
 "Tento vlastní kód je vložen při každé změně vrstvy, hned po pohybu Z a "
@@ -3744,11 +3744,11 @@ msgstr "Maximální rychlost tisku"
 
 #: src/libslic3r/PrintConfig.cpp:2392
 msgid ""
-"When setting other speed settings to 0 Slic3r will autocalculate the optimal "
+"When setting other speed settings to 0 勤奋PPS系统 will autocalculate the optimal "
 "speed in order to keep constant extruder pressure. This experimental setting "
 "is used to set the highest print speed you want to allow."
 msgstr ""
-"Pokud jsou všechna ostatní nastavení rychlosti na hodnotě nula, Slic3r "
+"Pokud jsou všechna ostatní nastavení rychlosti na hodnotě nula, 勤奋PPS系统 "
 "automaticky vypočítá optimální rychlost pro udržení konstantního tlaku v "
 "extruderu. Toto experimentální nastavení slouží k nastavení nejvyšší "
 "rychlosti tisku, kterou chcete povolit."
@@ -3825,8 +3825,8 @@ msgid "Min print speed"
 msgstr "Minimální rychlost tisku"
 
 #: src/libslic3r/PrintConfig.cpp:2453
-msgid "Slic3r will not scale speed down below this speed."
-msgstr "Slic3r nebude měnit rychlost pod tuto rychlost."
+msgid "勤奋PPS系统 will not scale speed down below this speed."
+msgstr "勤奋PPS系统 nebude měnit rychlost pod tuto rychlost."
 
 #: src/libslic3r/PrintConfig.cpp:2460
 msgid "Minimal filament extrusion length"
@@ -3892,10 +3892,10 @@ msgstr "Typ tiskového serveru"
 
 #: src/libslic3r/PrintConfig.cpp:2503
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field must contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field must contain "
 "the kind of the host."
 msgstr ""
-"Slic3r může nahrát soubory G-code do tiskového serveru. Toto pole musí "
+"勤奋PPS系统 může nahrát soubory G-code do tiskového serveru. Toto pole musí "
 "obsahovat druh tiskového serveru."
 
 #: src/libslic3r/PrintConfig.cpp:2521
@@ -4049,12 +4049,12 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:2630
 msgid ""
 "This option sets the number of perimeters to generate for each layer. Note "
-"that Slic3r may increase this number automatically when it detects sloping "
+"that 勤奋PPS系统 may increase this number automatically when it detects sloping "
 "surfaces which benefit from a higher number of perimeters if the Extra "
 "Perimeters option is enabled."
 msgstr ""
 "Tato volba nastavuje počet perimetrů, které je třeba vygenerovat pro každou "
-"vrstvu. Slic3r může toto číslo automaticky zvýšit, pokud detekuje šikmé "
+"vrstvu. 勤奋PPS系统 může toto číslo automaticky zvýšit, pokud detekuje šikmé "
 "plochy, které se tisknou lépe s vyšším počtem perimetrů, pokud je zapnuta "
 "možnost Extra perimetry."
 
@@ -4071,7 +4071,7 @@ msgid ""
 "If you want to process the output G-code through custom scripts, just list "
 "their absolute paths here. Separate multiple scripts with a semicolon. "
 "Scripts will be passed the absolute path to the G-code file as the first "
-"argument, and they can access the Slic3r config settings by reading "
+"argument, and they can access the 勤奋PPS系统 config settings by reading "
 "environment variables."
 msgstr ""
 "Pokud chcete zpracovat výstupní G-code pomocí vlastních skriptů, stačí zde "
@@ -4688,13 +4688,13 @@ msgstr "Plná výplň každou"
 #: src/libslic3r/PrintConfig.cpp:3098 src/libslic3r/PrintConfig.cpp:3941
 msgid ""
 "This feature allows to force a solid layer every given number of layers. "
-"Zero to disable. You can set this to any value (for example 9999); Slic3r "
+"Zero to disable. You can set this to any value (for example 9999); 勤奋PPS系统 "
 "will automatically choose the maximum possible number of layers to combine "
 "according to nozzle diameter and layer height."
 msgstr ""
 "Tato funkce umožňuje vynucení plné vrstvy za každý daný počet vrstev. Pro "
 "vypnutí nastavte nulu. Můžete nastavit libovolnou hodnotu (například 9999); "
-"Slic3r automaticky zvolí maximální počet vrstev, které se budou kombinovat "
+"勤奋PPS系统 automaticky zvolí maximální počet vrstev, které se budou kombinovat "
 "podle průměru trysky a výšky vrstvy."
 
 #: src/libslic3r/PrintConfig.cpp:3110
@@ -4992,11 +4992,11 @@ msgstr "Mezera nad podpěrami v ose Z"
 #: src/libslic3r/PrintConfig.cpp:3344
 msgid ""
 "The vertical distance between object and support material interface. Setting "
-"this to 0 will also prevent Slic3r from using bridge flow and speed for the "
+"this to 0 will also prevent 勤奋PPS系统 from using bridge flow and speed for the "
 "first object layer."
 msgstr ""
 "Vertikální vzdálenost mezi objektem a podpěrami. Nastavením tohoto parametru "
-"na hodnotu 0 se také zabrání tomu, aby Slic3r použil parametry průtoku a "
+"na hodnotu 0 se také zabrání tomu, aby 勤奋PPS系统 použil parametry průtoku a "
 "rychlosti pro mosty při tisku první vrstvy objektu."
 
 #: src/libslic3r/PrintConfig.cpp:3350
@@ -5581,7 +5581,7 @@ msgid ""
 "instead of linear millimeters. If your firmware doesn't already know "
 "filament diameter(s), you can put commands like 'M200 D[filament_diameter_0] "
 "T0' in your start G-code in order to turn volumetric mode on and use the "
-"filament diameter associated to the filament selected in Slic3r. This is "
+"filament diameter associated to the filament selected in 勤奋PPS系统. This is "
 "only supported in recent Marlin."
 msgstr ""
 "Toto experimentální nastavení používá výstupní hodnoty E v kubických "
@@ -8205,10 +8205,6 @@ msgstr "Pokračovat"
 msgid "Abort"
 msgstr "Přerušit"
 
-#: src/slic3r/GUI/AboutDialog.cpp:56 src/slic3r/GUI/AboutDialog.cpp:316
-msgid "Portions copyright"
-msgstr "Autorská práva"
-
 #: src/slic3r/GUI/AboutDialog.cpp:154 src/slic3r/GUI/AboutDialog.cpp:280
 msgid "Copyright"
 msgstr "Autorská práva"
@@ -8231,22 +8227,9 @@ msgstr "O %s"
 msgid "Version"
 msgstr "Verze"
 
-#. TRN AboutDialog: "Slic3r %1% GNU Affero General Public License"
-#: src/slic3r/GUI/AboutDialog.cpp:282
-msgid "is licensed under the"
-msgstr "je licencován pod"
-
 #: src/slic3r/GUI/AboutDialog.cpp:283
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, verze 3"
-
-#: src/slic3r/GUI/AboutDialog.cpp:284
-msgid ""
-"勤奋PPS系统 is based on Slic3r by Alessandro Ranellucci and the RepRap "
-"community."
-msgstr ""
-"勤奋PPS系统 je založen na Slic3r od Alessandra Ranellucciho a RepRap "
-"komunity."
 
 #: src/slic3r/GUI/AboutDialog.cpp:285
 msgid ""
@@ -9032,19 +9015,6 @@ msgstr "Filamenty"
 msgid "SLA materials"
 msgstr "SLA materiály"
 
-#. TRN PrusaSlicer-Medical ConfigWizard: Materials"
-#: src/slic3r/GUI/ConfigWizard.cpp:996
-msgid ""
-"The list of validated workflows for Medical One can be found in this <a href="
-"\"prusa.io/m1-validation\">article</a>. Profiles for other materials are not "
-"verified by the material manufacturer and therefore may not correspond to "
-"the current version of the material."
-msgstr ""
-"Seznam prověřených pracovních Workflows pro Medical One naleznete v tomto <a "
-"href=\"prusa.io/m1-validation\">článku</a>. Profily pro ostatní materiály "
-"nejsou prověřeny výrobcem materiálu, a proto nemusí odpovídat aktuální verzi "
-"materiálu."
-
 #. TRN ConfigWizard: Materials : "%1%" = "Filaments"/"SLA materials"
 #: src/slic3r/GUI/ConfigWizard.cpp:1001
 #, boost-format
@@ -9124,23 +9094,6 @@ msgstr "Automatické aktualizace"
 msgid "Updates"
 msgstr "Aktualizace"
 
-#: src/slic3r/GUI/ConfigWizard.cpp:1505
-msgid "Check for application updates"
-msgstr "Zkontrolovat aktualizace aplikace"
-
-#: src/slic3r/GUI/ConfigWizard.cpp:1509
-#, c-format, boost-format
-msgid ""
-"If enabled, %s checks for new application versions online. When a new "
-"version becomes available, a notification is displayed at the next "
-"application startup (never during program usage). This is only a "
-"notification mechanisms, no automatic installation is done."
-msgstr ""
-"Pokud je povoleno, kontroluje %s nově dostupné verze. V případě, že je nová "
-"verze k dispozici, zobrazí se notifikace při dalším startu programu (nikdy "
-"během užívání aplikace). Tento systém slouží pouze pro upozornění uživatele, "
-"nedochází k automatické instalaci."
-
 #: src/slic3r/GUI/ConfigWizard.cpp:1515 src/slic3r/GUI/Preferences.cpp:344
 msgid "Update built-in Presets automatically"
 msgstr "Aktualizovat vestavěné přednastavení automaticky"
@@ -9203,16 +9156,6 @@ msgstr "Povolit vestavěný downloader"
 #: src/slic3r/GUI/ConfigWizard.cpp:1658
 msgid "link"
 msgstr "odkaz"
-
-#. TRN ConfigWizard : Downloader : %1% = "printables.com", "%2%" = "link"
-#: src/slic3r/GUI/ConfigWizard.cpp:1661
-#, boost-format
-msgid ""
-"Enable this option to open models from supported websites (e.g. %1%) with a "
-"single click. For a list of supported websites, follow this %2%."
-msgstr ""
-"Povolte tuto volbu pro otevírání modelů z podporovaných webů (např. %1%) "
-"jediným kliknutím. Seznam podporovaných webů naleznete na tomto %2%."
 
 #: src/slic3r/GUI/ConfigWizard.cpp:1681
 msgid ""
@@ -10073,8 +10016,7 @@ msgid "The download has failed"
 msgstr "Stažení se nezdařilo"
 
 #. TRN %1% = file path
-#: src/slic3r/GUI/DownloaderFileGet.cpp:203 src/slic3r/Utils/AppUpdater.cpp:231
-#: src/slic3r/Utils/AppUpdater.cpp:282
+#: src/slic3r/GUI/DownloaderFileGet.cpp:203
 #, boost-format
 msgid "Can't create file at %1%"
 msgstr "Nelze vytvořit soubor na adrese %1%"
@@ -10089,13 +10031,6 @@ msgstr "Upravit Vlastní G-code (%1%)"
 #: src/slic3r/GUI/EditGCodeDialog.cpp:59
 msgid "help page"
 msgstr "stránce s nápovědou"
-
-#. TRN ConfigWizard : Downloader : %1% = "help page"
-#: src/slic3r/GUI/EditGCodeDialog.cpp:62
-#, boost-format
-msgid "For more information about placeholders and its use visit our %1%."
-msgstr ""
-"Další informace o zástupných symbolech a jejich použití naleznete na %1%."
 
 #: src/slic3r/GUI/EditGCodeDialog.cpp:79
 msgid "Built-in placeholders (Double click item to add to G-code)"
@@ -13693,18 +13628,6 @@ msgstr "Zadaný název není platný;"
 msgid "the following characters are not allowed:"
 msgstr "následující znaky nejsou povolené:"
 
-#: src/slic3r/GUI/GUI_App.cpp:306
-msgid "is based on Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr "je založen na Slic3r od Alessandra Ranellucciho a RepRap komunity."
-
-#: src/slic3r/GUI/GUI_App.cpp:307
-msgid "Developed by Prusa Research."
-msgstr "Vyvinula společnost Prusa Research."
-
-#: src/slic3r/GUI/GUI_App.cpp:308
-msgid "Licensed under GNU AGPLv3."
-msgstr "Licencováno pod licencí GNU AGPLv3."
-
 #: src/slic3r/GUI/GUI_App.cpp:443
 #, boost-format
 msgid ""
@@ -13883,15 +13806,6 @@ msgstr "Zapamatovat moji volbu"
 #: src/slic3r/GUI/GUI_App.cpp:1483
 msgid "Loading configuration"
 msgstr "Načítání konfigurace"
-
-#: src/slic3r/GUI/GUI_App.cpp:1513
-#, boost-format
-msgid "New prerelease version %1% is available."
-msgstr "K dispozici je nová předběžná verze %1%."
-
-#: src/slic3r/GUI/GUI_App.cpp:1514
-msgid "See Releases page."
-msgstr "Viz stránka s releasy."
 
 #. TRN Notification text, %1% is list of vendors.
 #: src/slic3r/GUI/GUI_App.cpp:1544
@@ -14075,14 +13989,6 @@ msgstr "Kontrola aktualizace konfigurací"
 #: src/slic3r/GUI/GUI_App.cpp:2727
 msgid "Check for configuration updates"
 msgstr "Zkontrolujte aktualizace konfigurace"
-
-#: src/slic3r/GUI/GUI_App.cpp:2728
-msgid "Check for Application Updates"
-msgstr "Zkontrolovat aktualizace aplikace"
-
-#: src/slic3r/GUI/GUI_App.cpp:2728
-msgid "Check for new version of application"
-msgstr "Kontrola nové verze aplikace"
 
 #: src/slic3r/GUI/GUI_App.cpp:2736 src/slic3r/GUI/GUI_App.cpp:2738
 msgid "&Preferences"
@@ -14280,29 +14186,10 @@ msgstr ""
 msgid "勤奋PPS系统: Open Log in page"
 msgstr "勤奋PPS系统: Otevřít přihlašovací stránku"
 
-#: src/slic3r/GUI/GUI_App.cpp:3753
-msgid "Check for application update has failed."
-msgstr "Kontrola aktualizace aplikace se nezdařila."
-
-#: src/slic3r/GUI/GUI_App.cpp:3754
-#, boost-format
-msgid "You are currently running the latest released version %1%."
-msgstr "V současné době používáte nejnovější vydanou verzi %1%."
-
-#: src/slic3r/GUI/GUI_App.cpp:3757
-#, boost-format
-msgid ""
-"There are no new released versions online. The latest release version is %1%."
-msgstr "Nejsou k dispozici žádné nové verze. Poslední vydaná verze je %1%."
-
 #: src/slic3r/GUI/GUI_App.cpp:3822 src/slic3r/GUI/WebViewPanel.cpp:1760
 #, boost-format
 msgid "Downloading %1%"
 msgstr "Stahování %1%"
-
-#: src/slic3r/GUI/GUI_App.cpp:3832
-msgid "Downloading of the new version is in progress. Do you want to continue?"
-msgstr "Probíhá stahování nové verze. Chcete pokračovat?"
 
 #: src/slic3r/GUI/GUI_App.cpp:3860 src/slic3r/GUI/GUI_App.cpp:4204
 #: src/slic3r/GUI/GUI_App.cpp:4219
@@ -16148,10 +16035,6 @@ msgstr "Zavírání 勤奋PPS系统u. Některá přednastavení jsou změněná.
 msgid "Untitled"
 msgstr "Bez názvu"
 
-#: src/slic3r/GUI/MainFrame.cpp:599
-msgid "based on Slic3r"
-msgstr "založený na Slic3r"
-
 #: src/slic3r/GUI/MainFrame.cpp:639
 msgid "Show Log in button in application top bar"
 msgstr "Zobrazení tlačítka Přihlásit se v horním panelu aplikace"
@@ -16179,43 +16062,6 @@ msgstr "&O %su"
 msgid "Show about dialog"
 msgstr "Zobrazit okno o Slic3ru"
 
-#: src/slic3r/GUI/MainFrame.cpp:1366
-#, c-format, boost-format
-msgid "%s &Website"
-msgstr "%s &Webová stránka"
-
-#: src/slic3r/GUI/MainFrame.cpp:1367 src/slic3r/GUI/MainFrame.cpp:1371
-#: src/slic3r/GUI/MainFrame.cpp:1375
-#, c-format, boost-format
-msgid "Open the %s website in your browser"
-msgstr "Otevřít webovou stránku %s v prohlížeči"
-
-#. TRN Item from "Help" menu
-#: src/slic3r/GUI/MainFrame.cpp:1370
-msgid "&Quick Start"
-msgstr "&Rychlý start"
-
-#. TRN Item from "Help" menu
-#: src/slic3r/GUI/MainFrame.cpp:1374
-msgid "Sample &G-codes and Models"
-msgstr "Vzorové &G-code soubory a modely"
-
-#: src/slic3r/GUI/MainFrame.cpp:1378
-msgid "Prusa 3D &Drivers"
-msgstr "Prusa 3&D Ovladače"
-
-#: src/slic3r/GUI/MainFrame.cpp:1378
-msgid "Open the Prusa3D drivers download page in your browser"
-msgstr "Otevřít stránku pro stahování Prusa 3D ovladačů ve vašem prohlížeči"
-
-#: src/slic3r/GUI/MainFrame.cpp:1380
-msgid "Software &Releases"
-msgstr "Vydané ve&rze"
-
-#: src/slic3r/GUI/MainFrame.cpp:1380
-msgid "Open the software releases page in your browser"
-msgstr "Otevřít stránku s verzemi tohoto softwaru ve vašem prohlížeči"
-
 #: src/slic3r/GUI/MainFrame.cpp:1390
 msgid "System &Info"
 msgstr "&Informace o systému"
@@ -16231,15 +16077,6 @@ msgstr "Otevřít adresář s &konfiguracemi"
 #: src/slic3r/GUI/MainFrame.cpp:1392
 msgid "Show user configuration folder (datadir)"
 msgstr "Zobrazit uživatelský adresář konfigurace (datadir)"
-
-#: src/slic3r/GUI/MainFrame.cpp:1394
-msgid "Report an I&ssue"
-msgstr "Nahlá&sit chybu"
-
-#: src/slic3r/GUI/MainFrame.cpp:1394
-#, c-format, boost-format
-msgid "Report an issue on %s"
-msgstr "Nahlásit chybu v programu %s"
 
 #: src/slic3r/GUI/MainFrame.cpp:1399
 msgid "Show Tip of the Day"
@@ -18336,10 +18173,10 @@ msgstr "Pamatovat si výstupní složku"
 
 #: src/slic3r/GUI/Preferences.cpp:302
 msgid ""
-"If this is enabled, Slic3r will prompt the last output directory instead of "
+"If this is enabled, 勤奋PPS系统 will prompt the last output directory instead of "
 "the one containing the input files."
 msgstr ""
-"Pokud je tato volba povolena, Slic3r vyvolá poslední výstupní adresář "
+"Pokud je tato volba povolena, 勤奋PPS系统 vyvolá poslední výstupní adresář "
 "namísto toho, který obsahuje vstupní soubory."
 
 #: src/slic3r/GUI/Preferences.cpp:306
@@ -18348,10 +18185,10 @@ msgstr "Zpracování na pozadí"
 
 #: src/slic3r/GUI/Preferences.cpp:307
 msgid ""
-"If this is enabled, Slic3r will pre-process objects as soon as they're "
+"If this is enabled, 勤奋PPS系统 will pre-process objects as soon as they're "
 "loaded in order to save time when exporting G-code."
 msgstr ""
-"Pokud je tato možnost povolena, Slic3r předprojektuje objekty, jakmile budou "
+"Pokud je tato možnost povolena, 勤奋PPS系统 předprojektuje objekty, jakmile budou "
 "načteny, aby šetřil čas při exportu G-code."
 
 #: src/slic3r/GUI/Preferences.cpp:312
@@ -18360,12 +18197,12 @@ msgstr "Upozornění na potřebu podpěr"
 
 #: src/slic3r/GUI/Preferences.cpp:313
 msgid ""
-"If this is enabled, Slic3r will raise alerts when it detects issues in the "
+"If this is enabled, 勤奋PPS系统 will raise alerts when it detects issues in the "
 "sliced object, that can be resolved with supports (and brim). Examples of "
 "such issues are floating object parts, unsupported extrusions and low bed "
 "adhesion."
 msgstr ""
-"Pokud je tato funkce povolena, Slic3r upozorní při detekci problémů v "
+"Pokud je tato funkce povolena, 勤奋PPS系统 upozorní při detekci problémů v "
 "naslicovaném objektu, které lze vyřešit pomocí podpěr (a límce). Příkladem "
 "takových problémů jsou levitující části objektu, nepodepřené části a malá "
 "kontaktní plocha s podložkou."
@@ -18396,12 +18233,12 @@ msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:345
 msgid ""
-"If enabled, Slic3r downloads updates of built-in system presets in the "
+"If enabled, 勤奋PPS系统 downloads updates of built-in system presets in the "
 "background. These updates are downloaded into a separate temporary location. "
 "When a new preset version becomes available it is offered at application "
 "startup."
 msgstr ""
-"Pokud je povoleno, stáhne Slic3r na pozadí aktualizace vestavěných "
+"Pokud je povoleno, stáhne 勤奋PPS系统 na pozadí aktualizace vestavěných "
 "systémových přednastavení. Tyto aktualizace jsou staženy do dočasného "
 "umístění. Pokud je k dispozici nové přednastavení, zobrazí se upozornění při "
 "startu programu."
@@ -18714,18 +18551,6 @@ msgid "If enabled, useful hints are displayed at startup."
 msgstr ""
 "Pokud je tato možnost povolena, zobrazí se při spuštění aplikace užitečné "
 "tipy."
-
-#: src/slic3r/GUI/Preferences.cpp:575
-msgid "Notify about new releases"
-msgstr "Upozornění na nové verze"
-
-#: src/slic3r/GUI/Preferences.cpp:576
-msgid ""
-"You will be notified about new release after startup acordingly: All = "
-"Regular release and alpha / beta releases. Release only = regular release."
-msgstr ""
-"Po spuštění budete  informováni o nové verzi: Všechny = stabilní verze a "
-"alfa / beta verze. Pouze stabilní verze = pravidelné stabilní verze."
 
 #: src/slic3r/GUI/Preferences.cpp:579
 msgid "Release only"
@@ -21101,11 +20926,6 @@ msgstr "Upraveno"
 msgid "Update available"
 msgstr "Je dostupná aktualizace"
 
-#: src/slic3r/GUI/UpdateDialogs.cpp:46
-#, c-format, boost-format
-msgid "New version of %s is available"
-msgstr "Je dostupná nová verze %s"
-
 #: src/slic3r/GUI/UpdateDialogs.cpp:51 src/slic3r/GUI/UpdateDialogs.cpp:106
 msgid "Current version:"
 msgstr "Aktuální verze:"
@@ -21113,23 +20933,6 @@ msgstr "Aktuální verze:"
 #: src/slic3r/GUI/UpdateDialogs.cpp:53 src/slic3r/GUI/UpdateDialogs.cpp:108
 msgid "New version:"
 msgstr "Nová verze:"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:61
-msgid "Changelog & Download"
-msgstr "Changelog & Stažení"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:68 src/slic3r/GUI/UpdateDialogs.cpp:327
-#: src/slic3r/GUI/UpdateDialogs.cpp:399
-msgid "Open changelog page"
-msgstr "Otevře stránku s changelogem"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:74
-msgid "Open download page"
-msgstr "Otevře stránku pro stažení programu"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:81 src/slic3r/GUI/UpdateDialogs.cpp:114
-msgid "Don't notify about new releases any more"
-msgstr "Neupozorňovat na nové verze"
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:103
 msgid "App Update available"
@@ -21168,12 +20971,6 @@ msgstr "K dispozici je nová verze %1%."
 #: src/slic3r/GUI/UpdateDialogs.cpp:152
 msgid "New version"
 msgstr "Nová verze"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:157
-msgid "Run installer after download. (Otherwise file explorer will be opened)"
-msgstr ""
-"Po stažení spustit instalátor. (V opačném případě se otevře průzkumník "
-"souborů)."
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:162
 msgid "Target directory"
@@ -21361,16 +21158,6 @@ msgstr ""
 "Při nastavování nových předvoleb postupujte podle pokynů v %s a vyberte, zda "
 "chcete povolit automatické přednastavené aktualizace."
 
-#: src/slic3r/GUI/UpdateDialogs.cpp:487
-msgid "For more information please visit our wiki page:"
-msgstr "Pro více informací prosím navštivte naší wiki stránku:"
-
-#. TRN %s = PrusaSlicer
-#: src/slic3r/GUI/UpdateDialogs.cpp:491
-#, c-format, boost-format
-msgid "%s 1.40 configuration update"
-msgstr "%s Aktualizace konfigurace 1.40"
-
 #: src/slic3r/GUI/UpdateDialogs.cpp:505
 msgid "Configuration updates"
 msgstr "Aktualizace nastavení"
@@ -21405,19 +21192,6 @@ msgstr "Vyberte online zdroje, ze kterých chcete aktualizovat profily"
 #: src/slic3r/GUI/UpdatesUIManager.cpp:49
 msgid "Local sources"
 msgstr "Místní zdroje"
-
-#: src/slic3r/GUI/UpdatesUIManager.cpp:68
-#, boost-format
-msgid ""
-"As an alternative to online sources, profiles can also be updated by "
-"manually loading files containing the updates. This is mostly useful on "
-"computers that are not connected to the internet. Files containing the "
-"configuration updates can be downloaded from <a href=%1%>our website</a>."
-msgstr ""
-"Alternativně k online zdrojům lze profily aktualizovat také ručním načtením "
-"souborů obsahujících aktualizace. To je užitečné především v počítačích, "
-"které nejsou připojeny k internetu. Soubory obsahující aktualizace "
-"konfigurace lze stáhnout z <a href=%1%>našich webových stránek</a>."
 
 #: src/slic3r/GUI/UpdatesUIManager.cpp:143
 #: src/slic3r/GUI/UpdatesUIManager.cpp:198
@@ -21682,54 +21456,6 @@ msgstr "Extruder změněn na"
 #: src/slic3r/GUI/WipeTowerDialog.cpp:374
 msgid "From"
 msgstr "Předchozí extruder"
-
-#: src/slic3r/Utils/AppUpdater.cpp:48
-#, boost-format
-msgid ""
-"Running downloaded instaler of %1% has failed:\n"
-"%2%"
-msgstr ""
-"Spuštění staženého instalátoru %1% se nezdařilo:\n"
-"%2%"
-
-#: src/slic3r/Utils/AppUpdater.cpp:213
-#, boost-format
-msgid "Internal download error for url %1%:"
-msgstr "Interní chyba stahování pro url %1%:"
-
-#: src/slic3r/Utils/AppUpdater.cpp:214
-msgid "Destination path is empty."
-msgstr "Cílová cesta je prázdná."
-
-#: src/slic3r/Utils/AppUpdater.cpp:230
-#, boost-format
-msgid "Download from %1% couldn't start:"
-msgstr "Stahování z %1% se nepodařilo zahájit:"
-
-#: src/slic3r/Utils/AppUpdater.cpp:278
-#, boost-format
-msgid "Downloaded file has wrong size. Expected size: %1% Downloaded size: %2%"
-msgstr ""
-"Stažený soubor má nesprávnou velikost. Očekávaná velikost: %1% Velikost "
-"staženého souboru: %2%"
-
-#: src/slic3r/Utils/AppUpdater.cpp:293
-#, boost-format
-msgid ""
-"Failed to write to file or to move %1% to %2%:\n"
-"%3%"
-msgstr ""
-"Nepodařilo se zapsat do souboru nebo přesunout %1% do %2%:\n"
-"%3%"
-
-#: src/slic3r/Utils/AppUpdater.cpp:312
-#, boost-format
-msgid ""
-"Downloading new %1% has failed:\n"
-"%2%"
-msgstr ""
-"Stahování nového %1% se nezdařilo:\n"
-"%2%"
 
 #: src/slic3r/Utils/AstroBox.cpp:76 src/slic3r/Utils/OctoPrint.cpp:219
 #: src/slic3r/Utils/OctoPrint.cpp:268 src/slic3r/Utils/OctoPrint.cpp:673

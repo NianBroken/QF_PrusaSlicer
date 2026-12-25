@@ -289,7 +289,7 @@ Option::Option(const ConfigOptionDef& _opt, t_config_option_key id) : opt(_opt),
 
         // edit tooltip : change Slic3r to SLIC3R_APP_KEY
         // Temporary workaround for localization
-        tooltip.Replace("Slic3r", SLIC3R_APP_KEY, true);
+        tooltip.Replace("Slic3r", SLIC3R_APP_WNAME, true);
 
         opt.tooltip = into_u8(tooltip);
     }
@@ -710,11 +710,10 @@ void OptionsGroup::clear(bool destroy_custom_ctrl)
 	m_fields.clear();
 }
 
-Line OptionsGroup::create_single_option_line(const Option& option, const std::string& path/* = std::string()*/) const
+Line OptionsGroup::create_single_option_line(const Option& option) const
 {
     Line retval{ _(option.opt.label), from_u8(option.opt.tooltip) };
 
-	retval.label_path = path;
     retval.append_option(option);
     return retval;
 }
@@ -1211,22 +1210,6 @@ void ConfigOptionsGroup::change_opt_value(const t_config_option_key& opt_key, co
 		m_modelconfig->touch();
 }
 
-wxString OptionsGroup::get_url(const std::string& path_end)
-{
-    if (path_end.empty())
-        return wxEmptyString;
-
-    wxString language = wxGetApp().current_language_code_safe();
-    wxString lang_marker = language.IsEmpty() ? "en" : language.BeforeFirst('_');
-
-    return wxString("https://help.prusa3d.com/") + lang_marker + wxString("/article/" + path_end);
-}
-
-bool OptionsGroup::launch_browser(const std::string& path_end)
-{
-    return wxGetApp().open_browser_with_warning_dialog(OptionsGroup::get_url(path_end), wxGetApp().tab_panel());
-}
-
 // list of options, which doesn't have a related filed
 static const std::set<std::string> options_without_field = {
     "compatible_printers",
@@ -1261,67 +1244,6 @@ void ogStaticText::SetText(const wxString& value, bool wrap/* = true*/)
 	SetLabel(value);
     if (wrap) Wrap(60 * wxGetApp().em_unit());
 	GetParent()->Layout();
-}
-
-void ogStaticText::SetPathEnd(const std::string& link)
-{
-#ifndef __linux__
-
-    Bind(wxEVT_ENTER_WINDOW, [this, link](wxMouseEvent& event) {
-        SetToolTip(OptionsGroup::get_url(get_app_config()->get("suppress_hyperlinks") != "1" ? link : std::string()));
-        FocusText(true);
-        event.Skip();
-    });
-    Bind(wxEVT_LEAVE_WINDOW, [this](wxMouseEvent& event) { FocusText(false); event.Skip(); });
-
-    Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent& event) {
-        if (HasCapture())
-            return;
-        this->CaptureMouse();
-        event.Skip();
-    });
-    Bind(wxEVT_LEFT_UP, [link, this](wxMouseEvent& event) {
-        if (!HasCapture())
-            return;
-        ReleaseMouse();
-        OptionsGroup::launch_browser(link);
-        event.Skip();
-    });
-
-#else
-
-    // Workaround: On Linux wxStaticText doesn't receive wxEVT_ENTER(LEAVE)_WINDOW events,
-    // so implement this behaviour trough wxEVT_MOTION events for this control and it's parent
-    Bind(wxEVT_MOTION, [link, this](wxMouseEvent& event) {
-        SetToolTip(OptionsGroup::get_url(!get_app_config()->get_bool("suppress_hyperlinks") ? link : std::string()));
-        FocusText(true);
-        event.Skip();
-    });
-    GetParent()->Bind(wxEVT_MOTION, [this](wxMouseEvent& event) {
-        FocusText(false);
-        event.Skip();
-    });
-
-    // On Linux a mouse capturing causes a totally application freeze
-    Bind(wxEVT_LEFT_UP, [link, this](wxMouseEvent& event) {
-        OptionsGroup::launch_browser(link);
-        event.Skip();
-    });
-
-#endif
-}
-
-void ogStaticText::FocusText(bool focus)
-{
-    if (get_app_config()->get_bool("suppress_hyperlinks"))
-        return;
-
-    SetFont(focus ? Slic3r::GUI::wxGetApp().link_font() :
-        Slic3r::GUI::wxGetApp().normal_font());
-#ifdef __linux__
-    this->GetContainingSizer()->Layout();
-#endif
-    Refresh();
 }
 
 } // GUI

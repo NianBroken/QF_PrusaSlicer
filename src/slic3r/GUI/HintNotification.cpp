@@ -286,10 +286,6 @@ bool tags_check(const std::string& disabled_tags, const std::string& enabled_tag
 	}
 	return true;
 }
-void launch_browser_if_allowed(const std::string& url)
-{
-	wxGetApp().open_browser_with_warning_dialog(url);
-}
 } //namespace
 HintDatabase::~HintDatabase()
 {
@@ -344,7 +340,6 @@ void HintDatabase::load_hints_from_file(const boost::filesystem::path& path)
 			std::string disabled_tags;
 			std::string enabled_tags;
 			// optional link to documentation (accessed from button)
-			std::string documentation_link;
 			// randomized weighted order variables
 			size_t      weight = 1;
 			bool		was_displayed = is_used(id_string);
@@ -405,9 +400,6 @@ void HintDatabase::load_hints_from_file(const boost::filesystem::path& path)
 			if (dict.find("enabled_tags") != dict.end()) {
 				enabled_tags = dict["enabled_tags"];
 			}
-			if (dict.find("documentation_link") != dict.end()) {
-				documentation_link = dict["documentation_link"];
-			}
 
 			if (dict.find("weight") != dict.end()) {
 				weight = (size_t)std::max(1, std::atoi(dict["weight"].c_str()));
@@ -415,35 +407,29 @@ void HintDatabase::load_hints_from_file(const boost::filesystem::path& path)
 
 			// create HintData
 			if (dict.find("hypertext_type") != dict.end()) {
-				//link to internet
-				if(dict["hypertext_type"] == "link") {
-					std::string	hypertext_link = dict["hypertext_link"];
-					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, false, documentation_link, [hypertext_link]() { launch_browser_if_allowed(hypertext_link); }  };
-					m_loaded_hints.emplace_back(hint_data);
-				// highlight settings
-				} else if (dict["hypertext_type"] == "settings") {
+				if (dict["hypertext_type"] == "settings") {
 					std::string		opt = dict["hypertext_settings_opt"];
 					Preset::Type	type = static_cast<Preset::Type>(std::atoi(dict["hypertext_settings_type"].c_str()));
 					std::wstring	category = boost::nowide::widen(dict["hypertext_settings_category"]);
-					HintData		hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, true, documentation_link, [opt, type, category]() { GUI::wxGetApp().jump_to_option(opt, type, category); } };
+					HintData		hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, true, [opt, type, category]() { GUI::wxGetApp().jump_to_option(opt, type, category); } };
 					m_loaded_hints.emplace_back(hint_data);
 				// open preferences
 				} else if(dict["hypertext_type"] == "preferences") {
 					std::string	page = dict["hypertext_preferences_page"];
 					std::string	item = dict["hypertext_preferences_item"];
-					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, false, documentation_link, [page, item]() { wxGetApp().open_preferences(item, page); } };
+					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, false, [page, item]() { wxGetApp().open_preferences(item, page); } };
 					m_loaded_hints.emplace_back(hint_data);
 				} else if (dict["hypertext_type"] == "plater") {
 					std::string	item = dict["hypertext_plater_item"];
-					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, true, documentation_link, [item]() { wxGetApp().plater()->canvas3D()->highlight_toolbar_item(item); } };
+					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, true, [item]() { wxGetApp().plater()->canvas3D()->highlight_toolbar_item(item); } };
 					m_loaded_hints.emplace_back(hint_data);
 				} else if (dict["hypertext_type"] == "gizmo") {
 					std::string	item = dict["hypertext_gizmo_item"];
-					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, true, documentation_link, [item]() { wxGetApp().plater()->canvas3D()->highlight_gizmo(item); } };
+					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, true, [item]() { wxGetApp().plater()->canvas3D()->highlight_gizmo(item); } };
 					m_loaded_hints.emplace_back(hint_data);
 				}
 				else if (dict["hypertext_type"] == "gallery") {
-					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, false, documentation_link, []() {
+					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, false, []() {
 						// Deselect all objects, otherwise gallery wont show.
 						wxGetApp().plater()->canvas3D()->deselect_all();
 						wxGetApp().obj_list()->load_shape_object_from_gallery(); } 
@@ -452,12 +438,12 @@ void HintDatabase::load_hints_from_file(const boost::filesystem::path& path)
 				} else if (dict["hypertext_type"] == "menubar") {
 					wxString menu(_(dict["hypertext_menubar_menu_name"]));
 					wxString item(_(dict["hypertext_menubar_item_name"]));
-					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, true, documentation_link, [menu, item]() { wxGetApp().mainframe->open_menubar_item(menu, item); } };
+					HintData	hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, true, [menu, item]() { wxGetApp().mainframe->open_menubar_item(menu, item); } };
 					m_loaded_hints.emplace_back(hint_data);
 				}
 			} else {
 				// plain text without hypertext
-				HintData hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, false, documentation_link };
+				HintData hint_data{ id_string, text1, weight, was_displayed, hypertext_text, follow_text, disabled_tags, enabled_tags, false };
 				m_loaded_hints.emplace_back(hint_data);
 			}
 		}
@@ -580,11 +566,8 @@ void NotificationManager::HintNotification::count_spaces()
 	// no left button picture
 	//m_left_indentation = m_line_height;
 
-	if (m_documentation_link.empty())
-		m_window_width_offset = m_left_indentation + m_line_height * 3.f;
-	else 
-		m_window_width_offset = m_left_indentation + m_line_height * 5.5f;
 
+	m_window_width_offset = m_left_indentation + m_line_height * 3.f;
 	m_window_width = m_line_height * 25;
 }
 
@@ -889,10 +872,6 @@ void NotificationManager::HintNotification::render_close_button(const float win_
 	//render_right_arrow_button(imgui, win_size_x, win_size_y, win_pos_x, win_pos_y);
 	render_logo(win_size_x, win_size_y, win_pos_x, win_pos_y);
 	render_preferences_button(win_pos_x, win_pos_y);
-	if (!m_documentation_link.empty() && !wxGetApp().app_config->get_bool("suppress_hyperlinks"))
-	{
-		render_documentation_button(win_size_x, win_size_y, win_pos_x, win_pos_y);
-	}
 	
 }
 
@@ -984,68 +963,6 @@ void NotificationManager::HintNotification::render_logo(const float win_size_x, 
 	ImGui::SetCursorPosY(win_size_y / 2 - button_pic_size.y * 2.f);
 	ImGuiPureWrap::text(text.c_str());
 }
-void NotificationManager::HintNotification::render_documentation_button(const float win_size_x, const float win_size_y, const float win_pos_x, const float win_pos_y)
-{
-	ImVec2 win_size(win_size_x, win_size_y);
-	ImVec2 win_pos(win_pos_x, win_pos_y);
-	ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(.0f, .0f, .0f, .0f));
-	ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(.0f, .0f, .0f, .0f));
-	push_style_color(ImGuiCol_Text, ImVec4(1.f, 1.f, 1.f, 1.f), m_state == EState::FadingOut, m_current_fade_opacity);
-	push_style_color(ImGuiCol_TextSelectedBg, ImVec4(0, .75f, .75f, 1.f), m_state == EState::FadingOut, m_current_fade_opacity);
-	ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(.0f, .0f, .0f, .0f));
-
-	std::wstring button_text;
-	button_text = ImGui::DocumentationButton;
-	std::string placeholder_text;
-	placeholder_text = ImGui::EjectButton;
-
-	if (ImGui::IsMouseHoveringRect(ImVec2(win_pos.x - m_line_height * 5.f, win_pos.y),
-		ImVec2(win_pos.x - m_line_height * 2.5f, win_pos.y + win_size.y - 2 * m_line_height),
-		true))
-	{
-		button_text = ImGui::DocumentationHoverButton;
-		// tooltip
-		long time_now = wxGetLocalTime();
-		if (m_docu_hover_time > 0 && m_docu_hover_time < time_now) {
-			ImGui::PushStyleColor(ImGuiCol_PopupBg, ImGuiPureWrap::COL_WINDOW_BACKGROUND);
-			ImGui::BeginTooltip();
-			ImGuiPureWrap::text(_u8L("Open Documentation in web browser."));
-			ImGui::EndTooltip();
-			ImGui::PopStyleColor();
-		}
-		if (m_docu_hover_time == 0)
-			m_docu_hover_time = time_now;
-	}
-	else
-		m_docu_hover_time = 0;
-
-	ImVec2 button_pic_size = ImGui::CalcTextSize(placeholder_text.c_str());
-	ImVec2 button_size(button_pic_size.x * 1.25f, button_pic_size.y * 1.25f);
-	ImGui::SetCursorPosX(win_size.x - m_line_height * 5.0f);
-	ImGui::SetCursorPosY(win_size.y / 2 - button_size.y);
-	if (ImGuiPureWrap::button(button_text.c_str(), button_size.x, button_size.y))
-	{
-		open_documentation();
-	}
-
-	//invisible large button
-	ImGui::SetCursorPosX(win_size.x - m_line_height * 4.625f);
-	ImGui::SetCursorPosY(0);
-	if (ImGuiPureWrap::button("  ", m_line_height * 2.f, win_size.y - 2 * m_line_height))
-	{
-		open_documentation();
-	}
-
-	ImGui::PopStyleColor(5);
-}
-
-void NotificationManager::HintNotification::open_documentation()
-{
-	if (!m_documentation_link.empty())
-	{
-		launch_browser_if_allowed(m_documentation_link);
-	}
-}
 void NotificationManager::HintNotification::retrieve_data(bool new_hint/* = true*/)
 {
     HintData* hint_data = HintDatabase::get_instance().get_hint(new_hint);
@@ -1064,7 +981,6 @@ void NotificationManager::HintNotification::retrieve_data(bool new_hint/* = true
 		m_disabled_tags      = hint_data->disabled_tags;
 		m_enabled_tags       = hint_data->enabled_tags;
 		m_runtime_disable    = hint_data->runtime_disable;
-		m_documentation_link = hint_data->documentation_link;
         m_has_hint_data      = true;
 		update(nd);
     }

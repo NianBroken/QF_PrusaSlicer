@@ -76,13 +76,12 @@ struct Bundle
 	VendorProfile* vendor_profile{ nullptr };
 	//bool is_in_resources{ false };
     BundleLocation location;
-	bool is_prusa_bundle{ false };
 
 	Bundle() = default;
 	Bundle(Bundle&& other);
 
 	// Returns false if not loaded. Reason for that is logged as boost::log error.
-	bool load(fs::path source_path, BundleLocation location, bool is_prusa_bundle = false);
+	bool load(fs::path source_path, BundleLocation location);
 
 	const std::string& vendor_id() const { return vendor_profile->id; }
 };
@@ -91,8 +90,6 @@ struct BundleMap : std::map<std::string /* = vendor ID */, Bundle>
 {
 	static BundleMap load();
 
-	Bundle& prusa_bundle();
-	const Bundle& prusa_bundle() const;
 };
 
 struct Materials;
@@ -188,7 +185,6 @@ struct PageWelcome: ConfigWizardPage
 struct PageUpdateManager : ConfigWizardPage
 {
     std::unique_ptr<RepositoryUpdateUIManager>  manager;
-    wxStaticText*                               warning_text    { nullptr };
     bool                                        is_active       { false };
 
     PageUpdateManager(ConfigWizard* parent);
@@ -217,10 +213,7 @@ struct PagePrinters: ConfigWizardPage
     // unselect all printers in appconfig_new and bundles
     void unselect_all_presets();
 
-    virtual void set_run_reason(ConfigWizard::RunReason run_reason) override;
-
     bool has_printers { false };
-    bool is_primary_printer_page { false };
 };
 
 // Here we extend wxListBox and wxCheckListBox
@@ -417,6 +410,7 @@ struct PageCustom: ConfigWizardPage
             delete profile_name_editor;
     }
 
+    void        set_custom_wanted(bool wanted);
     bool        custom_wanted()         const { return cb_custom->GetValue(); }
     bool        is_valid_profile_name() const { return profile_name_editor->is_valid();}
     std::string profile_name()          const { return profile_name_editor->preset_name(); }
@@ -431,7 +425,6 @@ private:
 
 struct PageUpdate: ConfigWizardPage
 {
-    bool version_check;
     bool preset_update;
     wxTextCtrl* path_text_ctrl;
 
@@ -615,10 +608,9 @@ struct ConfigWizard::priv
     std::unique_ptr<DynamicPrintConfig> custom_config;           // Backing for custom printer definition
     bool any_fff_selected { false };        // Used to decide whether to display Filaments page
     bool any_sla_selected { false };        // Used to decide whether to display SLA Materials page
+    bool custom_choice_set_by_user { false };
     bool custom_printer_selected { false }; // New custom printer is requested
     bool custom_printer_in_bundle { false }; // Older custom printer already exists when wizard starts
-    // Set to true if there are none FFF printers on the main FFF page. If true, only SLA printers are shown (not even custom printers)
-    bool only_sla_mode { false };
     bool template_profile_selected { false }; // This bool has one purpose - to tell that template profile should be installed if its not (because it cannot be added to appconfig)
 
     wxScrolledWindow *hscroll = nullptr;
@@ -665,9 +657,7 @@ struct ConfigWizard::priv
     };
     std::vector<Repository>     repositories;
 
-    bool                        installed_multivendors_repos();
 
-    bool                        is_config_from_archive{ false };
 
     // Pointers to all pages (regardless or whether currently part of the ConfigWizardIndex)
     std::vector<ConfigWizardPage*> all_pages;
@@ -697,7 +687,6 @@ struct ConfigWizard::priv
     void on_3rdparty_install(const VendorProfile *vendor, bool install);
 
     bool can_finish();
-    bool can_go_next();
     bool can_show_next();
     bool can_select_all();
     bool on_bnt_finish();

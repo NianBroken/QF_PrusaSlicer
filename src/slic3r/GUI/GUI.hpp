@@ -81,15 +81,6 @@ void desktop_execute(const char* argv[]);
 void desktop_execute_get_result(wxString command, wxArrayString& output);
 #endif // __linux__
 
-#ifdef _WIN32
-// Call CreateProcessW to start external proccess on path
-// returns true on success
-// path should contain path to the process
-// cmd_opt can be empty or contain command line options. Example: L"/silent"
-// error_msg will contain error message if create_process return false
-bool create_process(const boost::filesystem::path& path, const std::wstring& cmd_opt, std::string& error_msg);
-#endif //_WIN32
-
 bool has_illegal_characters(const wxString& name);
 bool has_illegal_characters(const std::string& name);
 void show_illegal_characters_warning(wxWindow* parent);

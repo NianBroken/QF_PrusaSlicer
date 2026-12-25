@@ -1495,14 +1495,10 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
                 if (prusaslicer_generator_version && // set only when loaded with configuration
                     *prusaslicer_generator_version > Semver(SLIC3R_VERSION)) {
                     wxString title = _L("Configuration was not loaded");
-                    const wxString url = "https://prusa.io/3mf-transfer";
-                    // TRN: %1% is filename of the project, %2% is url link.
-                    wxString message = format_wxstr(_L("<b>Unable to load configuration from project\n\nFile: </b>%1%\n\n"
-                        "This project was created in a newer version of 勤奋PPS系统. Only the geometry was loaded.\n"
-                        "Update to the latest version for full compatibility.\nFor more info: <a href=%2%>%2%</a>"),
-                        from_path(filename), url);
-                    HtmlCapableRichMessageDialog dialog(q, message ,title, wxOK,
-                        [&url](const std::string&) { wxGetApp().open_browser_with_warning_dialog(url); });
+                    wxString message = format_wxstr(
+                        _L("This project was created in a newer version. Only its geometry was loaded.\n\nFile: %1%"),
+                        from_path(filename));
+                    MessageDialog dialog(q, message, title, wxOK | wxICON_INFORMATION);
                     dialog.ShowModal();
                 }
             }
@@ -3321,21 +3317,12 @@ void Plater::priv::on_slicing_update(SlicingStatusEvent &evt)
             }
         }
         if (templ_cnt > 0) {
-            const std::string message_notif = GUI::format("%1%\n%2%\n\n%3%\n\n%4% "
-                , _L_PLURAL("You are using template filament preset.", "You are using template filament presets.", templ_cnt)
-                , names
-                , _u8L("Please note that template presets are not customized for specific printer and should only be used as a starting point for creating your own user presets.")
-                ,_u8L("More info at"));
-            // warning dialog proccessing cuts text at first '/n' - pass the text without new lines (and without filament names).
-            const std::string message_dial = GUI::format("%1% %2% %3%"
-                , _L_PLURAL("You are using template filament preset.", "You are using template filament presets.", templ_cnt)
-                , _u8L("Please note that template presets are not customized for specific printer and should only be used as a starting point for creating your own user presets.")
-                , "<a href=https://help.prusa3d.com/article/template-filaments_467599>https://help.prusa3d.com/</a>"
-            );
+            const auto heading = _L_PLURAL("You are using template filament preset.", "You are using template filament presets.", templ_cnt);
+            const auto advice = _u8L("Please note that template presets are not customized for specific printer and should only be used as a starting point for creating your own user presets.");
+            const std::string message_notif = GUI::format("%1%\n%2%\n\n%3%", heading, names, advice);
+            const std::string message_dial = GUI::format("%1% %2%", heading, advice);
             BOOST_LOG_TRIVIAL(warning) << message_notif;
-            notification_manager->push_slicing_warning_notification(message_notif, false, 0, 0, "https://help.prusa3d.com/", 
-                [](wxEvtHandler* evnthndlr) { wxGetApp().open_browser_with_warning_dialog("https://help.prusa3d.com/article/template-filaments_467599"); return false; }
-                );
+            notification_manager->push_slicing_warning_notification(message_notif, false, 0, 0);
             add_warning({ PrintStateBase::WarningLevel::CRITICAL, true, message_dial, 0}, 0);
         }
     }

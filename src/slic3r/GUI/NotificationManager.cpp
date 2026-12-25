@@ -2293,28 +2293,6 @@ void  NotificationManager::push_simplify_suggestion_notification(const std::stri
 	notification->object_id = object_id;
 	push_notification_data(std::move(notification), 0);
 }
-void NotificationManager::push_version_notification(NotificationType type, NotificationLevel level, const std::string& text, const std::string& hypertext, std::function<bool(wxEvtHandler*)> callback)
-{
-	assert (type == NotificationType::NewAlphaAvailable
-		 || type == NotificationType::NewBetaAvailable 
-		 || type == NotificationType::NoNewReleaseAvailable);
-
-	for (std::unique_ptr<PopNotification>& notification : m_pop_notifications) {
-		// NoNewReleaseAvailable must not show if alfa / beta is on.
-		if (type == NotificationType::NoNewReleaseAvailable
-			&& (notification->get_type() == NotificationType::NewAlphaAvailable 
-				|| notification->get_type() == NotificationType::NewBetaAvailable)) {
-			return;
-		}
-		// NoNewReleaseAvailable must close if alfa / beta is being push.
-		if (notification->get_type() == NotificationType::NoNewReleaseAvailable
-			&& (type == NotificationType::NewAlphaAvailable
-				|| type == NotificationType::NewBetaAvailable)) {
-			notification->close();
-		}
-	}
-	push_notification(type, level, text, hypertext, callback);
-}
 void NotificationManager::close_notification_of_type(const NotificationType type)
 {
 	for (std::unique_ptr<PopNotification> &notification : m_pop_notifications) {
@@ -2515,8 +2493,8 @@ void NotificationManager::push_download_progress_notification(const std::string&
 {
 	// If already exists, change text and reset progress
 	for (std::unique_ptr<PopNotification>& notification : m_pop_notifications) {
-		if (notification->get_type() == NotificationType::AppDownload) {
-			notification->update({ NotificationType::AppDownload, NotificationLevel::ProgressBarNotificationLevel, 10, text });
+		if (notification->get_type() == NotificationType::LoadingProgress) {
+			notification->update({ NotificationType::LoadingProgress, NotificationLevel::ProgressBarNotificationLevel, 10, text });
 			auto* pbwcn = dynamic_cast<ProgressBarWithCancelNotification*>(notification.get());
 			pbwcn->set_percentage(0.0f);
 			pbwcn->set_cancel_callback(cancel_callback);
@@ -2524,13 +2502,13 @@ void NotificationManager::push_download_progress_notification(const std::string&
 		}
 	}
 	// push new one
-	NotificationData data{ NotificationType::AppDownload, NotificationLevel::ProgressBarNotificationLevel, 10, text };
+	NotificationData data{ NotificationType::LoadingProgress, NotificationLevel::ProgressBarNotificationLevel, 10, text };
 	push_notification_data(std::make_unique<NotificationManager::ProgressBarWithCancelNotification>(data, m_id_provider, m_evt_handler, cancel_callback), 0);
 }
 void NotificationManager::set_download_progress_percentage(float percentage)
 {
  	for (std::unique_ptr<PopNotification>& notification : m_pop_notifications) {
-		if (notification->get_type() == NotificationType::AppDownload) {
+		if (notification->get_type() == NotificationType::LoadingProgress) {
 			ProgressBarWithCancelNotification* pbwcn = dynamic_cast<ProgressBarWithCancelNotification*>(notification.get());
 			// if this changes the percentage, it should be shown now
 			float percent_b4 = pbwcn->get_percentage();

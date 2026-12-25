@@ -9,6 +9,8 @@
 #include "libslic3r/Semver.hpp"
 #include "libslic3r/Utils.hpp"
 
+#include <wx/weakref.h>
+
 using namespace std::chrono;
 
 namespace Slic3r {
@@ -59,6 +61,31 @@ void display_failed_vendors_dialog(wxWindow *parent, const std::string& failed_v
     GUI::WarningDialog dialog(parent, dialog_text, _L("Warning"), wxOK);
     dialog.ShowModal();
 }
+
+void run_modal_preset_worker(std::thread& worker, PresetUpdaterUIStatus& status, wxWindow* parent,
+                             const wxString& headline, std::function<void()> work)
+{
+    wxWeakRef<GUI::ProgressUpdaterDialog> dialog(new GUI::ProgressUpdaterDialog(&status, parent, headline));
+    // The event receiver stays alive until the worker stops, even if its dialog closes.
+    wxEvtHandler events;
+    events.Bind(EVT_PRESET_UPDATER_STATUS_PRINT, [&dialog](const PresetUpdaterStatusMessageEvent& event) {
+        if (dialog)
+            dialog->on_set_status(event);
+    });
+    events.Bind(EVT_PRESET_UPDATER_STATUS_END, [&dialog](const PresetUpdaterStatusSimpleEvent& event) {
+        if (dialog)
+            dialog->on_end(event);
+    });
+    dialog->CenterOnParent();
+    status.set_handler(&events);
+    worker = std::thread(std::move(work));
+    if (dialog->ShowModal() != wxID_OK)
+        status.set_canceled(true);
+    worker.join();
+    status.set_handler(nullptr);
+    if (dialog)
+        dialog->Destroy();
+}
 }
 
 PresetUpdaterWrapper::PresetUpdaterWrapper()
@@ -88,8 +115,6 @@ bool PresetUpdaterWrapper::wizard_sync(const PresetBundle* preset_bundle, const 
 
     m_ui_status->reset(PresetUpdaterUIStatus::PresetUpdaterRetryPolicy::PURP_5_TRIES);
 
-    GUI::ProgressUpdaterDialog* dialog = new GUI::ProgressUpdaterDialog(m_ui_status.get(), parent, headline);
-    m_ui_status->set_handler(dialog);
     VendorMap vendors_copy = preset_bundle->vendors;
     auto worker_body = [this, vendors_copy, full_sync]()
     {
@@ -108,15 +133,7 @@ bool PresetUpdaterWrapper::wizard_sync(const PresetBundle* preset_bundle, const 
         }
         m_ui_status->end();
     };
-    m_modal_thread = std::thread(worker_body);
-    // We need to call ShowModal here instead of prompting it from event callback.
-    // Otherwise UI thread would freez on job_thread.join();
-    dialog->CenterOnParent();
-    dialog->ShowModal();
-    m_modal_thread.join();
-    parent->RemoveChild(dialog);
-    dialog->Destroy();
-    m_ui_status->set_handler(nullptr);
+    run_modal_preset_worker(m_modal_thread, *m_ui_status, parent, headline, std::move(worker_body));
 
     // Only now it is possible to work with ui_status, that was previously used in worker thread.
 
@@ -155,9 +172,6 @@ PresetUpdater::UpdateResult PresetUpdaterWrapper::check_updates_on_user_request(
    
     m_ui_status->reset(PresetUpdaterUIStatus::PresetUpdaterRetryPolicy::PURP_5_TRIES);
 
-    // TRN: Headline of Progress dialog
-    GUI::ProgressUpdaterDialog* dialog = new GUI::ProgressUpdaterDialog(m_ui_status.get(), parent, _L("Checking for Configuration Updates"));
-    m_ui_status->set_handler(dialog);
     VendorMap vendors_copy = preset_bundle->vendors;
     std::string failed_paths;
     PresetUpdater::UpdateResult updater_result = PresetUpdater::UpdateResult::R_ALL_CANCELED;
@@ -183,15 +197,8 @@ PresetUpdater::UpdateResult PresetUpdaterWrapper::check_updates_on_user_request(
         m_ui_status->end();
     };
     
-    m_modal_thread = std::thread(worker_body);
-    // We need to call ShowModal here instead of prompting it from event callback.
-    // Otherwise UI thread would freez on job_thread.join();
-        dialog->CenterOnParent();
-        dialog->ShowModal();
-    m_modal_thread.join();
-    parent->RemoveChild(dialog);
-    dialog->Destroy();
-    m_ui_status->set_handler(nullptr);
+    // TRN: Headline of Progress dialog
+    run_modal_preset_worker(m_modal_thread, *m_ui_status, parent, _L("Checking for Configuration Updates"), std::move(worker_body));
 
     // Only now it is possible to work with ui_status, that was previously used in worker thread.
 
@@ -353,8 +360,6 @@ ProgressUpdaterDialog::ProgressUpdaterDialog(PresetUpdaterUIStatus* ui_status, w
     , PresetUpdaterUIStatusCancel(ui_status)
 {
     SetMinSize(wxSize(32 * wxGetApp().em_unit(),12 * wxGetApp().em_unit()));
-    Bind(EVT_PRESET_UPDATER_STATUS_END, &ProgressUpdaterDialog::on_end, this);
-    Bind(EVT_PRESET_UPDATER_STATUS_PRINT, &ProgressUpdaterDialog::on_set_status, this);
 }
 ProgressUpdaterDialog::~ProgressUpdaterDialog()
 {
@@ -367,7 +372,8 @@ void ProgressUpdaterDialog::on_set_status(const PresetUpdaterStatusMessageEvent&
 }
 void ProgressUpdaterDialog::on_end(const PresetUpdaterStatusSimpleEvent& evt)
 {
-    EndModal(0);
+    if (IsModal())
+        EndModal(wxID_OK);
 }
 #if 0  
 CommonUpdaterDialog::CommonUpdaterDialog(PresetUpdaterUIStatus* ui_status, wxWindow* parent, const wxString first_line, int milisecond_until_cancel_shown)

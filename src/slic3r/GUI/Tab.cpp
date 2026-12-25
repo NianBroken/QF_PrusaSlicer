@@ -1429,18 +1429,16 @@ void TabPrint::build()
     load_initial_data();
 
     auto page = add_options_page(L("Layers and perimeters"), "layers");
-        std::string category_path = "layers-and-perimeters_1748#";
         auto optgroup = page->new_optgroup(L("Layer height"));
-        optgroup->append_single_option_line("layer_height", category_path + "layer-height");
-        optgroup->append_single_option_line("first_layer_height", category_path + "first-layer-height");
+        optgroup->append_single_option_line("layer_height");
+        optgroup->append_single_option_line("first_layer_height");
 
         optgroup = page->new_optgroup(L("Vertical shells"));
-        optgroup->append_single_option_line("perimeters", category_path + "perimeters");
-        optgroup->append_single_option_line("spiral_vase", category_path + "spiral-vase");
+        optgroup->append_single_option_line("perimeters");
+        optgroup->append_single_option_line("spiral_vase");
 
         Line line { "", "" };
         line.full_width = 1;
-        line.label_path = category_path + "recommended-thin-wall-thickness";
         line.widget = [this](wxWindow* parent) {
             return description_line_widget(parent, &m_recommended_thin_wall_thickness_description_line);
         };
@@ -1448,7 +1446,6 @@ void TabPrint::build()
 
         optgroup = page->new_optgroup(L("Horizontal shells"));
         line = { L("Solid layers"), "" };
-        line.label_path = category_path + "solid-layers-top-bottom";
         line.append_option(optgroup->get_option("top_solid_layers"));
         line.append_option(optgroup->get_option("bottom_solid_layers"));
         optgroup->append_line(line);
@@ -1464,134 +1461,124 @@ void TabPrint::build()
 	    optgroup->append_line(line);
 
         optgroup = page->new_optgroup(L("Quality (slower slicing)"));
-        optgroup->append_single_option_line("extra_perimeters", category_path + "extra-perimeters-if-needed");
-        optgroup->append_single_option_line("extra_perimeters_on_overhangs", category_path + "extra-perimeters-on-overhangs");
-        optgroup->append_single_option_line("ensure_vertical_shell_thickness", category_path + "ensure-vertical-shell-thickness");
-        optgroup->append_single_option_line("avoid_crossing_curled_overhangs", category_path + "avoid-crossing-curled-overhangs");
-        optgroup->append_single_option_line("avoid_crossing_perimeters", category_path + "avoid-crossing-perimeters");
-        optgroup->append_single_option_line("avoid_crossing_perimeters_max_detour", category_path + "avoid_crossing_perimeters_max_detour");
-        optgroup->append_single_option_line("thin_walls", category_path + "detect-thin-walls");
-        optgroup->append_single_option_line("thick_bridges", category_path + "thick_bridges");
-        optgroup->append_single_option_line("overhangs", category_path + "detect-bridging-perimeters");
+        optgroup->append_single_option_line("extra_perimeters");
+        optgroup->append_single_option_line("extra_perimeters_on_overhangs");
+        optgroup->append_single_option_line("ensure_vertical_shell_thickness");
+        optgroup->append_single_option_line("avoid_crossing_curled_overhangs");
+        optgroup->append_single_option_line("avoid_crossing_perimeters");
+        optgroup->append_single_option_line("avoid_crossing_perimeters_max_detour");
+        optgroup->append_single_option_line("thin_walls");
+        optgroup->append_single_option_line("thick_bridges");
+        optgroup->append_single_option_line("overhangs");
 
         optgroup = page->new_optgroup(L("Advanced"));
-        optgroup->append_single_option_line("seam_position", category_path + "seam-position");
-        optgroup->append_single_option_line("seam_gap_distance", category_path + "seam-gap-distance");
-        optgroup->append_single_option_line("staggered_inner_seams", category_path + "staggered-inner-seams");
+        optgroup->append_single_option_line("seam_position");
+        optgroup->append_single_option_line("seam_gap_distance");
+        optgroup->append_single_option_line("staggered_inner_seams");
+        optgroup->append_single_option_line("scarf_seam_placement");
+        optgroup->append_single_option_line("scarf_seam_only_on_smooth");
+        optgroup->append_single_option_line("scarf_seam_start_height");
+        optgroup->append_single_option_line("scarf_seam_entire_loop");
+        optgroup->append_single_option_line("scarf_seam_length");
+        optgroup->append_single_option_line("scarf_seam_max_segment_length");
+        optgroup->append_single_option_line("scarf_seam_on_inner_perimeters");
 
-        const std::string scarf_seam_path{"seam-position_151069#"};
-        optgroup->append_single_option_line("scarf_seam_placement", scarf_seam_path + "scarf-joint-placement");
-        optgroup->append_single_option_line("scarf_seam_only_on_smooth", scarf_seam_path + "scarf-joint-only-on-smooth-perimeters");
-        optgroup->append_single_option_line("scarf_seam_start_height", scarf_seam_path + "scarf-start-height");
-        optgroup->append_single_option_line("scarf_seam_entire_loop", scarf_seam_path + "scarf-joint-around-entire-perimeter");
-        optgroup->append_single_option_line("scarf_seam_length", scarf_seam_path + "scarf-joint-length");
-        optgroup->append_single_option_line("scarf_seam_max_segment_length", scarf_seam_path + "max-scarf-joint-segment-length");
-        optgroup->append_single_option_line("scarf_seam_on_inner_perimeters", scarf_seam_path + "scarf-joint-on-inner-perimeters");
-
-        optgroup->append_single_option_line("external_perimeters_first", category_path + "external-perimeters-first");
-        optgroup->append_single_option_line("gap_fill_enabled", category_path + "fill-gaps");
+        optgroup->append_single_option_line("external_perimeters_first");
+        optgroup->append_single_option_line("gap_fill_enabled");
         optgroup->append_single_option_line("perimeter_generator");
 
         optgroup = page->new_optgroup(L("Fuzzy skin (experimental)"));
-        category_path = "fuzzy-skin_246186/#";
-        optgroup->append_single_option_line("fuzzy_skin", category_path + "fuzzy-skin-type");
-        optgroup->append_single_option_line("fuzzy_skin_thickness", category_path + "fuzzy-skin-thickness");
-        optgroup->append_single_option_line("fuzzy_skin_point_dist", category_path + "fuzzy-skin-point-distance");
+        optgroup->append_single_option_line("fuzzy_skin");
+        optgroup->append_single_option_line("fuzzy_skin_thickness");
+        optgroup->append_single_option_line("fuzzy_skin_point_dist");
 
         optgroup = page->new_optgroup(L("Only one perimeter"));
-        category_path = "layers-and-perimeters_1748/#";
-        optgroup->append_single_option_line("top_one_perimeter_type", category_path + "top-one-perimeter-type");
-        optgroup->append_single_option_line("only_one_perimeter_first_layer", category_path + "only-one-perimeter-first-layer");
+        optgroup->append_single_option_line("top_one_perimeter_type");
+        optgroup->append_single_option_line("only_one_perimeter_first_layer");
 
     page = add_options_page(L("Infill"), "infill");
-        category_path = "infill_42#";
         optgroup = page->new_optgroup(L("Infill"));
-        optgroup->append_single_option_line("fill_density", category_path + "fill-density");
-        optgroup->append_single_option_line("fill_pattern", category_path + "fill-pattern");
-        optgroup->append_single_option_line("infill_anchor", category_path + "fill-pattern");
-        optgroup->append_single_option_line("infill_anchor_max", category_path + "fill-pattern");
-        optgroup->append_single_option_line("top_fill_pattern", category_path + "top-fill-pattern");
-        optgroup->append_single_option_line("bottom_fill_pattern", category_path + "bottom-fill-pattern");
+        optgroup->append_single_option_line("fill_density");
+        optgroup->append_single_option_line("fill_pattern");
+        optgroup->append_single_option_line("infill_anchor");
+        optgroup->append_single_option_line("infill_anchor_max");
+        optgroup->append_single_option_line("top_fill_pattern");
+        optgroup->append_single_option_line("bottom_fill_pattern");
 
         optgroup = page->new_optgroup(L("Ironing"));
-        category_path = "ironing_177488#";
-        optgroup->append_single_option_line("ironing", category_path);
-        optgroup->append_single_option_line("ironing_type", category_path + "ironing-type");
-        optgroup->append_single_option_line("ironing_flowrate", category_path + "flow-rate");
-        optgroup->append_single_option_line("ironing_spacing", category_path + "spacing-between-ironing-passes");
+        optgroup->append_single_option_line("ironing");
+        optgroup->append_single_option_line("ironing_type");
+        optgroup->append_single_option_line("ironing_flowrate");
+        optgroup->append_single_option_line("ironing_spacing");
 
         optgroup = page->new_optgroup(L("Reducing printing time"));
-        category_path = "infill_42#";
         optgroup->append_single_option_line("automatic_infill_combination");
         optgroup->append_single_option_line("automatic_infill_combination_max_layer_height");
-        optgroup->append_single_option_line("infill_every_layers", category_path + "combine-infill-every-x-layers");
+        optgroup->append_single_option_line("infill_every_layers");
 
         optgroup = page->new_optgroup(L("Advanced"));
-        optgroup->append_single_option_line("solid_infill_every_layers", category_path + "solid-infill-every-x-layers");
-        optgroup->append_single_option_line("fill_angle", category_path + "fill-angle");
-        optgroup->append_single_option_line("solid_infill_below_area", category_path + "solid-infill-threshold-area");
+        optgroup->append_single_option_line("solid_infill_every_layers");
+        optgroup->append_single_option_line("fill_angle");
+        optgroup->append_single_option_line("solid_infill_below_area");
         optgroup->append_single_option_line("bridge_angle");
         optgroup->append_single_option_line("only_retract_when_crossing_perimeters");
         optgroup->append_single_option_line("infill_first");
 
     page = add_options_page(L("Skirt and brim"), "skirt+brim");
-        category_path = "skirt-and-brim_133969#";
         optgroup = page->new_optgroup(L("Skirt"));
-        optgroup->append_single_option_line("skirts", category_path + "skirt");
-        optgroup->append_single_option_line("skirt_distance", category_path + "skirt");
-        optgroup->append_single_option_line("skirt_height", category_path + "skirt");
-        optgroup->append_single_option_line("draft_shield", category_path + "skirt");
-        optgroup->append_single_option_line("min_skirt_length", category_path + "skirt");
+        optgroup->append_single_option_line("skirts");
+        optgroup->append_single_option_line("skirt_distance");
+        optgroup->append_single_option_line("skirt_height");
+        optgroup->append_single_option_line("draft_shield");
+        optgroup->append_single_option_line("min_skirt_length");
 
         optgroup = page->new_optgroup(L("Brim"));
-        optgroup->append_single_option_line("brim_type", category_path + "brim");
-        optgroup->append_single_option_line("brim_width", category_path + "brim");
-        optgroup->append_single_option_line("brim_separation", category_path + "brim");
+        optgroup->append_single_option_line("brim_type");
+        optgroup->append_single_option_line("brim_width");
+        optgroup->append_single_option_line("brim_separation");
 
     page = add_options_page(L("Support material"), "support");
-        category_path = "support-material_1698#";
         optgroup = page->new_optgroup(L("Support material"));
-        optgroup->append_single_option_line("support_material", category_path + "generate-support-material");
-        optgroup->append_single_option_line("support_material_auto", category_path + "auto-generated-supports");
-        optgroup->append_single_option_line("support_material_threshold", category_path + "overhang-threshold");
-        optgroup->append_single_option_line("support_material_enforce_layers", category_path + "enforce-support-for-the-first");
-        optgroup->append_single_option_line("raft_first_layer_density", category_path + "raft-first-layer-density");
-        optgroup->append_single_option_line("raft_first_layer_expansion", category_path + "raft-first-layer-expansion");
+        optgroup->append_single_option_line("support_material");
+        optgroup->append_single_option_line("support_material_auto");
+        optgroup->append_single_option_line("support_material_threshold");
+        optgroup->append_single_option_line("support_material_enforce_layers");
+        optgroup->append_single_option_line("raft_first_layer_density");
+        optgroup->append_single_option_line("raft_first_layer_expansion");
 
         optgroup = page->new_optgroup(L("Raft"));
-        optgroup->append_single_option_line("raft_layers", category_path + "raft-layers");
-        optgroup->append_single_option_line("raft_contact_distance", category_path + "raft-layers");
+        optgroup->append_single_option_line("raft_layers");
+        optgroup->append_single_option_line("raft_contact_distance");
         optgroup->append_single_option_line("raft_expansion");
 
         optgroup = page->new_optgroup(L("Options for support material and raft"));
-        optgroup->append_single_option_line("support_material_style", category_path + "style");
-        optgroup->append_single_option_line("support_material_contact_distance", category_path + "contact-z-distance");
-        optgroup->append_single_option_line("support_material_bottom_contact_distance", category_path + "contact-z-distance");
-        optgroup->append_single_option_line("support_material_pattern", category_path + "pattern");
-        optgroup->append_single_option_line("support_material_with_sheath", category_path + "with-sheath-around-the-support");
-        optgroup->append_single_option_line("support_material_spacing", category_path + "pattern-spacing-0-inf");
-        optgroup->append_single_option_line("support_material_angle", category_path + "pattern-angle");
-        optgroup->append_single_option_line("support_material_closing_radius", category_path + "pattern-angle");
-        optgroup->append_single_option_line("support_material_interface_layers", category_path + "interface-layers");
-        optgroup->append_single_option_line("support_material_bottom_interface_layers", category_path + "interface-layers");
-        optgroup->append_single_option_line("support_material_interface_pattern", category_path + "interface-pattern");
-        optgroup->append_single_option_line("support_material_interface_spacing", category_path + "interface-pattern-spacing");
-        optgroup->append_single_option_line("support_material_interface_contact_loops", category_path + "interface-loops");
-        optgroup->append_single_option_line("support_material_buildplate_only", category_path + "support-on-build-plate-only");
-        optgroup->append_single_option_line("support_material_xy_spacing", category_path + "xy-separation-between-an-object-and-its-support");
-        optgroup->append_single_option_line("dont_support_bridges", category_path + "dont-support-bridges");
-        optgroup->append_single_option_line("support_material_synchronize_layers", category_path + "synchronize-with-object-layers");
+        optgroup->append_single_option_line("support_material_style");
+        optgroup->append_single_option_line("support_material_contact_distance");
+        optgroup->append_single_option_line("support_material_bottom_contact_distance");
+        optgroup->append_single_option_line("support_material_pattern");
+        optgroup->append_single_option_line("support_material_with_sheath");
+        optgroup->append_single_option_line("support_material_spacing");
+        optgroup->append_single_option_line("support_material_angle");
+        optgroup->append_single_option_line("support_material_closing_radius");
+        optgroup->append_single_option_line("support_material_interface_layers");
+        optgroup->append_single_option_line("support_material_bottom_interface_layers");
+        optgroup->append_single_option_line("support_material_interface_pattern");
+        optgroup->append_single_option_line("support_material_interface_spacing");
+        optgroup->append_single_option_line("support_material_interface_contact_loops");
+        optgroup->append_single_option_line("support_material_buildplate_only");
+        optgroup->append_single_option_line("support_material_xy_spacing");
+        optgroup->append_single_option_line("dont_support_bridges");
+        optgroup->append_single_option_line("support_material_synchronize_layers");
 
         optgroup = page->new_optgroup(L("Organic supports"));
-        const std::string path = "organic-supports_480131#organic-supports-settings";
-        optgroup->append_single_option_line("support_tree_angle", path);
-        optgroup->append_single_option_line("support_tree_angle_slow", path);
-        optgroup->append_single_option_line("support_tree_branch_diameter", path);
-        optgroup->append_single_option_line("support_tree_branch_diameter_angle", path);
-        optgroup->append_single_option_line("support_tree_branch_diameter_double_wall", path);
-        optgroup->append_single_option_line("support_tree_tip_diameter", path);
-        optgroup->append_single_option_line("support_tree_branch_distance", path);
-        optgroup->append_single_option_line("support_tree_top_rate", path);
+        optgroup->append_single_option_line("support_tree_angle");
+        optgroup->append_single_option_line("support_tree_angle_slow");
+        optgroup->append_single_option_line("support_tree_branch_diameter");
+        optgroup->append_single_option_line("support_tree_branch_diameter_angle");
+        optgroup->append_single_option_line("support_tree_branch_diameter_double_wall");
+        optgroup->append_single_option_line("support_tree_tip_diameter");
+        optgroup->append_single_option_line("support_tree_branch_distance");
+        optgroup->append_single_option_line("support_tree_top_rate");
 
     page = add_options_page(L("Speed"), "time");
         optgroup = page->new_optgroup(L("Speed for print moves"));
@@ -1639,12 +1626,12 @@ void TabPrint::build()
         optgroup->append_single_option_line("default_acceleration");
 
         optgroup = page->new_optgroup(L("Autospeed (advanced)"));
-        optgroup->append_single_option_line("max_print_speed", "max-volumetric-speed_127176");
-        optgroup->append_single_option_line("max_volumetric_speed", "max-volumetric-speed_127176");
+        optgroup->append_single_option_line("max_print_speed");
+        optgroup->append_single_option_line("max_volumetric_speed");
 
         optgroup = page->new_optgroup(L("Pressure equalizer (experimental)"));
-        optgroup->append_single_option_line("max_volumetric_extrusion_rate_slope_positive", "pressure-equlizer_331504");
-        optgroup->append_single_option_line("max_volumetric_extrusion_rate_slope_negative", "pressure-equlizer_331504");
+        optgroup->append_single_option_line("max_volumetric_extrusion_rate_slope_positive");
+        optgroup->append_single_option_line("max_volumetric_extrusion_rate_slope_negative");
 
     page = add_options_page(L("Multiple Extruders"), "funnel");
         optgroup = page->new_optgroup(L("Extruders"));
@@ -1710,7 +1697,7 @@ void TabPrint::build()
         optgroup->append_single_option_line("gcode_resolution");
         optgroup->append_single_option_line("arc_fitting");
         optgroup->append_single_option_line("xy_size_compensation");
-        optgroup->append_single_option_line("elefant_foot_compensation", "elephant-foot-compensation_114487");
+        optgroup->append_single_option_line("elefant_foot_compensation");
 
         optgroup = page->new_optgroup(L("Arachne perimeter generator"));
         optgroup->append_single_option_line("wall_transition_angle");
@@ -1730,7 +1717,7 @@ void TabPrint::build()
 
     page = add_options_page(L("Output options"), "output+page_white");
         optgroup = page->new_optgroup(L("Sequential printing"));
-        optgroup->append_single_option_line("complete_objects", "sequential-printing_124589");
+        optgroup->append_single_option_line("complete_objects");
         
         line = Line{ "", "" };
         line.full_width = 1;
@@ -1754,7 +1741,7 @@ void TabPrint::build()
 
         optgroup = page->new_optgroup(L("Other"));
 
-        create_line_with_widget(optgroup.get(), "gcode_substitutions", "g-code-substitutions_301694", [this](wxWindow* parent) {
+        create_line_with_widget(optgroup.get(), "gcode_substitutions", [this](wxWindow* parent) {
             return create_manage_substitution_widget(parent);
         });
         line = { "", "" };
@@ -1786,7 +1773,7 @@ void TabPrint::build()
     page = add_options_page(L("Dependencies"), "wrench");
         optgroup = page->new_optgroup(L("Profile dependencies"));
 
-        create_line_with_widget(optgroup.get(), "compatible_printers", "", [this](wxWindow* parent) {
+        create_line_with_widget(optgroup.get(), "compatible_printers", [this](wxWindow* parent) {
             return compatible_widget_create(parent, m_compatible_printers);
         });
         
@@ -1817,7 +1804,6 @@ void TabPrint::update_description_lines()
         if (m_post_process_explanation) {
             m_post_process_explanation->SetText(
                 _L("Post processing scripts shall modify G-code file in place."));
-            m_post_process_explanation->SetPathEnd("post-processing-scripts_283913");
         }
         // update G-code substitutions from the current configuration
         {
@@ -2248,7 +2234,6 @@ void TabFilament::build()
         optgroup->append_line(line);
 
     page = add_options_page(L("Cooling"), "cooling");
-        std::string category_path = "cooling_127569#";
         optgroup = page->new_optgroup(L("Enable"));
         optgroup->append_single_option_line("fan_always_on");
         optgroup->append_single_option_line("cooling");
@@ -2264,26 +2249,25 @@ void TabFilament::build()
 
         optgroup = page->new_optgroup(L("Fan settings"));
         line = { L("Fan speed"), "" };
-        line.label_path = category_path + "fan-settings";
         line.append_option(optgroup->get_option("min_fan_speed"));
         line.append_option(optgroup->get_option("max_fan_speed"));
         optgroup->append_line(line);
 
-        optgroup->append_single_option_line("bridge_fan_speed", category_path + "fan-settings");
-        optgroup->append_single_option_line("disable_fan_first_layers", category_path + "fan-settings");
-        optgroup->append_single_option_line("full_fan_speed_layer", category_path + "fan-settings");
+        optgroup->append_single_option_line("bridge_fan_speed");
+        optgroup->append_single_option_line("disable_fan_first_layers");
+        optgroup->append_single_option_line("full_fan_speed_layer");
 
         optgroup = page->new_optgroup(L("Dynamic fan speeds"), 25);
-        optgroup->append_single_option_line("enable_dynamic_fan_speeds", category_path + "dynamic-fan-speeds");
-        optgroup->append_single_option_line("overhang_fan_speed_0", category_path + "dynamic-fan-speeds");
-        optgroup->append_single_option_line("overhang_fan_speed_1", category_path + "dynamic-fan-speeds");
-        optgroup->append_single_option_line("overhang_fan_speed_2", category_path + "dynamic-fan-speeds");
-        optgroup->append_single_option_line("overhang_fan_speed_3", category_path + "dynamic-fan-speeds");
+        optgroup->append_single_option_line("enable_dynamic_fan_speeds");
+        optgroup->append_single_option_line("overhang_fan_speed_0");
+        optgroup->append_single_option_line("overhang_fan_speed_1");
+        optgroup->append_single_option_line("overhang_fan_speed_2");
+        optgroup->append_single_option_line("overhang_fan_speed_3");
 
         optgroup = page->new_optgroup(L("Cooling thresholds"), 25);
-        optgroup->append_single_option_line("fan_below_layer_time", category_path + "cooling-thresholds");
-        optgroup->append_single_option_line("slowdown_below_layer_time", category_path + "cooling-thresholds");
-        optgroup->append_single_option_line("min_print_speed", category_path + "cooling-thresholds");
+        optgroup->append_single_option_line("fan_below_layer_time");
+        optgroup->append_single_option_line("slowdown_below_layer_time");
+        optgroup->append_single_option_line("min_print_speed");
 
     page = add_options_page(L("Advanced"), "wrench");
         optgroup = page->new_optgroup(L("Filament properties"));
@@ -2295,7 +2279,7 @@ void TabFilament::build()
         optgroup->append_single_option_line("filament_abrasive");
 
         optgroup = page->new_optgroup(L("Print speed override"));
-        optgroup->append_single_option_line("filament_max_volumetric_speed", "max-volumetric-speed_127176");
+        optgroup->append_single_option_line("filament_max_volumetric_speed");
 
         line = { "", "" };
         line.full_width = 1;
@@ -2304,8 +2288,8 @@ void TabFilament::build()
         };
         optgroup->append_line(line);
 
-        optgroup->append_single_option_line("filament_infill_max_speed", "max-simple-infill-speed");
-        optgroup->append_single_option_line("filament_infill_max_crossing_speed", "max-crossing-infill-speed");
+        optgroup->append_single_option_line("filament_infill_max_speed");
+        optgroup->append_single_option_line("filament_infill_max_crossing_speed");
 
         optgroup = page->new_optgroup(L("Shrinkage compensation"));
         optgroup->append_single_option_line("filament_shrinkage_compensation_xy");
@@ -2329,7 +2313,7 @@ void TabFilament::build()
         optgroup->append_single_option_line("filament_stamping_distance");
         optgroup->append_single_option_line("filament_purge_multiplier");
 
-        create_line_with_widget(optgroup.get(), "filament_ramming_parameters", "", [this](wxWindow* parent) {
+        create_line_with_widget(optgroup.get(), "filament_ramming_parameters", [this](wxWindow* parent) {
             auto ramming_dialog_btn = new wxButton(parent, wxID_ANY, _(L("Ramming settings"))+dots, wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT);
             wxGetApp().SetWindowVariantForButton(ramming_dialog_btn);
             wxGetApp().UpdateDarkUI(ramming_dialog_btn);
@@ -2406,7 +2390,7 @@ void TabFilament::build()
 
     page = add_options_page(L("Dependencies"), "wrench");
         optgroup = page->new_optgroup(L("Profile dependencies"));
-        create_line_with_widget(optgroup.get(), "compatible_printers", "", [this](wxWindow* parent) {
+        create_line_with_widget(optgroup.get(), "compatible_printers", [this](wxWindow* parent) {
             return compatible_widget_create(parent, m_compatible_printers);
         });
 
@@ -2414,7 +2398,7 @@ void TabFilament::build()
         option.opt.full_width = true;
         optgroup->append_single_option_line(option);
 
-        create_line_with_widget(optgroup.get(), "compatible_prints", "", [this](wxWindow* parent) {
+        create_line_with_widget(optgroup.get(), "compatible_prints", [this](wxWindow* parent) {
             return compatible_widget_create(parent, m_compatible_prints);
         });
 
@@ -2694,7 +2678,7 @@ void TabPrinter::build_fff()
     auto page = add_options_page(L("General"), "printer");
         auto optgroup = page->new_optgroup(L("Size and coordinates"));
 
-        create_line_with_widget(optgroup.get(), "bed_shape", "custom-svg-and-png-bed-textures_124612", [this](wxWindow* parent) {
+        create_line_with_widget(optgroup.get(), "bed_shape", [this](wxWindow* parent) {
             return 	create_bed_shape_widget(parent);
         });
 
@@ -3016,7 +3000,7 @@ void TabPrinter::build_sla()
     auto page = add_options_page(L("General"), "printer");
     auto optgroup = page->new_optgroup(L("Size and coordinates"));
 
-    create_line_with_widget(optgroup.get(), "bed_shape", "custom-svg-and-png-bed-textures_124612", [this](wxWindow* parent) {
+    create_line_with_widget(optgroup.get(), "bed_shape", [this](wxWindow* parent) {
         return 	create_bed_shape_widget(parent);
     });
     optgroup->append_single_option_line("max_print_height");
@@ -3243,7 +3227,7 @@ void TabPrinter::build_extruder_pages(size_t n_before_extruders)
         m_pages.insert(m_pages.begin() + n_before_extruders + extruder_idx, page);
 
         auto optgroup = page->new_optgroup(L("Size"));
-        optgroup->append_single_option_line("nozzle_diameter", "", extruder_idx);
+        optgroup->append_single_option_line("nozzle_diameter", extruder_idx);
 
         optgroup->on_change = [this, extruder_idx](const t_config_option_key&opt_key, boost::any value)
         {
@@ -3322,7 +3306,7 @@ void TabPrinter::build_extruder_pages(size_t n_before_extruders)
             update();
         };
 
-        optgroup->append_single_option_line("nozzle_high_flow", "", extruder_idx);
+        optgroup->append_single_option_line("nozzle_high_flow", extruder_idx);
 
         optgroup = page->new_optgroup(L("Preview"));
 
@@ -3353,7 +3337,7 @@ void TabPrinter::build_extruder_pages(size_t n_before_extruders)
 
             return sizer;
         };
-        Line line = optgroup->create_single_option_line("extruder_colour", "", extruder_idx);
+        Line line = optgroup->create_single_option_line("extruder_colour", extruder_idx);
         line.append_widget(reset_to_filament_color);
         optgroup->append_line(line);
 
@@ -3409,18 +3393,18 @@ void TabPrinter::build_extruder_pages(size_t n_before_extruders)
         optgroup->append_line(line);
 
         optgroup = page->new_optgroup(L("Layer height limits"));
-        optgroup->append_single_option_line("min_layer_height", "", extruder_idx);
-        optgroup->append_single_option_line("max_layer_height", "", extruder_idx);
+        optgroup->append_single_option_line("min_layer_height", extruder_idx);
+        optgroup->append_single_option_line("max_layer_height", extruder_idx);
 
         optgroup = page->new_optgroup(L("Position (for multi-extruder printers)"));
-        optgroup->append_single_option_line("extruder_offset", "", extruder_idx);
+        optgroup->append_single_option_line("extruder_offset", extruder_idx);
 
         optgroup = page->new_optgroup(L("Travel lift"));
-        optgroup->append_single_option_line("retract_lift", "", extruder_idx);
-        optgroup->append_single_option_line("travel_ramping_lift", "", extruder_idx);
-        optgroup->append_single_option_line("travel_max_lift", "", extruder_idx);
-        optgroup->append_single_option_line("travel_slope", "", extruder_idx);
-        optgroup->append_single_option_line("travel_lift_before_obstacle", "", extruder_idx);
+        optgroup->append_single_option_line("retract_lift", extruder_idx);
+        optgroup->append_single_option_line("travel_ramping_lift", extruder_idx);
+        optgroup->append_single_option_line("travel_max_lift", extruder_idx);
+        optgroup->append_single_option_line("travel_slope", extruder_idx);
+        optgroup->append_single_option_line("travel_lift_before_obstacle", extruder_idx);
 
         line = { L("Only lift"), "" };
         line.append_option(optgroup->get_option("retract_lift_above", extruder_idx));
@@ -3428,18 +3412,18 @@ void TabPrinter::build_extruder_pages(size_t n_before_extruders)
         optgroup->append_line(line);
 
         optgroup = page->new_optgroup(L("Retraction"));
-        optgroup->append_single_option_line("retract_length", "", extruder_idx);
-        optgroup->append_single_option_line("retract_speed", "", extruder_idx);
-        optgroup->append_single_option_line("deretract_speed", "", extruder_idx);
-        optgroup->append_single_option_line("retract_restart_extra", "", extruder_idx);
-        optgroup->append_single_option_line("retract_before_travel", "", extruder_idx);
-        optgroup->append_single_option_line("retract_layer_change", "", extruder_idx);
-        optgroup->append_single_option_line("wipe", "", extruder_idx);
-        optgroup->append_single_option_line("retract_before_wipe", "", extruder_idx);
+        optgroup->append_single_option_line("retract_length", extruder_idx);
+        optgroup->append_single_option_line("retract_speed", extruder_idx);
+        optgroup->append_single_option_line("deretract_speed", extruder_idx);
+        optgroup->append_single_option_line("retract_restart_extra", extruder_idx);
+        optgroup->append_single_option_line("retract_before_travel", extruder_idx);
+        optgroup->append_single_option_line("retract_layer_change", extruder_idx);
+        optgroup->append_single_option_line("wipe", extruder_idx);
+        optgroup->append_single_option_line("retract_before_wipe", extruder_idx);
 
         optgroup = page->new_optgroup(L("Retraction when tool is disabled (advanced settings for multi-extruder setups)"));
-        optgroup->append_single_option_line("retract_length_toolchange", "", extruder_idx);
-        optgroup->append_single_option_line("retract_restart_extra_toolchange", "", extruder_idx);
+        optgroup->append_single_option_line("retract_length_toolchange", extruder_idx);
+        optgroup->append_single_option_line("retract_restart_extra_toolchange", extruder_idx);
     }
 
     // # remove extra pages
@@ -4658,11 +4642,10 @@ void Tab::update_ui_from_settings()
     }
 }
 
-void Tab::create_line_with_widget(ConfigOptionsGroup* optgroup, const std::string& opt_key, const std::string& path, widget_t widget)
+void Tab::create_line_with_widget(ConfigOptionsGroup* optgroup, const std::string& opt_key, widget_t widget)
 {
     Line line = optgroup->create_single_option_line(opt_key);
     line.widget = widget;
-    line.label_path = path;
 
     // set default undo ui
     line.set_undo_bitmap(&m_bmp_white_bullet);
@@ -5495,7 +5478,6 @@ void TabSLAMaterial::build()
 
     line = Line{ "", "" };
     line.full_width = 1;
-    // line.label_path = category_path + "recommended-thin-wall-thickness";
     line.widget = [this](wxWindow* parent) {
         return description_line_widget(parent, &m_z_correction_to_mm_description);
     };
@@ -5514,7 +5496,7 @@ void TabSLAMaterial::build()
     page = add_options_page(L("Dependencies"), "wrench");
     optgroup = page->new_optgroup(L("Profile dependencies"));
 
-    create_line_with_widget(optgroup.get(), "compatible_printers", "", [this](wxWindow* parent) {
+    create_line_with_widget(optgroup.get(), "compatible_printers", [this](wxWindow* parent) {
         return compatible_widget_create(parent, m_compatible_printers);
     });
     
@@ -5522,7 +5504,7 @@ void TabSLAMaterial::build()
     option.opt.full_width = true;
     optgroup->append_single_option_line(option);
 
-    create_line_with_widget(optgroup.get(), "compatible_prints", "", [this](wxWindow* parent) {
+    create_line_with_widget(optgroup.get(), "compatible_prints", [this](wxWindow* parent) {
         return compatible_widget_create(parent, m_compatible_prints);
     });
 
@@ -6120,7 +6102,7 @@ void TabSLAPrint::build()
     page = add_options_page(L("Dependencies"), "wrench");
     optgroup = page->new_optgroup(L("Profile dependencies"));
 
-    create_line_with_widget(optgroup.get(), "compatible_printers", "", [this](wxWindow* parent) {
+    create_line_with_widget(optgroup.get(), "compatible_printers", [this](wxWindow* parent) {
         return compatible_widget_create(parent, m_compatible_printers);
     });
 

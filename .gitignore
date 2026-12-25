@@ -98,3 +98,18 @@ $RECYCLE.BIN/
 .Spotlight-V100/
 .Trashes/
 *.stackdump
+
+# Additional compiler, editor and recovery artifacts
+CMakeScripts/
+*.pch
+*.gch
+*.ipch
+*.iobj
+*.ipdb
+*.idb
+*.tlog
+*.dmp
+*.orig
+*.rej
+.history/
+.npm/

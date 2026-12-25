@@ -1012,13 +1012,13 @@ msgstr "Gazdanév, IP vagy URL"
 
 #: src/libslic3r/PrintConfig.cpp:464
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field should contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
 "the hostname, IP address or URL of the printer host instance. Print host "
 "behind HAProxy with basic auth enabled can be accessed by putting the user "
 "name and password into the URL in the following format: https://username:"
 "password@your-octopi-address/"
 msgstr ""
-"A Slic3r képes G-kód fájlokat feltölteni egy nyomtatógazdára. Ennek a "
+"A 勤奋PPS系统 képes G-kód fájlokat feltölteni egy nyomtatógazdára. Ennek a "
 "mezőnek tartalmaznia kell a nyomtatógazda példányának gazdanevét, IP-címét "
 "vagy URL-címét. A HAProxy mögött lévő nyomtatógazda alapszintű hozzáférés "
 "engedélyezése esetén az URL-címbe a felhasználónév és a jelszó beírásával "
@@ -1031,10 +1031,10 @@ msgstr "API kulcs / jelszó"
 
 #: src/libslic3r/PrintConfig.cpp:474
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field should contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field should contain "
 "the API Key or the password required for authentication."
 msgstr ""
-"A Slic3r képes G-kód fájlokat feltölteni egy nyomtatógazdára. Ennek a "
+"A 勤奋PPS系统 képes G-kód fájlokat feltölteni egy nyomtatógazdára. Ennek a "
 "mezőnek tartalmaznia kell az API-kulcsot vagy a hitelesítéshez szükséges "
 "jelszót."
 
@@ -1318,12 +1318,12 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:678
 msgid ""
 "This custom code is inserted at every layer change, right before the Z move. "
-"Note that you can use placeholder variables for all Slic3r settings as well "
+"Note that you can use placeholder variables for all 勤奋PPS系统 settings as well "
 "as [layer_num] and [layer_z]."
 msgstr ""
 "Ez az egyéni kód minden rétegváltáskor, közvetlenül a Z elmozdulás elé kerül "
 "beillesztésre. Vegye figyelembe, hogy helyőrző változókat is használhat az "
-"összes Slic3r-beállításhoz, valamint a [layer_num] és [layer_z] értékekhez."
+"összes 勤奋PPS系统-beállításhoz, valamint a [layer_num] és [layer_z] értékekhez."
 
 #: src/libslic3r/PrintConfig.cpp:688
 msgid "Between objects G-code"
@@ -1333,17 +1333,17 @@ msgstr "G-kód Objektumok Között"
 msgid ""
 "This code is inserted between objects when using sequential printing. By "
 "default extruder and bed temperature are reset using non-wait command; "
-"however if M104, M109, M140 or M190 are detected in this custom code, Slic3r "
+"however if M104, M109, M140 or M190 are detected in this custom code, 勤奋PPS系统 "
 "will not add temperature commands. Note that you can use placeholder "
-"variables for all Slic3r settings, so you can put a \"M109 "
+"variables for all 勤奋PPS系统 settings, so you can put a \"M109 "
 "S[first_layer_temperature]\" command wherever you want."
 msgstr ""
 "Ez a kód a szekvenciális nyomtatás használatakor az objektumok közé kerül. "
 "Alapértelmezés szerint az extruder és az ágy hőmérséklete nem várakozó "
 "parancs segítségével visszaáll; azonban ha az M104, M109, M140 vagy M190 "
-"kódot észlel a program az egyedi kódban, a Slic3r nem ad hozzá hőmérséklet-"
+"kódot észlel a program az egyedi kódban, a 勤奋PPS系统 nem ad hozzá hőmérséklet-"
 "parancsokat. Vegye figyelembe, hogy helyőrző változókat is használhat minden "
-"Slic3r-beállításhoz, így az \"M109 S[első_réteg_hőmérséklet]\" parancsot "
+"勤奋PPS系统-beállításhoz, így az \"M109 S[első_réteg_hőmérséklet]\" parancsot "
 "bárhova beírhatja."
 
 #. TRN Print Settings: "Bottom solid layers"
@@ -1715,13 +1715,13 @@ msgstr "Egyedi objektumok befejezése"
 msgid ""
 "When printing multiple objects or copies, this feature will complete each "
 "object before moving onto next one (and starting it from its bottom layer). "
-"This feature is useful to avoid the risk of ruined prints. Slic3r should "
+"This feature is useful to avoid the risk of ruined prints. 勤奋PPS系统 should "
 "warn and prevent you from extruder collisions, but beware."
 msgstr ""
 "Több objektum vagy másolat nyomtatásakor ez a funkció minden egyes "
 "objektumot befejez, mielőtt a következőre lépne (és azt az alsó rétegről "
 "kezdi). Ez a funkció hasznos az elhibázott nyomtatások kockázatának "
-"elkerülése érdekében. A Slic3r elvileg figyelmeztet és megakadályozza az "
+"elkerülése érdekében. A 勤奋PPS系统 elvileg figyelmeztet és megakadályozza az "
 "extruder ütközéseket, de azért figyeljen."
 
 #: src/libslic3r/PrintConfig.cpp:980
@@ -2033,12 +2033,12 @@ msgstr "Extra kerületek szükség esetén"
 #: src/libslic3r/PrintConfig.cpp:1171
 #, fuzzy
 msgid ""
-"Add more perimeters when needed for avoiding gaps in sloping walls. Slic3r "
+"Add more perimeters when needed for avoiding gaps in sloping walls. 勤奋PPS系统 "
 "keeps adding perimeters, until more than 70% of the loop immediately above "
 "is supported."
 msgstr ""
 "Szükség esetén adjon hozzá több kerületet, hogy elkerülje a ferde falak "
-"hézagosodását. A Slic3r addig ad hozzá további kerületeket, amíg a "
+"hézagosodását. A 勤奋PPS系统 addig ad hozzá további kerületeket, amíg a "
 "közvetlenül fölé kerülő hurok több mint 70%-át nem támogatja."
 
 #: src/libslic3r/PrintConfig.cpp:1178
@@ -2116,8 +2116,8 @@ msgstr "Extruder színe"
 
 #: src/libslic3r/PrintConfig.cpp:1218 src/libslic3r/PrintConfig.cpp:1281
 #: src/libslic3r/PrintConfig.cpp:4525
-msgid "This is only used in the Slic3r interface as a visual help."
-msgstr "Ezt csak a Slic3r felületén használjuk vizuális segítségként."
+msgid "This is only used in the 勤奋PPS系统 interface as a visual help."
+msgstr "Ezt csak a 勤奋PPS系统 felületén használjuk vizuális segítségként."
 
 #: src/libslic3r/PrintConfig.cpp:1224
 msgid "Extruder offset"
@@ -2171,14 +2171,14 @@ msgstr "Alapértelmezett extrudálási szélesség"
 #: src/libslic3r/PrintConfig.cpp:1252
 msgid ""
 "Set this to a non-zero value to allow a manual extrusion width. If left to "
-"zero, Slic3r derives extrusion widths from the nozzle diameter (see the "
+"zero, 勤奋PPS系统 derives extrusion widths from the nozzle diameter (see the "
 "tooltips for perimeter extrusion width, infill extrusion width etc). If "
 "expressed as percentage (for example: 230%), it will be computed over layer "
 "height."
 msgstr ""
 "Állítsa ezt az értéket nem nullára, manuális extrudálási szélesség "
 "beállításhoz.\n"
-"Ha nullán hagyja, a Slic3r a fúvóka átmérőjéből származtatja az extrudálás "
+"Ha nullán hagyja, a 勤奋PPS系统 a fúvóka átmérőjéből származtatja az extrudálás "
 "szélességét (lásd a kerület extrudálás szélességére, a kitöltő extrudálás "
 "szélességére stb. vonatkozó eszköztippeket). Ha százalékban van megadva "
 "(például: 230%), akkor a rétegmagasságra lesz kiszámítva."
@@ -2379,13 +2379,13 @@ msgid ""
 "After a tool change, the exact position of the newly loaded filament inside "
 "the nozzle may not be known, and the filament pressure is likely not yet "
 "stable. Before purging the print head into an infill or a sacrificial "
-"object, Slic3r will always prime this amount of material into the wipe tower "
+"object, 勤奋PPS系统 will always prime this amount of material into the wipe tower "
 "to produce successive infill or sacrificial object extrusions reliably."
 msgstr ""
 "Szerszámcsere után előfordulhat, hogy az újonnan betöltött filament pontos "
 "helyzete a fúvókán belül nem ismert, és a filamet nyomása még valószínűleg "
 "nem stabil. Mielőtt a nyomtatófejet egy kitöltésbe vagy egy feláldozható "
-"tárgyba öblítené, a Slic3r ezt az anyagmennyiséget mindig törlőtoronyba "
+"tárgyba öblítené, a 勤奋PPS系统 ezt az anyagmennyiséget mindig törlőtoronyba "
 "tölti, hogy ezután már megbízhatóan tudjon extrudálni kitöltések vagy "
 "áldozati tárgyak esetén."
 
@@ -2634,11 +2634,11 @@ msgstr "Kitöltési szög"
 #: src/libslic3r/PrintConfig.cpp:1607
 msgid ""
 "Default base angle for infill orientation. Cross-hatching will be applied to "
-"this. Bridges will be infilled using the best direction Slic3r can detect, "
+"this. Bridges will be infilled using the best direction 勤奋PPS系统 can detect, "
 "so this setting does not affect them."
 msgstr ""
 "Alapértelmezett bázisszög a kitöltés tájolásához. Erre kereszt-sorozat lesz "
-"alkalmazva. A hidak a Slic3r által meghatározott lehető legjobb irányban "
+"alkalmazva. A hidak a 勤奋PPS系统 által meghatározott lehető legjobb irányban "
 "lesznek kitöltve, így ez a beállítás nem befolyásolja azokat."
 
 #: src/libslic3r/PrintConfig.cpp:1618
@@ -3364,12 +3364,12 @@ msgstr "Távolság a vasalási vonalak között"
 msgid ""
 "This custom code is inserted at every layer change, right after the Z move "
 "and before the extruder moves to the first layer point. Note that you can "
-"use placeholder variables for all Slic3r settings as well as [layer_num] and "
+"use placeholder variables for all 勤奋PPS系统 settings as well as [layer_num] and "
 "[layer_z]."
 msgstr ""
 "Ez az egyéni kód minden rétegváltásnál beillesztésre kerül, közvetlenül a Z "
 "elmozdulás után, mielőtt az extruder az első rétegpontra lépne. Vegye "
-"figyelembe, hogy helyőrző változókat is használhat az összes Slic3r-"
+"figyelembe, hogy helyőrző változókat is használhat az összes 勤奋PPS系统-"
 "beállításhoz, valamint a [layer_num] és [layer_z] értékekhez."
 
 #: src/libslic3r/PrintConfig.cpp:2203
@@ -3613,11 +3613,11 @@ msgstr "Max nyomtatási sebesség"
 
 #: src/libslic3r/PrintConfig.cpp:2392
 msgid ""
-"When setting other speed settings to 0 Slic3r will autocalculate the optimal "
+"When setting other speed settings to 0 勤奋PPS系统 will autocalculate the optimal "
 "speed in order to keep constant extruder pressure. This experimental setting "
 "is used to set the highest print speed you want to allow."
 msgstr ""
-"Ha a többi sebességbeállítás 0-ra van állítva, a Slic3r automatikusan "
+"Ha a többi sebességbeállítás 0-ra van állítva, a 勤奋PPS系统 automatikusan "
 "kiszámítja az optimális sebességet az állandó extrudernyomás fenntartása "
 "érdekében. Ez a kísérleti beállítás a legnagyobb ön által megengedett "
 "nyomtatási sebesség beállítására szolgál."
@@ -3686,8 +3686,8 @@ msgid "Min print speed"
 msgstr "Min nyomtatási sebesség"
 
 #: src/libslic3r/PrintConfig.cpp:2453
-msgid "Slic3r will not scale speed down below this speed."
-msgstr "A Slic3r nem csökkenti a sebességet ez alá."
+msgid "勤奋PPS系统 will not scale speed down below this speed."
+msgstr "A 勤奋PPS系统 nem csökkenti a sebességet ez alá."
 
 #: src/libslic3r/PrintConfig.cpp:2460
 msgid "Minimal filament extrusion length"
@@ -3747,10 +3747,10 @@ msgstr "Gazda Típus"
 
 #: src/libslic3r/PrintConfig.cpp:2503
 msgid ""
-"Slic3r can upload G-code files to a printer host. This field must contain "
+"勤奋PPS系统 can upload G-code files to a printer host. This field must contain "
 "the kind of the host."
 msgstr ""
-"A Slic3r képes G-kód fájlokat feltölteni egy nyomtató-gazdára. Ennek a "
+"A 勤奋PPS系统 képes G-kód fájlokat feltölteni egy nyomtató-gazdára. Ennek a "
 "mezőnek tartalmaznia kell a gazda típusát."
 
 #: src/libslic3r/PrintConfig.cpp:2521
@@ -3897,12 +3897,12 @@ msgstr ""
 #: src/libslic3r/PrintConfig.cpp:2630
 msgid ""
 "This option sets the number of perimeters to generate for each layer. Note "
-"that Slic3r may increase this number automatically when it detects sloping "
+"that 勤奋PPS系统 may increase this number automatically when it detects sloping "
 "surfaces which benefit from a higher number of perimeters if the Extra "
 "Perimeters option is enabled."
 msgstr ""
 "Ez az opció beállítja az egyes rétegeknél létrehozandó kerületek számát. "
-"Vegye figyelembe, hogy a Slic3r automatikusan megnövelheti ezt a számot, ha "
+"Vegye figyelembe, hogy a 勤奋PPS系统 automatikusan megnövelheti ezt a számot, ha "
 "olyan ferde felületet észlel, amely számára előnyös a nagyobb számú kerület, "
 "amennyiben az Extra kerület opció engedélyezve van."
 
@@ -3919,14 +3919,14 @@ msgid ""
 "If you want to process the output G-code through custom scripts, just list "
 "their absolute paths here. Separate multiple scripts with a semicolon. "
 "Scripts will be passed the absolute path to the G-code file as the first "
-"argument, and they can access the Slic3r config settings by reading "
+"argument, and they can access the 勤奋PPS系统 config settings by reading "
 "environment variables."
 msgstr ""
 "Ha a kimeneti G-kódot egyéni szkriptekkel akarja feldolgozni, akkor itt adja "
 "meg az abszolút elérési útvonalakat. Több szkriptet pontosvesszővel "
 "választhat el egymástól. A szkriptek első argumentumként a G-kód fájl "
 "abszolút elérési útvonalát kapják meg, és a környezeti változók olvasásával "
-"hozzáférhetnek a Slic3r konfigurációs beállításaihoz."
+"hozzáférhetnek a 勤奋PPS系统 konfigurációs beállításaihoz."
 
 #: src/libslic3r/PrintConfig.cpp:2654
 msgid "Printer type"
@@ -4526,13 +4526,13 @@ msgstr "Tömör kitöltés minden"
 #: src/libslic3r/PrintConfig.cpp:3098 src/libslic3r/PrintConfig.cpp:3941
 msgid ""
 "This feature allows to force a solid layer every given number of layers. "
-"Zero to disable. You can set this to any value (for example 9999); Slic3r "
+"Zero to disable. You can set this to any value (for example 9999); 勤奋PPS系统 "
 "will automatically choose the maximum possible number of layers to combine "
 "according to nozzle diameter and layer height."
 msgstr ""
 "Ez a funkció megadott számú rétegenként egy tömör réteget kényszerít ki. "
 "Állítsa nullára a letiltáshoz. Bármilyen értékre beállítható (például 9999); "
-"a Slic3r automatikusan kiválasztja a kombinálandó rétegek maximálisan "
+"a 勤奋PPS系统 automatikusan kiválasztja a kombinálandó rétegek maximálisan "
 "lehetséges számát a fúvóka átmérőjének és a rétegmagasságnak megfelelően."
 
 #: src/libslic3r/PrintConfig.cpp:3110
@@ -4816,11 +4816,11 @@ msgstr "Felső érintkező Z távolság"
 #: src/libslic3r/PrintConfig.cpp:3344
 msgid ""
 "The vertical distance between object and support material interface. Setting "
-"this to 0 will also prevent Slic3r from using bridge flow and speed for the "
+"this to 0 will also prevent 勤奋PPS系统 from using bridge flow and speed for the "
 "first object layer."
 msgstr ""
 "Függőleges távolság a támaszanyag felső felülete és az objektum között. "
-"Ennek 0-ra állítása megakadályozza azt is, hogy a Slic3r az első "
+"Ennek 0-ra állítása megakadályozza azt is, hogy a 勤奋PPS系统 az első "
 "objektumrétegnél a híd áramlását és sebességét használja."
 
 #: src/libslic3r/PrintConfig.cpp:3350
@@ -5387,14 +5387,14 @@ msgid ""
 "instead of linear millimeters. If your firmware doesn't already know "
 "filament diameter(s), you can put commands like 'M200 D[filament_diameter_0] "
 "T0' in your start G-code in order to turn volumetric mode on and use the "
-"filament diameter associated to the filament selected in Slic3r. This is "
+"filament diameter associated to the filament selected in 勤奋PPS系统. This is "
 "only supported in recent Marlin."
 msgstr ""
 "Ez a kísérleti beállítás lineáris milliméter helyett köbmilliméterben adja "
 "ki az E értékeket. Ha a firmware még nem ismeri az filamet(ek) átmérőjét, "
 "akkor az \"M200 D[filament_diameter_0] T0] T0\" típusú parancsokat "
 "beillesztheti a start G-kódba, hogy bekapcsolja a volumetrikus módot, és a "
-"Slic3r-ben kiválasztott filamenthez tartozó filament átmérő használatával. "
+"勤奋PPS系统-ben kiválasztott filamenthez tartozó filament átmérő használatával. "
 "Ezt csak a legújabb Marlin támogatja."
 
 #: src/libslic3r/PrintConfig.cpp:3821
@@ -7861,10 +7861,6 @@ msgstr "Folytatás"
 msgid "Abort"
 msgstr "Megszakítás"
 
-#: src/slic3r/GUI/AboutDialog.cpp:56 src/slic3r/GUI/AboutDialog.cpp:316
-msgid "Portions copyright"
-msgstr "Az összetevők szerzői joga"
-
 #: src/slic3r/GUI/AboutDialog.cpp:154 src/slic3r/GUI/AboutDialog.cpp:280
 msgid "Copyright"
 msgstr "Szerzői jog"
@@ -7887,21 +7883,9 @@ msgstr "Szerző: %s"
 msgid "Version"
 msgstr "Verzió"
 
-#. TRN AboutDialog: "Slic3r %1% GNU Affero General Public License"
-#: src/slic3r/GUI/AboutDialog.cpp:282
-msgid "is licensed under the"
-msgstr "engedélyezve van a következő szerint"
-
 #: src/slic3r/GUI/AboutDialog.cpp:283
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, 3-as verzió"
-
-#: src/slic3r/GUI/AboutDialog.cpp:284
-msgid ""
-"勤奋PPS系统 is based on Slic3r by Alessandro Ranellucci and the RepRap "
-"community."
-msgstr ""
-"A 勤奋PPS系统 alapja Alessandro Ranellucci és a RepRap közösség Slic3r-je."
 
 #: src/slic3r/GUI/AboutDialog.cpp:285
 msgid ""
@@ -8662,15 +8646,6 @@ msgstr "Filamentek"
 msgid "SLA materials"
 msgstr "SLA anyagok"
 
-#. TRN PrusaSlicer-Medical ConfigWizard: Materials"
-#: src/slic3r/GUI/ConfigWizard.cpp:996
-msgid ""
-"The list of validated workflows for Medical One can be found in this <a href="
-"\"prusa.io/m1-validation\">article</a>. Profiles for other materials are not "
-"verified by the material manufacturer and therefore may not correspond to "
-"the current version of the material."
-msgstr ""
-
 #. TRN ConfigWizard: Materials : "%1%" = "Filaments"/"SLA materials"
 #: src/slic3r/GUI/ConfigWizard.cpp:1001
 #, boost-format
@@ -8746,23 +8721,6 @@ msgstr "Automatikus frissítések"
 msgid "Updates"
 msgstr "Frissítések"
 
-#: src/slic3r/GUI/ConfigWizard.cpp:1505
-msgid "Check for application updates"
-msgstr "Alkalmazás automatikus frissítése"
-
-#: src/slic3r/GUI/ConfigWizard.cpp:1509
-#, c-format, boost-format
-msgid ""
-"If enabled, %s checks for new application versions online. When a new "
-"version becomes available, a notification is displayed at the next "
-"application startup (never during program usage). This is only a "
-"notification mechanisms, no automatic installation is done."
-msgstr ""
-"Ha engedélyezve van, a %s online ellenőrzi az új alkalmazásverziókat. Amikor "
-"új verzió válik elérhetővé, az alkalmazás következő indításakor értesítés "
-"jelenik meg (program használata közben soha). Ez csak egy értesítési "
-"mechanizmus, nem történik automatikus telepítés."
-
 #: src/slic3r/GUI/ConfigWizard.cpp:1515 src/slic3r/GUI/Preferences.cpp:344
 msgid "Update built-in Presets automatically"
 msgstr "Beépített Előbeállítások automatikus frissítése"
@@ -8826,14 +8784,6 @@ msgstr ""
 #. "For a list of supported websites, follow this link"
 #: src/slic3r/GUI/ConfigWizard.cpp:1658
 msgid "link"
-msgstr ""
-
-#. TRN ConfigWizard : Downloader : %1% = "printables.com", "%2%" = "link"
-#: src/slic3r/GUI/ConfigWizard.cpp:1661
-#, boost-format
-msgid ""
-"Enable this option to open models from supported websites (e.g. %1%) with a "
-"single click. For a list of supported websites, follow this %2%."
 msgstr ""
 
 #: src/slic3r/GUI/ConfigWizard.cpp:1681
@@ -9653,8 +9603,7 @@ msgid "The download has failed"
 msgstr ""
 
 #. TRN %1% = file path
-#: src/slic3r/GUI/DownloaderFileGet.cpp:203 src/slic3r/Utils/AppUpdater.cpp:231
-#: src/slic3r/Utils/AppUpdater.cpp:282
+#: src/slic3r/GUI/DownloaderFileGet.cpp:203
 #, boost-format
 msgid "Can't create file at %1%"
 msgstr ""
@@ -9668,12 +9617,6 @@ msgstr ""
 #. TRN this word-combination is a part of phraze "For more information about placeholders and its use visit our help page"
 #: src/slic3r/GUI/EditGCodeDialog.cpp:59
 msgid "help page"
-msgstr ""
-
-#. TRN ConfigWizard : Downloader : %1% = "help page"
-#: src/slic3r/GUI/EditGCodeDialog.cpp:62
-#, boost-format
-msgid "For more information about placeholders and its use visit our %1%."
 msgstr ""
 
 #: src/slic3r/GUI/EditGCodeDialog.cpp:79
@@ -13211,18 +13154,6 @@ msgstr "A megadott név érvénytelen;"
 msgid "the following characters are not allowed:"
 msgstr "a következő karakterek nem engedélyezettek:"
 
-#: src/slic3r/GUI/GUI_App.cpp:306
-msgid "is based on Slic3r by Alessandro Ranellucci and the RepRap community."
-msgstr "_Alessandro Ranellucci és a RepRap közösség Slic3r-én alapul."
-
-#: src/slic3r/GUI/GUI_App.cpp:307
-msgid "Developed by Prusa Research."
-msgstr "A Prusa Research fejlesztette ki."
-
-#: src/slic3r/GUI/GUI_App.cpp:308
-msgid "Licensed under GNU AGPLv3."
-msgstr ""
-
 #: src/slic3r/GUI/GUI_App.cpp:443
 #, boost-format
 msgid ""
@@ -13398,15 +13329,6 @@ msgstr "Emlékezzen a választásomra"
 #: src/slic3r/GUI/GUI_App.cpp:1483
 msgid "Loading configuration"
 msgstr "Konfiguráció betöltése"
-
-#: src/slic3r/GUI/GUI_App.cpp:1513
-#, boost-format
-msgid "New prerelease version %1% is available."
-msgstr "Elérhető a(z) %1% új kiadás előtti verziója."
-
-#: src/slic3r/GUI/GUI_App.cpp:1514
-msgid "See Releases page."
-msgstr "Tekintse meg a kiadások oldalt."
 
 #. TRN Notification text, %1% is list of vendors.
 #: src/slic3r/GUI/GUI_App.cpp:1544
@@ -13586,14 +13508,6 @@ msgstr "Konfigurációs Frissítések Keresése"
 #: src/slic3r/GUI/GUI_App.cpp:2727
 msgid "Check for configuration updates"
 msgstr "Konfigurációs frissítések keresése"
-
-#: src/slic3r/GUI/GUI_App.cpp:2728
-msgid "Check for Application Updates"
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:2728
-msgid "Check for new version of application"
-msgstr ""
 
 #: src/slic3r/GUI/GUI_App.cpp:2736 src/slic3r/GUI/GUI_App.cpp:2738
 msgid "&Preferences"
@@ -13785,28 +13699,9 @@ msgstr ""
 msgid "勤奋PPS系统: Open Log in page"
 msgstr ""
 
-#: src/slic3r/GUI/GUI_App.cpp:3753
-msgid "Check for application update has failed."
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:3754
-#, boost-format
-msgid "You are currently running the latest released version %1%."
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:3757
-#, boost-format
-msgid ""
-"There are no new released versions online. The latest release version is %1%."
-msgstr ""
-
 #: src/slic3r/GUI/GUI_App.cpp:3822 src/slic3r/GUI/WebViewPanel.cpp:1760
 #, boost-format
 msgid "Downloading %1%"
-msgstr ""
-
-#: src/slic3r/GUI/GUI_App.cpp:3832
-msgid "Downloading of the new version is in progress. Do you want to continue?"
 msgstr ""
 
 #: src/slic3r/GUI/GUI_App.cpp:3860 src/slic3r/GUI/GUI_App.cpp:4204
@@ -15624,10 +15519,6 @@ msgstr "A 勤奋PPS系统 bezárása, miközben egyes előbeállítások módosu
 msgid "Untitled"
 msgstr "Névtelen"
 
-#: src/slic3r/GUI/MainFrame.cpp:599
-msgid "based on Slic3r"
-msgstr "a Slic3r alapján"
-
 #: src/slic3r/GUI/MainFrame.cpp:639
 msgid "Show Log in button in application top bar"
 msgstr ""
@@ -15655,43 +15546,6 @@ msgstr "A %s névjegye"
 msgid "Show about dialog"
 msgstr "A Szerzőről szóló párbeszédpanel megnyitása"
 
-#: src/slic3r/GUI/MainFrame.cpp:1366
-#, c-format, boost-format
-msgid "%s &Website"
-msgstr "%s Weboldal"
-
-#: src/slic3r/GUI/MainFrame.cpp:1367 src/slic3r/GUI/MainFrame.cpp:1371
-#: src/slic3r/GUI/MainFrame.cpp:1375
-#, c-format, boost-format
-msgid "Open the %s website in your browser"
-msgstr "A %s webhely megnyitása böngészőben"
-
-#. TRN Item from "Help" menu
-#: src/slic3r/GUI/MainFrame.cpp:1370
-msgid "&Quick Start"
-msgstr ""
-
-#. TRN Item from "Help" menu
-#: src/slic3r/GUI/MainFrame.cpp:1374
-msgid "Sample &G-codes and Models"
-msgstr ""
-
-#: src/slic3r/GUI/MainFrame.cpp:1378
-msgid "Prusa 3D &Drivers"
-msgstr "Prusa 3D Meghajtók"
-
-#: src/slic3r/GUI/MainFrame.cpp:1378
-msgid "Open the Prusa3D drivers download page in your browser"
-msgstr "A Prusa3D illesztőprogramok letöltési oldalának megnyitása böngészőben"
-
-#: src/slic3r/GUI/MainFrame.cpp:1380
-msgid "Software &Releases"
-msgstr "Szoftver Kiadások"
-
-#: src/slic3r/GUI/MainFrame.cpp:1380
-msgid "Open the software releases page in your browser"
-msgstr "A szoftverkiadások oldal megnyitása böngészőben"
-
 #: src/slic3r/GUI/MainFrame.cpp:1390
 msgid "System &Info"
 msgstr "Rendszer információ"
@@ -15707,15 +15561,6 @@ msgstr "Konfigurációs Mappa Megjelenítése"
 #: src/slic3r/GUI/MainFrame.cpp:1392
 msgid "Show user configuration folder (datadir)"
 msgstr "Konfigurációs Mappa Megjelenítése (datadir)"
-
-#: src/slic3r/GUI/MainFrame.cpp:1394
-msgid "Report an I&ssue"
-msgstr "Hibabejelentés"
-
-#: src/slic3r/GUI/MainFrame.cpp:1394
-#, c-format, boost-format
-msgid "Report an issue on %s"
-msgstr "Probléma bejelentése itt: %s"
 
 #: src/slic3r/GUI/MainFrame.cpp:1399
 msgid "Show Tip of the Day"
@@ -17700,10 +17545,10 @@ msgstr "Emlékezzen a kimeneti könyvtárra"
 
 #: src/slic3r/GUI/Preferences.cpp:302
 msgid ""
-"If this is enabled, Slic3r will prompt the last output directory instead of "
+"If this is enabled, 勤奋PPS系统 will prompt the last output directory instead of "
 "the one containing the input files."
 msgstr ""
-"Ha ez engedélyezve van, a Slic3r megjegyzi az utolsó kimeneti mappát, és azt "
+"Ha ez engedélyezve van, a 勤奋PPS系统 megjegyzi az utolsó kimeneti mappát, és azt "
 "használja a bemeneti fájlokat tartalmazó mappa helyett."
 
 #: src/slic3r/GUI/Preferences.cpp:306
@@ -17712,10 +17557,10 @@ msgstr "Feldolgozás a háttérben"
 
 #: src/slic3r/GUI/Preferences.cpp:307
 msgid ""
-"If this is enabled, Slic3r will pre-process objects as soon as they're "
+"If this is enabled, 勤奋PPS系统 will pre-process objects as soon as they're "
 "loaded in order to save time when exporting G-code."
 msgstr ""
-"Ha ez engedélyezve van, a Slic3r a betöltés után azonnal előfeldolgozza az "
+"Ha ez engedélyezve van, a 勤奋PPS系统 a betöltés után azonnal előfeldolgozza az "
 "objektumokat, hogy időt takarítson meg a G-kód exportálásakor."
 
 #: src/slic3r/GUI/Preferences.cpp:312
@@ -17724,7 +17569,7 @@ msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:313
 msgid ""
-"If this is enabled, Slic3r will raise alerts when it detects issues in the "
+"If this is enabled, 勤奋PPS系统 will raise alerts when it detects issues in the "
 "sliced object, that can be resolved with supports (and brim). Examples of "
 "such issues are floating object parts, unsupported extrusions and low bed "
 "adhesion."
@@ -17756,7 +17601,7 @@ msgstr ""
 
 #: src/slic3r/GUI/Preferences.cpp:345
 msgid ""
-"If enabled, Slic3r downloads updates of built-in system presets in the "
+"If enabled, 勤奋PPS系统 downloads updates of built-in system presets in the "
 "background. These updates are downloaded into a separate temporary location. "
 "When a new preset version becomes available it is offered at application "
 "startup."
@@ -18072,18 +17917,6 @@ msgstr "A „Nap tippje” értesítés megjelenítése a program indításakor"
 #: src/slic3r/GUI/Preferences.cpp:571
 msgid "If enabled, useful hints are displayed at startup."
 msgstr "Ha engedélyezve van, hasznos tippek jelennek meg indításkor."
-
-#: src/slic3r/GUI/Preferences.cpp:575
-msgid "Notify about new releases"
-msgstr "Értesítés az új kiadásokról"
-
-#: src/slic3r/GUI/Preferences.cpp:576
-msgid ""
-"You will be notified about new release after startup acordingly: All = "
-"Regular release and alpha / beta releases. Release only = regular release."
-msgstr ""
-"Az indítás után értesítést kap az új kiadásról: Összes = Normál kiadás és "
-"alfa/béta kiadás. Csak kiadás = normál kiadás."
 
 #: src/slic3r/GUI/Preferences.cpp:579
 msgid "Release only"
@@ -20393,11 +20226,6 @@ msgstr "Módosítva"
 msgid "Update available"
 msgstr "Frissítés elérhető"
 
-#: src/slic3r/GUI/UpdateDialogs.cpp:46
-#, c-format, boost-format
-msgid "New version of %s is available"
-msgstr "A %s új verziója elérhető"
-
 #: src/slic3r/GUI/UpdateDialogs.cpp:51 src/slic3r/GUI/UpdateDialogs.cpp:106
 msgid "Current version:"
 msgstr "Aktuális verzió:"
@@ -20405,23 +20233,6 @@ msgstr "Aktuális verzió:"
 #: src/slic3r/GUI/UpdateDialogs.cpp:53 src/slic3r/GUI/UpdateDialogs.cpp:108
 msgid "New version:"
 msgstr "Új verzió:"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:61
-msgid "Changelog & Download"
-msgstr "Változáslista & Letöltés"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:68 src/slic3r/GUI/UpdateDialogs.cpp:327
-#: src/slic3r/GUI/UpdateDialogs.cpp:399
-msgid "Open changelog page"
-msgstr "Változáslista megnyitása"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:74
-msgid "Open download page"
-msgstr "Letöltési oldal megnyitása"
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:81 src/slic3r/GUI/UpdateDialogs.cpp:114
-msgid "Don't notify about new releases any more"
-msgstr "Ne értesítsen többé az új megjelenésekről"
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:103
 msgid "App Update available"
@@ -20451,10 +20262,6 @@ msgstr ""
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:152
 msgid "New version"
-msgstr ""
-
-#: src/slic3r/GUI/UpdateDialogs.cpp:157
-msgid "Run installer after download. (Otherwise file explorer will be opened)"
 msgstr ""
 
 #: src/slic3r/GUI/UpdateDialogs.cpp:162
@@ -20645,16 +20452,6 @@ msgstr ""
 "engedélyezni kívánja-e az automatikus előbeállítás-frissítéseket, kérjük, "
 "folytassa a következő %s lépéseket."
 
-#: src/slic3r/GUI/UpdateDialogs.cpp:487
-msgid "For more information please visit our wiki page:"
-msgstr "További információkért kérjük, látogasson el a wiki oldalunkra:"
-
-#. TRN %s = PrusaSlicer
-#: src/slic3r/GUI/UpdateDialogs.cpp:491
-#, c-format, boost-format
-msgid "%s 1.40 configuration update"
-msgstr ""
-
 #: src/slic3r/GUI/UpdateDialogs.cpp:505
 msgid "Configuration updates"
 msgstr "Konfigurációs frissítések"
@@ -20688,15 +20485,6 @@ msgstr ""
 
 #: src/slic3r/GUI/UpdatesUIManager.cpp:49
 msgid "Local sources"
-msgstr ""
-
-#: src/slic3r/GUI/UpdatesUIManager.cpp:68
-#, boost-format
-msgid ""
-"As an alternative to online sources, profiles can also be updated by "
-"manually loading files containing the updates. This is mostly useful on "
-"computers that are not connected to the internet. Files containing the "
-"configuration updates can be downloaded from <a href=%1%>our website</a>."
 msgstr ""
 
 #: src/slic3r/GUI/UpdatesUIManager.cpp:143
@@ -20946,46 +20734,6 @@ msgstr "Extruder cserélve"
 #: src/slic3r/GUI/WipeTowerDialog.cpp:374
 msgid "From"
 msgstr "Erről"
-
-#: src/slic3r/Utils/AppUpdater.cpp:48
-#, boost-format
-msgid ""
-"Running downloaded instaler of %1% has failed:\n"
-"%2%"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:213
-#, boost-format
-msgid "Internal download error for url %1%:"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:214
-msgid "Destination path is empty."
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:230
-#, boost-format
-msgid "Download from %1% couldn't start:"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:278
-#, boost-format
-msgid "Downloaded file has wrong size. Expected size: %1% Downloaded size: %2%"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:293
-#, boost-format
-msgid ""
-"Failed to write to file or to move %1% to %2%:\n"
-"%3%"
-msgstr ""
-
-#: src/slic3r/Utils/AppUpdater.cpp:312
-#, boost-format
-msgid ""
-"Downloading new %1% has failed:\n"
-"%2%"
-msgstr ""
 
 #: src/slic3r/Utils/AstroBox.cpp:76 src/slic3r/Utils/OctoPrint.cpp:219
 #: src/slic3r/Utils/OctoPrint.cpp:268 src/slic3r/Utils/OctoPrint.cpp:673

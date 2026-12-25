@@ -49,7 +49,7 @@ $app = Get-VersionSetting 'SLIC3R_APP_NAME'
 $appKey = Get-VersionSetting 'SLIC3R_APP_KEY'
 $englishName = Get-VersionSetting 'SLIC3R_APP_ENGLISH_NAME'
 $chineseName = Get-VersionSetting 'SLIC3R_APP_CHINESE_NAME'
-$manufacturer = Get-VersionSetting 'SLIC3R_MANUFACTURER_NAME'
+$publisher = Get-VersionSetting 'SLIC3R_PUBLISHER_NAME'
 $viewer = Get-VersionSetting 'SLIC3R_VIEWER_NAME'
 $editorExe = (Get-VersionSetting 'SLIC3R_WIN_EDITOR') + '.exe'
 $consoleExe = (Get-VersionSetting 'SLIC3R_WIN_CONSOLE') + '.exe'
@@ -173,7 +173,7 @@ $imports = foreach ($binary in Get-ChildItem -LiteralPath $stage -File -Recurse 
 }
 $imports | Set-Content -LiteralPath (Join-Path $work 'runtime-imports.txt') -Encoding UTF8
 
-@("$app $version", $englishName, $chineseName, "Source commit: $commit", "Source manifest SHA-256: $sourceHash",
+@("$app $version", $englishName, $chineseName, "Published by $publisher", "Build date: $((Get-Date).ToString('yyyy-MM-dd'))", "Source commit: $commit", "Source manifest SHA-256: $sourceHash",
     "MSVC: $msvcVersion", 'Application license: LICENSE.txt',
     'Third-party notices: Third-party licenses') | Set-Content -LiteralPath (Join-Path $stage 'Local build provenance.txt') -Encoding UTF8
 $entries = @(Get-ChildItem -LiteralPath $stage -Recurse -Force)
@@ -216,7 +216,7 @@ $directoryLines | Set-Content -LiteralPath $removeDirs -Encoding utf8BOM
 $defines = @{
     APP_KEY = $appKey; APP_LABEL = $app; VIEWER_LABEL = $viewer; EDITOR_EXE = $editorExe; VIEWER_EXE = $viewerExe
     APP_VERSION = $version; FILE_VERSION = $fileVersion; BUILD_ID = $buildId; APP_ENGLISH_NAME = $englishName
-    MANUFACTURER = $manufacturer
+    PUBLISHER = $publisher
     SETUP = $setup; STAGE = $stage; ART = $art; INSTALL_LIST = $installList; REMOVE_LIST = $removeList; REMOVE_DIRS = $removeDirs
 }
 $nsisArgs = @('/V3', '/WX', '/INPUTCHARSET', 'UTF8', '/OUTPUTCHARSET', 'UTF8') +
@@ -232,6 +232,7 @@ $result = [pscustomobject]@{
     SourceCommit = $commit
     SourceManifestSHA256 = $sourceHash
     AppName = $app
+    Publisher = $publisher
     AppKey = $appKey
     ViewerName = $viewer
     EditorExecutable = $editorExe

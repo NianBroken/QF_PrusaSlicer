@@ -53,7 +53,7 @@ void AboutDialogLogo::onRepaint(wxEvent &event)
 CopyrightsDialog::CopyrightsDialog()
     : DPIDialog(static_cast<wxWindow*>(wxGetApp().mainframe), wxID_ANY, format_wxstr("%1% - %2%"
         , wxGetApp().is_editor() ? SLIC3R_APP_NAME : GCODEVIEWER_APP_NAME
-        , _L("Portions copyright")),
+        , _L("Legal Notices")),
         wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER)
 {
     this->SetFont(wxGetApp().normal_font());
@@ -80,7 +80,6 @@ CopyrightsDialog::CopyrightsDialog()
     m_html->SetPage(get_html_text());
 
     sizer->Add(m_html, 1, wxEXPAND | wxALL, 15);
-    m_html->Bind(wxEVT_HTML_LINK_CLICKED, &CopyrightsDialog::onLinkClicked, this);
 
     wxStdDialogButtonSizer* buttons = this->CreateStdDialogButtonSizer(wxCLOSE);
     wxGetApp().SetWindowVariantForButton(buttons->GetCancelButton());
@@ -97,49 +96,48 @@ CopyrightsDialog::CopyrightsDialog()
 void CopyrightsDialog::fill_entries()
 {
     m_entries = {
-        { "wxWidgets"       , "2019 wxWidgets"                              , "https://www.wxwidgets.org/" },
-        { "OpenGL"          , "1997-2019 The Khronos™ Group Inc"            , "https://www.opengl.org/" },
-        { "GNU gettext"     , "1998, 2019 Free Software Foundation, Inc."   , "https://www.gnu.org/software/gettext/" },
-        { "PoEdit"          , "2019 Václav Slavík"                          , "https://poedit.net/" },
-        { "ImGUI"           , "2014-2019 Omar Cornut"                       , "https://github.com/ocornut/imgui" },
-        { "Eigen"           , ""                                            , "http://eigen.tuxfamily.org" },
+        { "wxWidgets"       , "2019 wxWidgets" },
+        { "OpenGL"          , "1997-2019 The Khronos™ Group Inc" },
+        { "GNU gettext"     , "1998, 2019 Free Software Foundation, Inc." },
+        { "PoEdit"          , "2019 Václav Slavík" },
+        { "ImGUI"           , "2014-2019 Omar Cornut" },
+        { "Eigen"           , "" },
         { "ADMesh"          , "1995, 1996  Anthony D. Martin; "
-                              "2015, ADMesh contributors"                   , "https://admesh.readthedocs.io/en/latest/" },
+                              "2015, ADMesh contributors" },
         { "Anti-Grain Geometry"
-                            , "2002-2005 Maxim Shemanarev (McSeem)"         , "http://antigrain.com" },
+                            , "2002-2005 Maxim Shemanarev (McSeem)" },
         { "Boost"           , "1998-2005 Beman Dawes, David Abrahams; "
-                              "2004 - 2007 Rene Rivera"                     , "https://www.boost.org/" },
-        { "Clipper"         , "2010-2015 Angus Johnson "                    , "http://www.angusj.com " },
+                              "2004 - 2007 Rene Rivera" },
+        { "Clipper"         , "2010-2015 Angus Johnson " },
         { "GLEW (The OpenGL Extension Wrangler Library)", 
                               "2002 - 2007, Milan Ikits; "
                               "2002 - 2007, Marcelo E.Magallon; "
-                              "2002, Lev Povalahev"                         , "http://glew.sourceforge.net/" },
-        { "Libigl"          , "2013 Alec Jacobson and others"               , "https://libigl.github.io/" },
+                              "2002, Lev Povalahev" },
+        { "Libigl"          , "2013 Alec Jacobson and others" },
         { "Qhull"           , "1993-2015 C.B.Barber Arlington and "
-                              "University of Minnesota"                     , "http://qhull.org/" },
-        { "SemVer"          , "2015-2017 Tomas Aparicio"                    , "https://semver.org/" },
-        { "Nanosvg"         , "2013-14 Mikko Mononen"                       , "https://github.com/memononen/nanosvg" },
+                              "University of Minnesota" },
+        { "SemVer"          , "2015-2017 Tomas Aparicio" },
+        { "Nanosvg"         , "2013-14 Mikko Mononen" },
         { "Miniz"           , "2013-2014 RAD Game Tools and Valve Software; "
-                              "2010-2014 Rich Geldreich and Tenacious Software LLC"
-                                                                            , "https://github.com/richgel999/miniz" },
+                              "2010-2014 Rich Geldreich and Tenacious Software LLC" },
         { "Expat"           , "1998-2000 Thai Open Source Software Center Ltd and Clark Cooper"
-                              "2001-2016 Expat maintainers"                 , "http://www.libexpat.org/" },
-        { "AVRDUDE"         , "2018  Free Software Foundation, Inc."        , "http://savannah.nongnu.org/projects/avrdude" },
+                              "2001-2016 Expat maintainers" },
+        { "AVRDUDE"         , "2018  Free Software Foundation, Inc." },
         { "Real-Time DXT1/DXT5 C compression library"   
                                     , "Based on original by fabian \"ryg\" giesen v1.04. "
-                              "Custom version, modified by Yann Collet"     , "https://github.com/Cyan4973/RygsDXTc" },
+                              "Custom version, modified by Yann Collet" },
         { "Icons for STL and GCODE files."
-                            , "Akira Yasuda"                                , "http://3dp0.com/icons-for-stl-and-gcode/" },
+                            , "Akira Yasuda" },
         { "AppImage packaging for Linux using AppImageKit"
-                            , "2004-2019 Simon Peter and contributors"      , "https://appimage.org/" },
+                            , "2004-2019 Simon Peter and contributors" },
         { "lib_fts"
-                            , "Forrest Smith"                               , "https://www.forrestthewoods.com/" },
+                            , "Forrest Smith" },
         { "fast_float"
-                            , "Daniel Lemire, João Paulo Magalhaes and contributors", "https://github.com/fastfloat/fast_float" },
+                            , "Daniel Lemire, João Paulo Magalhaes and contributors" },
         { "CuraEngine (Arachne, etc.)"
-                            , "Ultimaker", "https://github.com/Ultimaker/CuraEngine" },
+                            , "Ultimaker" },
         { "Open CASCADE Technology"
-                            , "Open Cascade SAS", "https://github.com/Open-Cascade-SAS/OCCT" }
+                            , "Open Cascade SAS" }
     };
 }
 
@@ -158,17 +156,21 @@ wxString CopyrightsDialog::get_html_text()
         "<html>"
             "<body bgcolor= %s link= %s>"
             "<font color=%s>"
-                "<font size=\"5\">%s.</font>"
-                "<br /><br />"
                 "<font size=\"3\">"
         , bgr_clr_str, text_clr_str
-        , text_clr_str
-        , header_str);
+        , text_clr_str);
+
+    text += format_wxstr(
+        "%1% &copy; 2016-2026 Prusa Research.<br/>"
+        "%1% &copy; 2011-2018 Alessandro Ranellucci.<br/>"
+        "%2%<br/>%3%<br/><br/>%4%<br/><br/>%5%.<br/><br/>",
+        _L("Copyright"), _L("GNU Affero General Public License, version 3"),
+        _L("This software is provided without warranty. It may be redistributed under this license. The Windows installation folder includes the full license in LICENSE.txt and the third-party notices in Third-party licenses."),
+        _L("Contributions by Henrik Brix Andersen, Nicolas Dandrimont, Mark Hindess, Petr Ledvina, Joseph Lenox, Y. Sapir, Mike Sheldrake, Vojtech Bubnik and numerous others."),
+        header_str);
 
     for (const auto& entry : m_entries) {
-        text += wxString::Format(
-                    "<a href=\"%s\">%s</a><br/>"
-                    , entry.link, entry.lib_name);
+        text += format_wxstr("%1%<br/>", from_u8(entry.lib_name));
 
         if (!entry.copyright.empty())
             text += format_wxstr(
@@ -209,12 +211,6 @@ void CopyrightsDialog::on_dpi_changed(const wxRect &suggested_rect)
     Refresh();
 }
 
-void CopyrightsDialog::onLinkClicked(wxHtmlLinkEvent &event)
-{
-    wxGetApp().open_browser_with_warning_dialog(event.GetLinkInfo().GetHref());
-    event.Skip(false);
-}
-
 void CopyrightsDialog::onCloseDialog(wxEvent &)
 {
      this->EndModal(wxID_CLOSE);
@@ -252,6 +248,9 @@ AboutDialog::AboutDialog()
         vsizer->Add(new wxStaticText(this, wxID_ANY, SLIC3R_APP_ENGLISH_NAME), 0, wxALIGN_LEFT | wxTOP, 4);
     }
     
+    vsizer->Add(new wxStaticText(this, wxID_ANY, format_wxstr(_L("Published by %1%"), SLIC3R_PUBLISHER_WNAME)),
+        0, wxALIGN_LEFT | wxTOP, 8);
+
     // version
     {
         auto version_string = _L("Version") + " " + std::string(SLIC3R_VERSION);
@@ -266,56 +265,11 @@ AboutDialog::AboutDialog()
         vsizer->Add(version, 0, wxALIGN_LEFT | wxBOTTOM, 10);
     }
     
-    // text
-    m_html = new wxHtmlWindow(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxHW_SCROLLBAR_AUTO/*NEVER*/);
-    {
-        m_html->SetMinSize(wxSize(-1, 16 * wxGetApp().em_unit()));
-        wxFont font = wxGetApp().normal_font();// get_default_font(this);
-        const auto text_clr = wxGetApp().get_label_clr_default();
-        const auto text_clr_str = encode_color(ColorRGB(text_clr.Red(), text_clr.Green(), text_clr.Blue()));
-        const auto bgr_clr_str = encode_color(ColorRGB(bgr_clr.Red(), bgr_clr.Green(), bgr_clr.Blue()));
-
-		const int fs = font.GetPointSize()-1;
-        int size[] = {fs,fs,fs,fs,fs,fs,fs};
-        m_html->SetFonts(font.GetFaceName(), font.GetFaceName(), size);
-        m_html->SetBorders(2);
-        const wxString copyright_str    = _L("Copyright");
-        // TRN AboutDialog: "Slic3r %1% GNU Affero General Public License"
-        const wxString is_lecensed_str  = _L("is licensed under the");
-        const wxString license_str      = _L("GNU Affero General Public License, version 3");
-        const wxString based_on_str     = _L("勤奋PPS系统 is based on Slic3r by Alessandro Ranellucci and the RepRap community.");
-        const wxString contributors_str = _L("Contributions by Henrik Brix Andersen, Nicolas Dandrimont, Mark Hindess, Petr Ledvina, Joseph Lenox, Y. Sapir, Mike Sheldrake, Vojtech Bubnik and numerous others.");
-        const auto text = format_wxstr(
-            "<html>"
-            "<body bgcolor= %1% link= %2%>"
-            "<font color=%3%>"
-            "%4% &copy; 2016-2026 Prusa Research. <br />"
-            "%5% &copy; 2011-2018 Alessandro Ranellucci. <br />"
-            "<a href=\"http://slic3r.org/\">Slic3r</a> %6% "
-            "<a href=\"http://www.gnu.org/licenses/agpl-3.0.html\">%7%</a>."
-            "<br /><br />"
-            "%8%"
-            "<br /><br />"
-            "%9%"
-            "</font>"
-            "</body>"
-            "</html>", bgr_clr_str, text_clr_str, text_clr_str
-            , copyright_str, copyright_str
-            , is_lecensed_str
-            , license_str
-            , based_on_str
-            , contributors_str);
-        m_html->SetPage(text);
-        vsizer->Add(m_html, 1, wxEXPAND | wxBOTTOM, 10);
-        m_html->Bind(wxEVT_HTML_LINK_CLICKED, &AboutDialog::onLinkClicked, this);
-    }
-
-
     wxStdDialogButtonSizer* buttons = this->CreateStdDialogButtonSizer(wxCLOSE);
     wxGetApp().SetWindowVariantForButton(buttons->GetCancelButton());
 
     m_copy_rights_btn_id = NewControlId();
-    auto copy_rights_btn = new wxButton(this, m_copy_rights_btn_id, _L("Portions copyright")+dots);
+    auto copy_rights_btn = new wxButton(this, m_copy_rights_btn_id, _L("Legal Notices")+dots);
     buttons->Insert(0, copy_rights_btn, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, 5);
     copy_rights_btn->Bind(wxEVT_BUTTON, &AboutDialog::onCopyrightBtn, this);
     wxGetApp().SetWindowVariantForButton(copy_rights_btn);
@@ -338,33 +292,11 @@ AboutDialog::AboutDialog()
 
 void AboutDialog::on_dpi_changed(const wxRect &suggested_rect)
 {
-//    m_logo_bitmap.msw_rescale();
-//    m_logo->SetBitmap(m_logo_bitmap.bmp());
-
-    const wxFont& font = GetFont();
-    const int fs = font.GetPointSize() - 1;
-    int font_size[] = { fs, fs, fs, fs, fs, fs, fs };
-    m_html->SetFonts(font.GetFaceName(), font.GetFaceName(), font_size);
-
     const int& em = em_unit();
 
-    msw_buttons_rescale(this, em, { wxID_CLOSE, m_copy_rights_btn_id });
-
-    m_html->SetMinSize(wxSize(-1, 16 * em));
-    m_html->Refresh();
-
-    const wxSize& size = wxSize(65 * em, 30 * em);
-
-    SetMinSize(size);
+    msw_buttons_rescale(this, em, { wxID_CLOSE, m_copy_rights_btn_id, m_copy_version_btn_id });
     Fit();
-
     Refresh();
-}
-
-void AboutDialog::onLinkClicked(wxHtmlLinkEvent &event)
-{
-    wxGetApp().open_browser_with_warning_dialog(event.GetLinkInfo().GetHref());
-    event.Skip(false);
 }
 
 void AboutDialog::onCloseDialog(wxEvent &)

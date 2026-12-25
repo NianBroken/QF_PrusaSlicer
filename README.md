@@ -15,7 +15,7 @@ compatible with any modern printer based on the RepRap toolchain, including all
 those based on the Marlin, Prusa, Sprinter and Repetier firmware. It also works
 with Mach3, LinuxCNC and Machinekit controllers.
 
-勤奋PPS系统 is based on [PrusaSlicer](https://github.com/prusa3d/PrusaSlicer), which originated from [Slic3r](https://github.com/Slic3r/Slic3r) by Alessandro Ranellucci and the RepRap community.
+This version is published by 广东欧乐亚智能科技有限公司.
 
 See the [documentation directory](doc/) for more information.
 
@@ -67,7 +67,11 @@ Sure! You can do the following to find things that are available to help with:
 
 ### License
 
-勤奋PPS系统 is licensed under the _GNU Affero General Public License, version 3_.
+勤奋PPS系统 is licensed under the [GNU Affero General Public License, version 3](LICENSE).
+This edition includes modifications to PrusaSlicer and Slic3r. Their original
+copyright and contributor notices remain in the source and the offline Legal
+Notices dialog. The Windows installer includes the license and third-party
+notices, and its build record identifies the source used for the package.
 
 ### Command line
 
