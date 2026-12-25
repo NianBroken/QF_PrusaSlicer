@@ -1,5 +1,5 @@
 
-![PrusaSlicer logo](/resources/icons/PrusaSlicer.png?raw=true)
+![OLEYA 欧乐亚标识](/resources/icons/PrusaSlicer.png?raw=true)
 
 # PrusaSlicer
 

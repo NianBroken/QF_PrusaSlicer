@@ -171,7 +171,7 @@ public:
         // this font will be used for the action string
         m_action_font = m_constant_text.credits_font.Bold();
 
-        // draw logo and constant info text
+        // Draw the text beside the branded startup image.
         Decorate(m_main_bitmap);
     }
 
@@ -233,25 +233,13 @@ public:
         // this box will be 2/5 of the weight of the bitmap, and be at the left.
         int width = lround(bmp.GetWidth() * 0.4);
 
-        // load bitmap for logo
-        BitmapCache bmp_cache;
-        int logo_size = lround(width * 0.25);
-        wxBitmap* logo_bmp_ptr = bmp_cache.load_svg(wxGetApp().logo_name(), logo_size, logo_size);
-        if (logo_bmp_ptr == nullptr)
-            return;
-
-        wxBitmap logo_bmp = *logo_bmp_ptr;
-
         wxCoord margin = int(m_scale * 20);
 
-        wxRect banner_rect(wxPoint(0, logo_size), wxPoint(width, bmp.GetHeight()));
+        wxRect banner_rect(wxPoint(0, 0), wxPoint(width, bmp.GetHeight()));
         banner_rect.Deflate(margin, 2 * margin);
 
         // use a memory DC to draw directly onto the bitmap
         wxMemoryDC memDc(bmp);
-
-        // draw logo
-        memDc.DrawBitmap(logo_bmp, margin, margin, true);
 
         // draw the (white) labels inside of our black box (at the left of the splashscreen)
         memDc.SetTextForeground(wxColour(255, 255, 255));
@@ -273,8 +261,8 @@ public:
         int text_height    = memDc.GetTextExtent("text").GetY();
 
         // calculate position for the dynamic text
-        int logo_and_header_height = margin + logo_size + title_height + version_height;
-        m_action_line_y_position = logo_and_header_height + 0.5 * (bmp.GetHeight() - margin - credits_height - logo_and_header_height - text_height);
+        int header_bottom = banner_rect.GetTop() + version_height;
+        m_action_line_y_position = header_bottom + (banner_rect.GetBottom() - credits_height - header_bottom - text_height) / 2;
     }
 
 private:
@@ -1471,7 +1459,7 @@ bool GUI_App::on_init_inner()
         }
 
         // create splash screen with updated bmp
-        scrn = new SplashScreen(bmp.IsOk() ? bmp : get_bmp_bundle("PrusaSlicer", 400)->GetPreferredBitmapSizeAtScale(1.0), 
+        scrn = new SplashScreen(bmp.IsOk() ? bmp : SplashScreen::MakeBitmap(get_bmp_bundle(logo_name(), 400)->GetBitmap(wxSize(400, 400))),
                                 wxSPLASH_CENTRE_ON_SCREEN | wxSPLASH_TIMEOUT, 4000, splashscreen_pos);
 
         if (!default_splashscreen_pos)

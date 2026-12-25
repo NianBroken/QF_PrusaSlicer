@@ -326,7 +326,7 @@ void Sidebar::show_preset_comboboxes()
     m_frequently_changed_parameters->Show(!showSLA);
 
     const Tab* tab = wxGetApp().get_tab(Preset::TYPE_PRINTER);
-    bool is_prusa_slx = showSLA && tab->is_prusa_printer() && tab->printer_model() == "SLX";
+    bool is_prusa_slx = showSLA && tab && tab->is_prusa_printer() && tab->printer_model() == "SLX";
     for (size_t i = 12; i < 14; ++i)
         m_presets_sizer->Show(i, is_prusa_slx);
 
@@ -790,7 +790,7 @@ void Sidebar::update_workflow_combobox_if_needed()
 {
     PresetBundle &preset_bundle = *wxGetApp().preset_bundle;
     const Tab *tab = wxGetApp().get_tab(Preset::TYPE_PRINTER);
-    if (tab->is_prusa_printer() && tab->printer_model() == "SLX") {
+    if (tab && tab->is_prusa_printer() && tab->printer_model() == "SLX") {
         // lmTODO -> set correct items and selection
 
         std::string material_uuid;

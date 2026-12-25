@@ -470,15 +470,21 @@ void associate_file_type(const std::wstring& extension, const std::wstring& prog
 
     const std::wstring reg_extension       = L"SOFTWARE\\Classes\\" + extension;
     const std::wstring reg_prog_id         = L"SOFTWARE\\Classes\\" + prog_id;
-    const std::wstring reg_prog_id_command = L"SOFTWARE\\Classes\\" + prog_id + +L"\\Shell\\Open\\Command";
+    const std::wstring reg_prog_id_command = reg_prog_id + L"\\Shell\\Open\\Command";
+    const std::wstring reg_prog_id_icon    = reg_prog_id + L"\\DefaultIcon";
 
     wchar_t app_path[1040];
-    ::GetModuleFileNameW(nullptr, app_path, sizeof(app_path));
-    const std::wstring prog_command = L"\"" + std::wstring(app_path) + L"\"" + L" \"%1\"";
+    const DWORD path_length = ::GetModuleFileNameW(nullptr, app_path, _countof(app_path));
+    if (path_length == 0 || path_length >= _countof(app_path))
+        return;
+    const std::wstring quoted_app_path = L"\"" + std::wstring(app_path, path_length) + L"\"";
+    const std::wstring prog_command = quoted_app_path + L" \"%1\"";
+    const std::wstring prog_icon = quoted_app_path + L",0";
 
     bool modified = false;
     modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_extension.c_str(), prog_id.c_str());
     modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id.c_str(), prog_desc.c_str());
+    modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id_icon.c_str(), prog_icon.c_str());
     modified |= set_into_win_registry(HKEY_CURRENT_USER, reg_prog_id_command.c_str(), prog_command.c_str());
     if (set_as_default)
         modified |= set_as_default_per_file_type(extension, prog_id);
