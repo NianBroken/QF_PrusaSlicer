@@ -1,17 +1,8 @@
-# wxWidgets translations to Dutch
-# Copyright (C) 2014 wxWidgets developers
-# This file is distributed under the same license as the wxWidgets package.
-#
-# Translators:
-# Thomas De Rocker, 2013-2014, G. van Melle 2009-2015
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2016-08-21 12:00+0200\n"
-"Last-Translator: gvmelle <translations@gvmelle.com>\n"
-"Language-Team: Dutch (http://www.transifex.com/projects/p/"
 "wxwidgets_unofficial/language/nl/)\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
@@ -20,7 +11,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 1.8.8\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2292,8 +2282,6 @@ msgstr "Kolom toevoegen"
 msgid "Command"
 msgstr "Commando"
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2306,7 +2294,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Common dialoog mislukt met fout %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2717,7 +2704,6 @@ msgstr "Ontwikkeld door"
 msgid "Developers"
 msgstr "Ontwikkelaars"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2760,7 +2746,6 @@ msgstr "Map bestaat niet."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Wijzigingen negeren en laatst opgeslagen versie herladen? "
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2962,8 +2947,6 @@ msgstr "Ingangen gevonden"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Envelop Invite 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3063,8 +3046,6 @@ msgstr "USA Executive, 7 1/4 x 10 1/2 inch"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3211,8 +3192,6 @@ msgstr "Cursor aanmaken mislukt."
 msgid "Failed to create directory \"%s\""
 msgstr "Aanmaken map \"%s\" mislukt"
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3331,7 +3310,6 @@ msgstr "Inspecteren van grendelbestand '%s' mislukt"
 msgid "Failed to install signal handler"
 msgstr "Installeren van signaal handler mislukt"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3533,8 +3511,6 @@ msgstr "Verwijderen van verouderd vergrendeld bestand '%s' mislukt."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Hernoemen van registerwaarde '%s' naar '%s' mislukt"
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3844,7 +3820,6 @@ msgstr "GIF: fout in GIF-bestandsformaat."
 msgid "GIF: not enough memory."
 msgstr "GIF: onvoldoende geheugen."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4092,7 +4067,6 @@ msgstr "IFF: onbekende fout!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
@@ -4100,7 +4074,6 @@ msgstr ""
 "Indien mogelijk, probeer de opmaakparameters te veranderen om de afdruk "
 "smaller te maken. "
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4108,7 +4081,6 @@ msgstr ""
 "Als u additionele informatie heeft met betrekking tot deze fout,\n"
 "rapporteer dit, voer het hier in en het zal er worden bijgevoegd:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4160,7 +4132,6 @@ msgstr "Afbeeldingsbestand is niet van type %d."
 msgid "Image is not of type %s."
 msgstr "Afbeelding is niet van type %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4716,7 +4687,6 @@ msgstr "Kleineletters Romeinse telwoorden"
 msgid "MDI child"
 msgstr "MDI subvenster"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5098,8 +5068,6 @@ msgstr "Er is geen standaard toepassing geconfigureerd voor HTML bestanden."
 msgid "No entries found."
 msgstr "Geen ingangen gevonden."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5111,8 +5079,6 @@ msgstr ""
 "maar een alternatieve versleuteling '%s' is beschikbaar.\n"
 "Wilt u deze versleuteling gebruiken (Anders moet u een andere kiezen)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5878,8 +5844,6 @@ msgstr "Bezig met afdrukken..."
 msgid "Printout"
 msgstr "Afdruk"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -5981,8 +5945,6 @@ msgstr "Registersleutel '%s' bestaat al."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Registersleutel '%s' bestaat niet, kan niet hernoemen."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6207,7 +6169,6 @@ msgstr "Scrollbar"
 msgid "Search"
 msgstr "Zoeken"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6738,8 +6699,6 @@ msgstr "Het opsommingsteken letterteken."
 msgid "The character code."
 msgstr "De Letterteken code."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6759,8 +6718,6 @@ msgstr "Het klembord-formaat '%d' bestaat niet."
 msgid "The default style for the next paragraph."
 msgstr "De standaard stijl voor de volgende paragraaf."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6768,8 +6725,6 @@ msgstr ""
 "De map '%s' bestaat niet\n"
 "Nu maken?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6781,8 +6736,6 @@ msgstr ""
 "\n"
 "Wilt u ondanks dat toch doorgaan met afdrukken?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6937,7 +6890,6 @@ msgstr "Het vorige bericht eenmaal herhaald."
 msgid "The range to show."
 msgstr "De te tonen range."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7068,8 +7020,6 @@ msgstr "De waarde voor de optie '%s' moet worden opgegeven/"
 msgid "The value of the corner radius."
 msgstr "Waarde van de hoek-straal."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7083,14 +7033,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "De verticale verschuiving."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Er was een probleem tijdens pagina-instellingen: u moet mogelijk een "
 "standaard printer instellen."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7107,7 +7055,6 @@ msgstr "dit is niet een %s."
 msgid "This platform does not support background transparency."
 msgstr "Dit platform ondersteunt  geen transparante achtergrond."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7115,7 +7062,6 @@ msgstr ""
 "Dit programma is gecompileerd met een te oude versie van GTK+. Herbouw het "
 "met GTK+ 2.12 of nieuwer."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7127,7 +7073,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Threadmodule-initialisatie mislukt: maken van thread-sleutel mislukt"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7236,8 +7181,6 @@ msgstr "Type komt niet overeen in argument %u."
 msgid "Type must have enum - long conversion"
 msgstr "Type moet enum hebben - long conversie."
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -7999,7 +7942,6 @@ msgstr ""
 "een DDEML-applicatie heeft door een 'race'-conditie geheugengebrek "
 "veroorzaakt."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8048,7 +7990,6 @@ msgstr ""
 "aanvraag voor beëindigen  van adviestransactie heeft een time-out "
 "veroorzaakt."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8066,7 +8007,6 @@ msgstr "een transactie is mislukt."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8086,7 +8026,6 @@ msgstr "een interne oproep van de PostMessage-functie is mislukt."
 msgid "an internal error has occurred in the DDEML."
 msgstr "een interne fout is opgetreden in de DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8909,10 +8848,6 @@ msgstr "~"
 #~ msgid "Bitmap renderer cannot render value; value type: "
 #~ msgstr "Bitmap renderer kan geen waarde renderen; waarde type: "
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "Kan geen nieuwe kolom ID aanmaken. Waarschijnlijk is het maximale aantal "
 #~ "bereikt."
 
 #~ msgid "Column could not be added."
@@ -8987,19 +8922,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "Datum renderer kan geen waarde renderen; waarde type: "
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Wilt u het '%s' commando dat gebruikt wordt voor bestanden met extensie "
-#~ "\"%s\" overschrijven?\n"
-#~ "Huidige waarde is \n"
-#~ "%s, \n"
-#~ "Nieuwe waarde is \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9032,10 +8954,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "Er bestaat geen kolom voor de gespecificeerde kolompositie."
 
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
-#~ msgstr ""
-#~ "Geen renderer of ongeldig renderingstype gespecificeerd voor aangepaste "
 #~ "gegevens kolom."
 
 #~ msgid "No renderer specified for column."
@@ -9047,13 +8965,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "OpenGL functie \"%s\" faalde: %s (fout %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Installeer alstublieft een nieuwere versie van comctl32.dll\n"
-#~ "(Tenminste versie 4.70 is vereist maar u heeft %d.%02d)\n"
 #~ "anders kan dit programma niet correct functioneren."
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -9068,10 +8979,6 @@ msgstr "~"
 #~ msgid "Rendering failed."
 #~ msgstr "Renderen mislukt."
 
-#~ msgid ""
-#~ "Setting directory access times is not supported under this OS version"
-#~ msgstr ""
-#~ "Instellen van toegangstijden voor mappen wordt niet ondersteund op deze "
 #~ "OS versie"
 
 #~ msgid "Show hidden directories"
@@ -9083,11 +8990,6 @@ msgstr "~"
 #~ msgid "There is no column or renderer for the specified column index."
 #~ msgstr "Er is geen kolom of renderer voor de gespecificeerde kolomindex."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Dit systeem ondersteunt geen datum controls. Werk uw versie van comctl32."
 #~ "dll bij"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9259,11 +9161,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Uitvoering van opdracht '%s' mislukt met fout: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "Bestand '%s' bestaat al.\n"
 #~ "Wilt u het vervangen?"
 
 #~ msgid "HELP"
@@ -9418,3 +9315,6 @@ msgstr "~"
 
 #~ msgid "wxPrintout::GetPageInfo gives a null maxPage."
 #~ msgstr "wxPrintout::GetPageInfo geeft een null maxPage."
+
+msgid "Project Ownership"
+msgstr ""

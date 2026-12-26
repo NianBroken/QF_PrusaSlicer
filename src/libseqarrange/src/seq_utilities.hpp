@@ -1,10 +1,7 @@
 /*================================================================*/
 /*
- * Author:  Pavel Surynek, 2023 - 2025
- * Company: Prusa Research
- *
  * File:    seq_utilities.hpp
- *
+
  * Various utilities for sequential print.
  */
 /*================================================================*/

@@ -1,8 +1,3 @@
-///|/ Copyright (c) Prusa Research 2018 - 2023 Vojtěch Bubník @bubnikv, David Kocík @kocikdav, Oleksandra Iushchenko @YuSanka, Lukáš Matěna @lukasmatena, Enrico Turri @enricoturri1966, Vojtěch Král @vojtechkral
-///|/ Copyright (c) 2020 Ondřej Nový @onovy
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include "PresetUpdater.hpp"
 
 #include <algorithm>
@@ -974,7 +969,7 @@ bool PresetUpdater::priv::perform_updates(Updates &&updates, const SharedArchive
 
 		BOOST_LOG_TRIVIAL(info) << format("Performing %1% updates", updates.updates.size());
 
-		wxProgressDialog progress_dialog(_L("Installing profiles"), _L("Installing profiles") , 100, nullptr, wxPD_AUTO_HIDE);
+		wxProgressDialog progress_dialog(_L("Installing profiles"), GUI::with_project_ownership(_L("Installing profiles")), 100, nullptr, wxPD_AUTO_HIDE);
 		progress_dialog.Pulse();
 		
 		for (const auto &update : updates.updates) {

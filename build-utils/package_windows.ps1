@@ -16,7 +16,6 @@ $dependencies = (Get-Item -LiteralPath $DependencyDirectory).FullName
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 $x86Programs = [Environment]::GetFolderPath('ProgramFilesX86')
 $release = Join-Path $build 'src/Release'
-$noticeName = '^(LICENSE|LICENCE|COPYING|COPYRIGHT|NOTICE|AUTHORS)([-_.].*)?$|\.COPYING(\.LESSER)?$'
 
 function Invoke-PackageTool {
     param([string] $Program, [string[]] $Arguments, [string] $Log)
@@ -31,13 +30,6 @@ function Get-VersionSetting {
     $nameMatch.Groups[1].Value
 }
 
-function Copy-Notice {
-    param([string] $File, [string] $Relative)
-    $destination = Join-Path $noticeRoot $Relative
-    [IO.Directory]::CreateDirectory((Split-Path $destination)) | Out-Null
-    Copy-Item -LiteralPath $File -Destination $destination
-}
-
 function Escape-NsisPath {
     param([string] $Path)
     # NSIS 将美元符号用于脚本变量，因此路径中的字面美元符号需要转义。
@@ -50,13 +42,19 @@ $appKey = Get-VersionSetting 'SLIC3R_APP_KEY'
 $englishName = Get-VersionSetting 'SLIC3R_APP_ENGLISH_NAME'
 $chineseName = Get-VersionSetting 'SLIC3R_APP_CHINESE_NAME'
 $publisher = Get-VersionSetting 'SLIC3R_PUBLISHER_NAME'
+$ownership = (Get-VersionSetting 'SLIC3R_OWNERSHIP_NOTICE').Replace('${SLIC3R_APP_NAME}', $app).Replace('${SLIC3R_PUBLISHER_NAME}', $publisher)
+$ownershipDocument = (Get-Content -LiteralPath (Join-Path $workspace 'LICENSE') -Raw -Encoding UTF8).Trim()
+$ownershipWeb = Get-Content -LiteralPath (Join-Path $build 'project_ownership.js') -Raw -Encoding UTF8
+if ($ownershipDocument -ne $ownership -or -not $ownershipWeb.Contains($ownership)) {
+    throw '项目归属文案与版本配置不一致'
+}
 $viewer = Get-VersionSetting 'SLIC3R_VIEWER_NAME'
 $editorExe = (Get-VersionSetting 'SLIC3R_WIN_EDITOR') + '.exe'
 $consoleExe = (Get-VersionSetting 'SLIC3R_WIN_CONSOLE') + '.exe'
 $viewerExe = (Get-VersionSetting 'SLIC3R_WIN_VIEWER') + '.exe'
 $engine = "$appKey.dll"
 $runtimeFiles = @($engine, $editorExe, $consoleExe, $viewerExe,
-    'WebView2Loader.dll', 'libgmp-10.dll', 'libmpfr-4.dll', 'OCCTWrapper.dll')
+    'libgmp-10.dll', 'libmpfr-4.dll', 'OCCTWrapper.dll')
 $version = Get-VersionSetting 'SLIC3R_VERSION'
 $fileVersion = Get-VersionSetting 'SLIC3R_RC_VERSION_DOTS'
 $commit = & git -C $workspace rev-parse HEAD
@@ -67,6 +65,14 @@ if (-not $sourceEntry) { throw '构建缓存缺少源码目录' }
 $buildSource = Get-Item -LiteralPath ($sourceEntry -split '=', 2)[1]
 $resolvedBuildSource = if ($buildSource.LinkType) { $buildSource.ResolveLinkTarget($true).FullName } else { $buildSource.FullName }
 if ([IO.Path]::GetFullPath($resolvedBuildSource) -ne $workspace) { throw '构建缓存指向其他源码目录' }
+$prefixEntry = $cache | Where-Object { $_ -match '^CMAKE_PREFIX_PATH:[^=]+=' } | Select-Object -First 1
+if (-not $prefixEntry) { throw '构建缓存缺少依赖安装目录' }
+$dependencyPrefixes = ($prefixEntry -split '=', 2)[1] -split ';' | Where-Object { $_ }
+$dependencyIsUsed = $dependencyPrefixes | Where-Object {
+    $relative = [IO.Path]::GetRelativePath($dependencies, [IO.Path]::GetFullPath($_))
+    -not [IO.Path]::IsPathRooted($relative) -and $relative -notmatch '^\.\.(?:[\\/]|$)'
+}
+if (-not $dependencyIsUsed) { throw '构建缓存指向其他依赖目录' }
 $moduleHash = (Get-FileHash -LiteralPath (Join-Path $release $engine)).Hash
 $buildId = $commit.Substring(0, 12) + '-' + $moduleHash.Substring(0, 8).ToLowerInvariant()
 $packageName = "$app-$version-$buildId-x64-setup.exe"
@@ -91,6 +97,9 @@ $crt = Get-ChildItem -LiteralPath (Join-Path $vs 'VC/Redist/MSVC') -Directory |
     Where-Object { Test-Path -LiteralPath (Join-Path $_ 'vcruntime140.dll') -PathType Leaf } |
     Select-Object -First 1
 if (-not $crt) { throw '没有找到 MSVC x64 可再分发运行库' }
+$crtVersion = (Get-Item -LiteralPath (Join-Path $crt 'vcruntime140.dll')).VersionInfo.FileVersionRaw.ToString()
+$crtNames = @(Get-ChildItem -LiteralPath $crt -File -Filter '*.dll' | ForEach-Object Name)
+$ensureRuntime = Join-Path $PSScriptRoot 'ensure_windows_runtime.ps1'
 
 foreach ($file in $runtimeFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $release $file) -PathType Leaf)) { throw "Release 输出缺少 $file" }
@@ -98,7 +107,6 @@ foreach ($file in $runtimeFiles) {
 $work = Join-Path $output (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
 $stage = Join-Path $work 'stage'
 $art = Join-Path $work 'art'
-$noticeRoot = Join-Path $stage 'Third-party licenses'
 $setup = Join-Path $work $packageName
 $installList = Join-Path $work 'install-files.nsh'
 $removeList = Join-Path $work 'remove-files.nsh'
@@ -129,30 +137,13 @@ foreach ($file in $runtimeFiles) {
         throw "暂存文件与 Release 构建产物不符 $file"
     }
 }
-Get-ChildItem -LiteralPath $crt -File -Filter '*.dll' | Copy-Item -Destination $stage
-Copy-Item -LiteralPath (Join-Path $workspace 'LICENSE') -Destination (Join-Path $stage 'LICENSE.txt')
-Copy-Notice (Join-Path $workspace 'doc/Dependencies.md') 'Dependencies.md'
-foreach ($entry in Get-ChildItem -LiteralPath (Join-Path $workspace 'bundled_deps'), (Join-Path $workspace 'deps') -Recurse -File) {
-    if ($entry.Name -match $noticeName) { Copy-Notice $entry.FullName ([IO.Path]::GetRelativePath($workspace, $entry.FullName)) }
-}
-foreach ($dependency in Get-ChildItem -LiteralPath $dependencies -Directory -Filter 'dep_*-prefix') {
-    $name = $dependency.Name -replace '-prefix$', ''
-    $extracted = Join-Path $dependency.FullName "src/$name"
-    if (-not (Test-Path -LiteralPath $extracted -PathType Container)) { continue }
-    foreach ($notice in Get-ChildItem -LiteralPath $extracted -File | Where-Object Name -Match $noticeName) {
-        Copy-Notice $notice.FullName "downloaded/$name/$($notice.Name)"
-    }
-    foreach ($child in Get-ChildItem -LiteralPath $extracted -Directory | Where-Object Name -In 'licenses', 'license') {
-        foreach ($notice in Get-ChildItem -LiteralPath $child.FullName -File | Where-Object Extension -In '.txt', '.md', '') {
-            Copy-Notice $notice.FullName "downloaded/$name/$($child.Name)/$($notice.Name)"
-        }
+foreach ($file in $editorExe, $consoleExe, $viewerExe, 'libgmp-10.dll', 'libmpfr-4.dll') {
+    $versionInfo = (Get-Item -LiteralPath (Join-Path $stage $file)).VersionInfo
+    if ($versionInfo.CompanyName -ne $publisher -or $versionInfo.LegalCopyright -ne $ownership) {
+        throw "暂存文件的归属信息与版本配置不一致 $file"
     }
 }
-$webViewPackages = Join-Path $dependencies 'builds/wxWidgets/libs/webview/packages'
-$webViewLicenses = @(Get-ChildItem -LiteralPath $webViewPackages -Recurse -File -Filter 'LICENSE.txt' |
-    Where-Object { $_.Directory.Name -like 'Microsoft.Web.WebView2.*' })
-if ($webViewLicenses.Count -ne 1) { throw '未找到唯一的 WebView2 SDK 许可文本' }
-Copy-Notice $webViewLicenses[0].FullName 'Microsoft WebView2 SDK LICENSE.txt'
+Copy-Item -LiteralPath (Join-Path $workspace 'LICENSE') -Destination (Join-Path $stage '项目归属.txt')
 
 $system = [Environment]::SystemDirectory
 $imports = foreach ($binary in Get-ChildItem -LiteralPath $stage -File -Recurse | Where-Object Extension -In '.exe', '.dll') {
@@ -163,6 +154,8 @@ $imports = foreach ($binary in Get-ChildItem -LiteralPath $stage -File -Recurse 
         $location = if ((Test-Path -LiteralPath (Join-Path $binary.DirectoryName $import) -PathType Leaf) -or
             (Test-Path -LiteralPath (Join-Path $stage $import) -PathType Leaf)) {
             '安装包'
+        } elseif ($import -in $crtNames) {
+            'Windows Visual C++ 运行库'
         } elseif ($import -match '^(api|ext)-ms-win-' -or (Test-Path -LiteralPath (Join-Path $system $import) -PathType Leaf)) {
             'Windows'
         } else {
@@ -173,11 +166,13 @@ $imports = foreach ($binary in Get-ChildItem -LiteralPath $stage -File -Recurse 
 }
 $imports | Set-Content -LiteralPath (Join-Path $work 'runtime-imports.txt') -Encoding UTF8
 
-@("$app $version", $englishName, $chineseName, "Published by $publisher", "Build date: $((Get-Date).ToString('yyyy-MM-dd'))", "Source commit: $commit", "Source manifest SHA-256: $sourceHash",
-    "MSVC: $msvcVersion", 'Application license: LICENSE.txt',
-    'Third-party notices: Third-party licenses') | Set-Content -LiteralPath (Join-Path $stage 'Local build provenance.txt') -Encoding UTF8
+@("$app $version", $englishName, $chineseName, $ownership, "Build date: $((Get-Date).ToString('yyyy-MM-dd'))",
+    "Source commit: $commit", "Source manifest SHA-256: $sourceHash", "MSVC: $msvcVersion") |
+    Set-Content -LiteralPath (Join-Path $stage 'Local build provenance.txt') -Encoding UTF8
 $entries = @(Get-ChildItem -LiteralPath $stage -Recurse -Force)
 if ($entries | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }) { throw '暂存目录含有重解析点' }
+$foreignRuntime = $entries | Where-Object { $_.Name -in $crtNames -or $_.Name -eq 'WebView2Loader.dll' }
+if ($foreignRuntime) { throw '暂存目录含有独立部署的系统运行库' }
 $files = @($entries | Where-Object { -not $_.PSIsContainer } | Sort-Object FullName)
 if (-not ($files.Name -contains 'OLEYA.svg' -and $files.Name -contains 'OLEYA.png')) { throw '暂存目录缺少原始 OLEYA 素材' }
 
@@ -216,19 +211,32 @@ $directoryLines | Set-Content -LiteralPath $removeDirs -Encoding utf8BOM
 $defines = @{
     APP_KEY = $appKey; APP_LABEL = $app; VIEWER_LABEL = $viewer; EDITOR_EXE = $editorExe; VIEWER_EXE = $viewerExe
     APP_VERSION = $version; FILE_VERSION = $fileVersion; BUILD_ID = $buildId; APP_ENGLISH_NAME = $englishName
-    PUBLISHER = $publisher
+    PUBLISHER = $publisher; OWNERSHIP = $ownership; VC_RUNTIME_VERSION = $crtVersion; RUNTIME_SETUP = $ensureRuntime
     SETUP = $setup; STAGE = $stage; ART = $art; INSTALL_LIST = $installList; REMOVE_LIST = $removeList; REMOVE_DIRS = $removeDirs
 }
 $nsisArgs = @('/V3', '/WX', '/INPUTCHARSET', 'UTF8', '/OUTPUTCHARSET', 'UTF8') +
     @($defines.GetEnumerator() | ForEach-Object { "/D$($_.Key)=$(Escape-NsisPath $_.Value)" }) + @($template)
 Invoke-PackageTool $Nsis $nsisArgs (Join-Path $work 'nsis.log')
-Invoke-PackageTool $sevenZip @('t', $setup) (Join-Path $work 'archive-test.log')
+Invoke-PackageTool $sevenZip @('t', '-sccUTF-8', $setup) (Join-Path $work 'archive-test.log')
+$archiveList = Join-Path $work 'archive-contents.log'
+Invoke-PackageTool $sevenZip @('l', '-slt', '-sccUTF-8', $setup) $archiveList
+$archiveFiles = @(Get-Content -LiteralPath $archiveList -Encoding UTF8 |
+    Where-Object { $_.StartsWith('Path = ') } |
+    ForEach-Object { $_.Substring(7) } |
+    Where-Object { $_ -ne $setup -and -not $_.StartsWith('$PLUGINSDIR\') })
+$expectedFiles = @($manifest.RelativePath) + 'Uninstall.exe'
+$archiveChanges = Compare-Object -ReferenceObject $expectedFiles -DifferenceObject $archiveFiles -CaseSensitive
+if ($archiveChanges) { throw "安装包实际文件与暂存清单不一致，详见 $archiveList" }
+$setupVersion = (Get-Item -LiteralPath $setup).VersionInfo
+if ($setupVersion.CompanyName -ne $publisher -or $setupVersion.LegalCopyright -ne $ownership) {
+    throw '安装包的归属信息与版本配置不一致'
+}
 
 $result = [pscustomobject]@{
     Installer = $setup
     SHA256 = (Get-FileHash -LiteralPath $setup).Hash
     Bytes = (Get-Item -LiteralPath $setup).Length
-    FileVersion = (Get-Item -LiteralPath $setup).VersionInfo.FileVersion
+    FileVersion = $setupVersion.FileVersion
     SourceCommit = $commit
     SourceManifestSHA256 = $sourceHash
     AppName = $app

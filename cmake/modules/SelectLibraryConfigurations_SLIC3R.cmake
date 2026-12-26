@@ -5,7 +5,6 @@
 
 
 # Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
-# file Copyright.txt or https://cmake.org/licensing for details.
 
 #.rst:
 # SelectLibraryConfigurations
@@ -33,8 +32,6 @@
 # take only the release value, or the debug value if the release one is
 # not set.
 
-# This macro was adapted from the FindQt4 CMake module and is maintained by Will
-# Dicharry <wdicharry@stellarscience.com>.
 
 macro( select_library_configurations_SLIC3R basename )
     if(NOT ${basename}_LIBRARY_RELEASE)

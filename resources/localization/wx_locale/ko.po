@@ -1,11 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2009-04-23 18:29+0900\n"
-"Last-Translator: 정성기 <dragoneyes.org@gmail.com>\n"
-"Language-Team: Korean <Korean>\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -14,7 +11,6 @@ msgstr ""
 "X-Poedit-Country: KOREA, REPUBLIC OF\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2354,8 +2350,6 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2366,7 +2360,6 @@ msgstr "명령행 인자 %d는 유니코드로 변경할수 없어 인자를 무
 msgid "Common dialog failed with error code %0lx."
 msgstr "색상 선택창에서 오류 발생 : %0lx"
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2786,7 +2779,6 @@ msgstr "개발"
 msgid "Developers"
 msgstr "개발자"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2827,7 +2819,6 @@ msgstr "디렉토리가 존재하지 않습니다."
 msgid "Discard changes and reload the last saved version?"
 msgstr ""
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -3043,8 +3034,6 @@ msgstr "발견 항목"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "봉투 Invite 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr "환경변수 추가 실패: '%c' 를 찾을 수 없습니다: %u 번째('%s' 에서)"
@@ -3145,8 +3134,6 @@ msgstr "Executive, 7 1/4 x 10 1/2 in"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr "레지스터 키값 가져오기: 파일 \"%s\" 이미 존재합니다."
@@ -3293,8 +3280,6 @@ msgstr "마우스 커서 생성을 실패했습니다."
 msgid "Failed to create directory \"%s\""
 msgstr "디렉토리 \"%s\" 생성을 실패했습니다."
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3413,7 +3398,6 @@ msgstr "'%s' 파일 조사를 실패했습니다(잠금 파일)."
 msgid "Failed to install signal handler"
 msgstr "Signal 등록을 실패했습니다."
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3615,8 +3599,6 @@ msgstr "오래된 잠금 파일 '%s' 의 삭제 실패"
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "'%s' 레지스트 값을 '%s'로 변경 실패"
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3932,7 +3914,6 @@ msgstr "GIF: 이미지 포맷 오류"
 msgid "GIF: not enough memory."
 msgstr "GIF: 메모리가 부족합니다"
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4179,13 +4160,11 @@ msgstr "IFF: 알 수 없는 오류가 발생!!!"
 msgid "ISO-2022-JP"
 msgstr "일본어 (ISO-2022-JP)"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4193,7 +4172,6 @@ msgstr ""
 "이 버그에 대한 추가적인 정보가 있다면\n"
 "여기에 입력하시면 보고서에 포함됩니다.:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4243,7 +4221,6 @@ msgstr "%ld 타입은 이미지 파일이 아닙니다."
 msgid "Image is not of type %s."
 msgstr "%s 타입은 이미지 파일이 아닙니다."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4820,7 +4797,6 @@ msgstr "로마 숫자를 소문자로 변경"
 msgid "MDI child"
 msgstr "MDI 자식"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5213,8 +5189,6 @@ msgstr "HTML 기본 브라우저가 없습니다."
 msgid "No entries found."
 msgstr "항목이 없습니다."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5225,8 +5199,6 @@ msgstr ""
 "다른 인코딩 '%s' 를 사용할 수 있습니다.\n"
 "이 인코딩을 사용하시겠습니까 (그렇지 않으면 또 다른 하나를 선택하셔야합니다)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -6019,8 +5991,6 @@ msgstr "인쇄중..."
 msgid "Printout"
 msgstr "인쇄"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr "디버그 보고서 생성 작업이 실패습니다(\"%s\" 디렉토리). "
@@ -6126,8 +6096,6 @@ msgstr "'%s' 레지스터 키가 이미 존재합니다."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "레지스트 키 '%s' 가 없어, 이름을 변경할 수 없습니다."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6356,8 +6324,6 @@ msgstr ""
 msgid "Search"
 msgstr "찾기"
 
-#: ../src/html/helpwnd.cpp:537
-#, fuzzy
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6901,8 +6867,6 @@ msgstr "글머리 문자"
 msgid "The character code."
 msgstr "문자 코드."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6922,8 +6886,6 @@ msgstr "%d 포맷이 클립보드에 없습니다."
 msgid "The default style for the next paragraph."
 msgstr "다음 단락의 기본 모양새"
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6931,8 +6893,6 @@ msgstr ""
 "디렉토리 '%s' 가 없습니다\n"
 "디렉토리를 생성하시겠습니까?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6940,8 +6900,6 @@ msgid ""
 "Would you like to proceed with printing it nevertheless?"
 msgstr ""
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7108,7 +7066,6 @@ msgstr "이전의 중요한 메세지를 보여줍니다"
 msgid "The range to show."
 msgstr "범위 보기"
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7246,8 +7203,6 @@ msgstr "'%s' 옵션에 대한 값을 지정해야합니다."
 msgid "The value of the corner radius."
 msgstr ""
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7261,13 +7216,11 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "정렬 방식을 지정할 수 없습니다."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "페이지를 설정하는 동안 문제가 발생했습니다. 기본프린터를 설정해 주세요."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7282,13 +7235,11 @@ msgstr "PCX: PCX 파일이 아닙니다."
 msgid "This platform does not support background transparency."
 msgstr ""
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
 msgstr ""
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7298,7 +7249,6 @@ msgstr "쓰레드 모듈 초기화 실패:TLS 초기화 실패 "
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "쓰레드 모듈 초기화 실패: 쓰레드 키 생성 실패"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7402,8 +7352,6 @@ msgstr ""
 msgid "Type must have enum - long conversion"
 msgstr "받드시 ConvertToLong 함수를 가져야 함니다."
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8200,7 +8148,6 @@ msgstr "화면에 맞추기"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "프로그램이 경쟁 상태에 빠졋습니다."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8243,7 +8190,6 @@ msgstr "포크 트랜잭션에 대한 동기화 요청이 제한 시간을 초�
 msgid "a request to end an advise transaction has timed out."
 msgstr "어브바이스 트랜잭션에 대한 종료 요청이 제한 시간을 초과했습니다."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8261,7 +8207,6 @@ msgstr "트랜잭션에 실패했습니다."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8281,7 +8226,6 @@ msgstr "내부 호출을 통한 PostMessage 함수 호출이 실패했습니다.
 msgid "an internal error has occurred in the DDEML."
 msgstr "DDEML: 시스템 오류 발생"
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -9099,11 +9043,6 @@ msgstr "~"
 #~ msgid "Bitmap renderer cannot render value; value type: "
 #~ msgstr "비트맵 Renderer가 데이타 타입 및 데이타를 처리할 수 없습니다."
 
-#, fuzzy
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "새로운 Column ID를 만들수 없습니다. 아마도 Column의 개수가 최대치에 도달한"
 #~ "것 같습니다."
 
 #~ msgid "Column could not be added."
@@ -9177,18 +9116,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "데이타 Renderer가 데이타 타입 및 데이타를 처리할 수 없습니다."
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "레지스터 값 %s 을 \"%s\" 로 변경하시겠습니까?\n"
-#~ "현재 값 \n"
-#~ "%s, \n"
-#~ "새 값 \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9223,9 +9150,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "지정된 Column 위치에 데이타가 없습니다."
 
-#, fuzzy
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
 #~ msgstr "사용자 정의 Column 에 지정된 Randerer  잘못되었습니다."
 
 #, fuzzy
@@ -9239,13 +9163,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "OpenGL 함수 \"%s\" 실패: %s (오류 %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "최신 comctl32.dll 설치하십시오.\n"
-#~ "(버전 4.70 이상이 필요합니다. 현재 설치버전: %d.%02d)\n"
 #~ "프로그램이 정상적으로 동작하지 않습니다."
 
 #, fuzzy
@@ -9273,11 +9190,6 @@ msgstr "~"
 #~ msgid "There is no column or renderer for the specified column index."
 #~ msgstr "색인에서 지정한 Randerer 혹은 Column이 없습니다."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "현재 시스템은 데이타 컨트롤을 지원 하지 않습니다, comctl32.dll 업데이트를 "
 #~ "확인하세요."
 
 #, fuzzy
@@ -9387,9 +9299,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "'%s' 명령 실행 실패 (오류: %ul)"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
 #~ msgstr "'%s' 파일이 이미 있습니다.  이 파일을 바꾸시겠습니까?"
 
 #~ msgid "MENU"
@@ -9623,11 +9532,6 @@ msgstr "~"
 #~ msgid "Goto Page"
 #~ msgstr "페이지 이동"
 
-#~ msgid ""
-#~ "HTML pagination algorithm generated more than the allowed maximum number "
-#~ "of pages and it can't continue any longer!"
-#~ msgstr ""
-#~ "HTML 페이지 매김 알고리즘에서 허용되는 최대 페이지를 초과하여 더 이상 계속"
 #~ "할 수 없습니다. "
 
 #~ msgid "Help : %s"
@@ -9693,8 +9597,6 @@ msgstr "~"
 #~ msgid "Status: "
 #~ msgstr "상태:"
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
 #~ msgstr "준비된 출력 스트림이 없습니다."
 
 #~ msgid "Subclass '%s' not found for resource '%s', not subclassing!"
@@ -9706,11 +9608,6 @@ msgstr "~"
 #~ msgid "TIFF library warning."
 #~ msgstr "TIFF library 경고"
 
-#~ msgid ""
-#~ "The file '%s' couldn't be opened.\n"
-#~ "It has been removed from the most recently used files list."
-#~ msgstr ""
-#~ "파일 '%s' 을 열 수 없습니다.\n"
 #~ "최근 사용 파일 목록 에서 제거된거 같습니다."
 
 #~ msgid "The path '%s' contains too many \"..\"!"
@@ -9734,8 +9631,6 @@ msgstr "~"
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "XRC 리소스: '%s' 에서 비트맵을 생성할 수 없습니다.."
 
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
 #~ msgstr "XRC 리소스: 색상 지정 '%s' 이 잘못되었습니다(속성:'%s')."
 
 #~ msgid "[EMPTY]"
@@ -9770,3 +9665,6 @@ msgstr "~"
 
 #~ msgid "|<<"
 #~ msgstr "처음"
+
+msgid "Project Ownership"
+msgstr ""

@@ -1,10 +1,7 @@
 /*================================================================*/
 /*
- * Author:  Pavel Surynek, 2023 - 2025
- * Company: Prusa Research
- *
  * File:    seq_sequential.hpp
- *
+
  * SMT models for sequential printing.
  */
 /*================================================================*/

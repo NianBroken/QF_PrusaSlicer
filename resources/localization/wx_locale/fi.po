@@ -1,28 +1,14 @@
-# wxWidgets Finnish translation.
-# Jani Kinnunen <jani.kinnunen@wippies.fi>, 2012.
-# Elias Julkunen <eliasjulkunen@gmail.com>, 2008
-# Jaakko Salli <jmsalli79@hotmail.com>, 2005.
-# Lauri Nurmi <lanurmi@iki.fi>, 2004.
-# Kaj G Backas <kgb@compart.fi>, 2000.
-#
-# HUOM! Jos jatkat suomennosta, ÃLÃ kÃ€ytÃ€ fuzzy-merkittyjÃ€ kohtia
-#       lukematta niitÃ€ lÃ€pi hyvin tarkasti! NiissÃ€ voi olla mitÃ€ vain.
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2012-08-07 13:31+0200\n"
-"Last-Translator: Jani Kinnunen <jani.kinnunen@wippies.fi>\n"
-"Language-Team: Finnish <translation-team-fi@lists.sourceforge.net>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2330,8 +2316,6 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2344,7 +2328,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Värin valintaikkuna epäonnistui virheellä %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2770,7 +2753,6 @@ msgstr "Kehittänyt:"
 msgid "Developers"
 msgstr "Kehittäjät"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2814,7 +2796,6 @@ msgid "Discard changes and reload the last saved version?"
 msgstr ""
 "Hylätäänkö muutokset ja ladataanko uudelleen viimeisin tallennettu versio?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -3033,8 +3014,6 @@ msgstr "Löydetyt kohdat"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "DL Kirjekuori, 110 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, fuzzy, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3139,8 +3118,6 @@ msgstr "Executive, 7 1/4 x 10 1/2” "
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, fuzzy, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr "Viety rekisteriavain: tiedosto ”%s” on jo olemassa eikä sitä korvata."
@@ -3288,8 +3265,6 @@ msgstr "Osoittimen luonti epäonnistui."
 msgid "Failed to create directory \"%s\""
 msgstr "Hakemiston ”%s” luonti epäonnistui."
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3415,7 +3390,6 @@ msgstr "Lukkotiedostoa ”%s” ei voitu tutkia"
 msgid "Failed to install signal handler"
 msgstr "Tiedostokahvan sulkeminen epäonnistui"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3619,8 +3593,6 @@ msgstr "Vanhan lukitustiedoston '%s' poisto epäonnistui."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Rekisteriavaimen ”%s” nimeäminen ”%s”:ksi ei onnistu."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3937,7 +3909,6 @@ msgstr "GIF: virhe GIF-kuvamuodossa."
 msgid "GIF: not enough memory."
 msgstr "GIF: ei riittävästi muistia."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4189,19 +4160,16 @@ msgstr "IFF: tuntematon virhe!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4248,7 +4216,6 @@ msgstr "Kuvatiedoston tyyppi ei ole %ld."
 msgid "Image is not of type %s."
 msgstr "Kuvatiedoston tyyppi ei ole %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4835,7 +4802,6 @@ msgstr "Pienoisaakkos romaaniset numeraalit"
 msgid "MDI child"
 msgstr "MDI lapsi"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5229,8 +5195,6 @@ msgstr "Oletusohjelmaa HTML-tiedostojen hallintaan ei ole asetettu."
 msgid "No entries found."
 msgstr "Kohtia ei löytynyt."
 
-#: ../src/common/fontmap.cpp:421
-#, fuzzy, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5241,8 +5205,6 @@ msgstr ""
 "koodaus ”%s” on saatavilla.\n"
 "Haluatko käyttää tätä koodausta (muutoin joudut valitsemaan toisen)?"
 
-#: ../src/common/fontmap.cpp:426
-#, fuzzy, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -6036,8 +5998,6 @@ msgstr "Tulostetaan..."
 msgid "Printout"
 msgstr "Tulosta"
 
-#: ../src/common/debugrpt.cpp:560
-#, fuzzy, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6147,8 +6107,6 @@ msgstr "Rekisteriavain ”%s” on jo olemassa."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Rekisteriavain ”%s” ei ole olemassa, sitä ei voi uudelleennimetä."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6377,8 +6335,6 @@ msgstr ""
 msgid "Search"
 msgstr "Etsi"
 
-#: ../src/html/helpwnd.cpp:537
-#, fuzzy
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6930,8 +6886,6 @@ msgstr ""
 msgid "The character code."
 msgstr "Merkkikoodi."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6951,8 +6905,6 @@ msgstr "Leikepöydän muotoa ”%d” ei ole olemassa."
 msgid "The default style for the next paragraph."
 msgstr "Oletustyyli seuraavalle kappaleelle."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6960,8 +6912,6 @@ msgstr ""
 "Hakemisto ”%s” ei ole olemassa.\n"
 "Luodaanko se nyt?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6969,8 +6919,6 @@ msgid ""
 "Would you like to proceed with printing it nevertheless?"
 msgstr ""
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7137,7 +7085,6 @@ msgstr ""
 msgid "The range to show."
 msgstr "Näytettävä alue."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7272,8 +7219,6 @@ msgstr "Valinnan ”%s” arvo täyty olla määritelty."
 msgid "The value of the corner radius."
 msgstr ""
 
-#: ../src/msw/dialup.cpp:433
-#, fuzzy, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7287,13 +7232,11 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Ota käyttöön pysty-offset."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Sivun asetusten kanssa oli ongelma: voit joutua asettamaan oletustulostimen."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7308,13 +7251,11 @@ msgstr "PCX: tämä ei ole PCX tiedosto."
 msgid "This platform does not support background transparency."
 msgstr ""
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
 msgstr ""
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7325,7 +7266,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Säiemoduulin käynnistys epäonnistui: säieavainta ei voi luoda"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7434,8 +7374,6 @@ msgstr ""
 msgid "Type must have enum - long conversion"
 msgstr ""
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8230,7 +8168,6 @@ msgstr "&Sovita"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "DDEML-sovellus on luonut pitkän kilpailutilanteen."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8274,7 +8211,6 @@ msgstr "synkronisen datakirjoitustapahtuman pyynnön sallittu aika ylittyi."
 msgid "a request to end an advise transaction has timed out."
 msgstr "ohjeistustapahtuman lopettamisen pyynnön sallittu aika ylittyi."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8292,8 +8228,6 @@ msgstr "tapahtuma epäonnistui."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
-#, fuzzy
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8312,7 +8246,6 @@ msgstr "sisäinen kutsu ”PostMessage”-funktion epäonnistui. "
 msgid "an internal error has occurred in the DDEML."
 msgstr "sisäinen virhe tapahtui DDEML:ssä."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -9134,10 +9067,6 @@ msgstr "~"
 #~ msgid "Bitmap renderer cannot render value; value type: "
 #~ msgstr "Värikartan piirtäjä ei voi piirtää arvoa; arvon tyyppi:"
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "Uutta saraketunnusta ei voi luoda. Mahdollisesti sarakkeiden "
 #~ "enimmäismäärä saavutettu."
 
 #~ msgid "Column could not be added."
@@ -9213,20 +9142,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "Päivämäärän hahmontaja ei voi hahmontaa arvoa; arvon tyyppi: "
 
-#, fuzzy
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Haluatko korvata komennon jota käytetään %s-tiedostoille joilla on pääte "
-#~ "”%s” ?\n"
-#~ "Nykyinen arvo on \n"
-#~ "%s, \n"
-#~ "Uusi arvo on \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9266,13 +9181,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "OpenGL-toiminto ”%s” epäonnistui: %s (virhe %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Ole hyvä ja asenna uudempi versio tiedostosta comctl32.dll\n"
-#~ "(version 4.70 vaaditaan mutta sinulla on %d.%02d)\n"
 #~ "tai tämä ohjelma ei toimi kunnolla."
 
 #~ msgid "Rendering failed."
@@ -9281,12 +9189,6 @@ msgstr "~"
 #~ msgid "Show hidden directories"
 #~ msgstr "Näytä piilohakemistot"
 
-#, fuzzy
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Tämä järjestelmä ei tue date picker kontrollia, ole hyvä ja päivitä "
 #~ "comctl32.dll"
 
 #~ msgid "Too many colours in PNG, the image may be slightly blurred."
@@ -9446,11 +9348,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Komennon ”%s” ajo epäonnistui virheellä: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "Tiedosto ”%s” on jo olemassa.\n"
 #~ "Korvataanko se?"
 
 #~ msgid "HELP"
@@ -9827,11 +9724,6 @@ msgstr "~"
 #~ msgid "TIFF library warning."
 #~ msgstr "TIFF-kirjastovaroitus."
 
-#~ msgid ""
-#~ "The file '%s' couldn't be opened.\n"
-#~ "It has been removed from the most recently used files list."
-#~ msgstr ""
-#~ "Tiedostoa ”%s” ei voitu avata.\n"
 #~ "Se on myös poistettu MRU-tiedostojen luettelosta"
 
 #~ msgid "The path '%s' contains too many ”..”!"
@@ -9859,9 +9751,6 @@ msgstr "~"
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "XRC resurssi: Ei voida luoda kuvaa ”%s”."
 
-#, fuzzy
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
 #~ msgstr "XRC resurssi: Väärä värimääritelmä ”%s” ominaisuudelle ”%s”."
 
 #~ msgid "[EMPTY]"
@@ -9881,3 +9770,6 @@ msgstr "~"
 
 #~ msgid "|<<"
 #~ msgstr "|<<"
+
+msgid "Project Ownership"
+msgstr ""

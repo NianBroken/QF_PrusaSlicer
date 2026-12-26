@@ -28,64 +28,18 @@ This file documents the avrdude program.
 
 For avrdude version @value{VERSION}, @value{UPDATED}.
 
-Copyright @copyright{} 2003, 2005 Brian Dean
-
-Copyright @copyright{} 2006 - 2016 J@"org Wunsch
-
-Permission is granted to make and distribute verbatim copies of
-this manual provided the copyright notice and this permission notice
-are preserved on all copies.
-
-@ignore
-Permission is granted to process this file through TeX and print the
-results, provided the printed document carries copying permission
-notice identical to this one except for the removal of this paragraph
-(this paragraph not being relevant to the printed manual).
-
-@end ignore
-Permission is granted to copy and distribute modified versions of this
-manual under the conditions for verbatim copying, provided that the entire
-resulting derived work is distributed under the terms of a permission
-notice identical to this one.
-
-Permission is granted to copy and distribute translations of this manual
-into another language, under the above conditions for modified versions,
-except that this permission notice may be stated in a translation approved
-by the Free Software Foundation.
-
-Alternatively, this documentation may be copied and distributed under
-the terms of the GNU Free Documentation License (FDL), version 1.3.
 @end ifinfo
 
 @titlepage
 @title AVRDUDE
 @subtitle A program for download/uploading AVR microcontroller flash and eeprom.
 @subtitle For AVRDUDE, Version @value{VERSION}, @value{UPDATED}.
-@author by Brian S. Dean
 
 @page
 Send comments on AVRDUDE to @w{@email{avrdude-dev@@nongnu.org}}.
 
 Use @uref{http://savannah.nongnu.org/bugs/?group=avrdude} to report bugs.
 
-Copyright @copyright{} 2003,2005 Brian S. Dean
-
-Copyright @copyright{} 2006 - 2013 J@"org Wunsch
-@sp 2
-
-Permission is granted to make and distribute verbatim copies of
-this manual provided the copyright notice and this permission notice
-are preserved on all copies.
-
-Permission is granted to copy and distribute modified versions of this
-manual under the conditions for verbatim copying, provided that the entire
-resulting derived work is distributed under the terms of a permission
-notice identical to this one.
-
-Permission is granted to copy and distribute translations of this manual
-into another language, under the above conditions for modified versions,
-except that this permission notice may be stated in a translation approved
-by the Free Software Foundation.
 @end titlepage
 
 @contents
@@ -106,9 +60,6 @@ Send comments on AVRDUDE to @w{@email{avrdude-dev@@nongnu.org}}.
 
 Use @uref{http://savannah.nongnu.org/bugs/?group=avrdude} to report bugs.
 
-Copyright @copyright{} 2003,2005 Brian S. Dean
-
-Copyright @copyright{} 2006 J@"org Wunsch
 @end ifinfo
 
 @menu
@@ -265,28 +216,9 @@ See below for some hints about FLIP version 1 protocol behaviour.
 @c Node
 @c
 @node History,  , Introduction, Introduction
-@section History and Credits
+@section Platform Support
 
-AVRDUDE was written by Brian S. Dean under the name of AVRPROG to run on
-the FreeBSD Operating System.  Brian renamed the software to be called
-AVRDUDE when interest grew in a Windows port of the software so that the
-name did not conflict with AVRPROG.EXE which is the name of Atmel's
-Windows programming software.
-
-The AVRDUDE source now resides in the public CVS repository on
-savannah.gnu.org (@url{http://savannah.gnu.org/projects/avrdude/}),
-where it continues to be enhanced and ported to other systems.  In
-addition to FreeBSD, AVRDUDE now runs on Linux and Windows.  The
-developers behind the porting effort primarily were Ted Roth, Eric
-Weddington, and Joerg Wunsch.
-
-And in the spirit of many open source projects, this manual also draws
-on the work of others.  The initial revision was composed of parts of
-the original Unix manual page written by Joerg Wunsch, the original web
-site documentation by Brian Dean, and from the comments describing the
-fields in the AVRDUDE configuration file by Brian Dean.  The texi
-formatting was modeled after that of the Simulavr documentation by Ted
-Roth.
+AVRDUDE runs on FreeBSD, Linux, and Windows.
 
 
 @c

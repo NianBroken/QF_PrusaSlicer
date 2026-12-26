@@ -1,7 +1,3 @@
-///|/ Copyright (c) Prusa Research 2020 - 2021 Vojtěch Bubník @bubnikv
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #ifndef slic3r_VoronoiVisualUtils_hpp_
 #define slic3r_VoronoiVisualUtils_hpp_
 
@@ -19,8 +15,6 @@ namespace boost { namespace polygon {
 // The following code for the visualization of the boost Voronoi diagram is based on:
 //
 // Boost.Polygon library voronoi_graphic_utils.hpp header file
-//          Copyright Andrii Sydorchuk 2010-2012.
-// Distributed under the Boost Software License, Version 1.0.
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          http://www.boost.org/LICENSE_1_0.txt)
 template <typename CT>
@@ -196,8 +190,6 @@ namespace Slic3r
 // The following code for the visualization of the boost Voronoi diagram is based on:
 //
 // Boost.Polygon library voronoi_visualizer.cpp file
-//          Copyright Andrii Sydorchuk 2010-2012.
-// Distributed under the Boost Software License, Version 1.0.
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          http://www.boost.org/LICENSE_1_0.txt)
 namespace Voronoi { namespace Internal {

@@ -1,9 +1,3 @@
-///|/ Copyright (c) Prusa Research 2018 - 2023 Oleksandra Iushchenko @YuSanka, Enrico Turri @enricoturri1966, Lukáš Matěna @lukasmatena, Lukáš Hejl @hejllukas, Tomáš Mészáros @tamasmeszaros, Vojtěch Bubník @bubnikv, Pavel Mikuš @Godrak, David Kocík @kocikdav, Filip Sykala @Jony01, Vojtěch Král @vojtechkral
-///|/ Copyright (c) 2021 Mathias Rasmussen
-///|/ Copyright (c) 2020 rongith
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include "libslic3r/libslic3r.h"
 #include "libslic3r/PresetBundle.hpp"
 #include "libslic3r/TextConfiguration.hpp"
@@ -1584,7 +1578,7 @@ void ObjectList::load_from_files(const wxArrayString& input_files, ModelObject& 
 {
     wxWindow* parent = wxGetApp().tab_panel()->GetPage(0);
 
-    wxProgressDialog dlg(_L("Loading") + dots, "", 100, wxGetApp().mainframe, wxPD_AUTO_HIDE);
+    wxProgressDialog dlg(_L("Loading") + dots, SLIC3R_OWNERSHIP_WNOTICE, 100, wxGetApp().mainframe, wxPD_AUTO_HIDE);
     wxBusyCursor busy;
 
     const int obj_idx = get_selected_obj_idx();
@@ -1615,7 +1609,7 @@ void ObjectList::load_from_files(const wxArrayString& input_files, ModelObject& 
         const std::string input_file = input_files.Item(i).ToUTF8().data();
 
         dlg.Update(static_cast<int>(100.0f * static_cast<float>(i) / static_cast<float>(input_files.size())),
-            _L("Loading file") + ": " + from_path(boost::filesystem::path(input_file).filename()));
+            with_project_ownership(_L("Loading file") + ": " + from_path(boost::filesystem::path(input_file).filename())));
         dlg.Fit();
 
         Model model;

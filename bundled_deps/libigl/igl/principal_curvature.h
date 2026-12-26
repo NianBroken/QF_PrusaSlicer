@@ -1,10 +1,5 @@
-// This file is part of libigl, a simple c++ geometry processing library.
 //
-// Copyright (C) 2013 Daniele Panozzo <daniele.panozzo@gmail.com>
 //
-// This Source Code Form is subject to the terms of the Mozilla Public License
-// v. 2.0. If a copy of the MPL was not distributed with this file, You can
-// obtain one at http://mozilla.org/MPL/2.0/.
 #ifndef IGL_PRINCIPAL_CURVATURE_H
 #define IGL_PRINCIPAL_CURVATURE_H
 
@@ -37,7 +32,6 @@ namespace igl
   //
   // See also: average_onto_faces, average_onto_vertices
   //
-  // This function has been developed by: Nikolas De Giorgis, Luigi Rocca and Enrico Puppo.
   // The algorithm is based on:
   // Efficient Multi-scale Curvature and Crease Estimation
   // Daniele Panozzo, Enrico Puppo, Luigi Rocca

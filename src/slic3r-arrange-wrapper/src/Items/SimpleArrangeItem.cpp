@@ -1,7 +1,3 @@
-///|/ Copyright (c) Prusa Research 2023 Tomáš Mészáros @tamasmeszaros
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include <arrange-wrapper/Items/SimpleArrangeItem.hpp>
 #include "ArrangeImpl.hpp" // IWYU pragma: keep
 #include "Tasks/ArrangeTaskImpl.hpp" // IWYU pragma: keep

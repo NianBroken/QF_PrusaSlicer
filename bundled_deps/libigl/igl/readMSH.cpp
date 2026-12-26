@@ -1,11 +1,6 @@
 
-// This file is part of libigl, a simple c++ geometry processing library.
 // 
-// Copyright (C) 2018 Alec Jacobson <alecjacobson@gmail.com>
 // 
-// This Source Code Form is subject to the terms of the Mozilla Public License 
-// v. 2.0. If a copy of the MPL was not distributed with this file, You can 
-// obtain one at http://mozilla.org/MPL/2.0/.
 //
 #include "readMSH.h"
 #include <iostream>
@@ -23,7 +18,6 @@ IGL_INLINE bool igl::readMSH(
   Eigen::PlainObjectBase<DerivedT> & T)
 {
   // https://github.com/Yixin-Hu/TetWild/blob/master/pymesh/MshSaver.cpp
-  // Original copyright: /* This file is part of PyMesh. Copyright (c) 2015 by Qingnan Zhou */
   typedef typename DerivedV::Scalar Float;
   typedef Eigen::Matrix<Float,Eigen::Dynamic,1> VectorF;
   typedef Eigen::Matrix<int,Eigen::Dynamic,1> VectorI;

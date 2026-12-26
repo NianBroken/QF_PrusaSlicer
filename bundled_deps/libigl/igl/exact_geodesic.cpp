@@ -1,14 +1,8 @@
-// This file is part of libigl, a simple c++ geometry processing library.
 //
-// Copyright (C) 2018 Zhongshi Jiang <jiangzs@nyu.edu>
 //
-// This Source Code Form is subject to the terms of the Mozilla Public License
-// v. 2.0. If a copy of the MPL was not distributed with this file, You can
-// obtain one at http://mozilla.org/MPL/2.0/.
 
 #include "exact_geodesic.h"
 
-//Copyright (C) 2008 Danil Kirsanov, MIT License
 //Code from https://code.google.com/archive/p/geodesic/
 // Compiled into a single file by Zhongshi Jiang
 

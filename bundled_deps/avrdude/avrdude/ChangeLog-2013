@@ -1,17 +1,17 @@
-2013-12-15  Nils Springob <nils@nicai-systems.de>
+2013-12-15
 
 	* pgm.c/pgm.h: fixed syntax error in const pointer to const
 
-2013-12-05  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-12-05
 
 	* configure.ac: bump version to 6.1-svn-20131205
 
-2013-12-05  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-12-05
 
 	bug #40817: Elf file support (possibly) not working on 6.0.1 windows build
 	* fileio.c (fileio): open file in binary mode also for FMT_ELF
 
-2013-12-04  Rene Liebscher <R.Liebscher@gmx.de>
+2013-12-04
 
 	Rework of bitbanging functions setpin, getpin, highpulsepin to make simplier use
 	of new pindefs data in pgm structure
@@ -19,49 +19,48 @@
 	  interface of setpin, getpin, highpulsepin to take pin function as parameter 
 	  (not the real number, which can be found by pgm->pinno[function])
 
-2013-11-30  Rene Liebscher <R.Liebscher@gmx.de>
+2013-11-30
 
 	bug #40748 linuxgpio doesn't work on Raspberry PI rev. 2.
 	* linuxgpio.c: fixed check for unused pins to ignore the inverse flag 
 	* pindefs.c: fixed fill_old_pinlist to not create an empty mask with inverse flag set
 
-2013-10-18  Nils Springob <nils@nicai-systems.de>
+2013-10-18
 
 	* avrdude.conf.in (atmega1284): ATmega1284 variant added (same as ATmega1284p but with different signature)
 
-2013-09-25  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-09-25
 
 	First part of patch #7720:
 	* avrdude.conf.in: Add UM232H and C232H programmers
 
-2013-09-22  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-22
 
-	Submitted by Daniel Rozsnyo:
 	bug #40085: Typo fix in fuses report (for 6.1-svn-20130917)
 	* main.c: Fix a typo.
 
-2013-09-19  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-09-19
 
 	task #12798: Please cleanup #ifdef notyet entries in avrftdi.c
 	* avrftdi.c: ditto.
 	avrftdi.c: Remove DRYRUN-option.
 
-2013-09-17  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-17
 
 	bug #40055: AVRDUDE segfaults when writing eeprom
 	* main.c: Always clear the UF_AUTO_ERASE flag if either a
 	non-Xmega device was found, or the programmer does not offer a
 	page_erase method.
 
-2013-09-17  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-17
 
 	* configure.ac (AC_INIT): Bump version to post-6.0.
 
-2013-09-17  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-17
 
 	* configure.ac (AC_INIT): Bump version to 6.0.
 
-2013-09-17  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-17
 
 	* jtag3.c (jtag3_initialize): Fix a buffer overflow by limiting
 	the flash page cache size to at most "readsize".  For Xmegas with
@@ -72,40 +71,37 @@
 	various flash regions, so reading the apptable or boot regions
 	yields the correct data.
 
-2013-09-16  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-16
 
-	Submitted by Joakim Lubeck:
 	bug #40040: Support for ATtiny20 and ATtiny40
 	* avrdude.conf.in: Restructure the reduced-core tiny devices
 	to use a common entry .reduced_core_tiny; add ATtiny20 and
 	ATtiny40
 
-2013-09-15  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-15
 
-	Submitted by Joakim Lubeck:
 	bug #40033: Support for the XMegaE5 family
 	* avrdude.conf.in (ATxmega8E5, ATxmega16E5, ATxmega32E5): New
 	entries.
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
 	* stk500v2.c (stk500v2_set_sck_period): Revamp this to match the
 	description/pseudo-code in appnote AVR068.
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
-	Submitted by Stephen Roe:
 	patch #7710: usb_libusb: Check VID/PID before opening device
 	* usb_libusb.c (usbdev_open): Swap the sequence of verifying the
 	VID:PID, and opening the device.
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
 	patch #8176: butterfly.c (AVR109 protocol implementation) clean-up and bug-fixing
 	* butterfly.c (butterfly_page_erase): Add dummy function to avoid
 	segfault when writing to EEPROM.
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
 	bug #35474 Feature request: print fuse values in safemode output
 	* config_gram.y: New configuration token "default_safemode".
@@ -117,27 +113,24 @@
 	* avrdude.1: Document all this.
 	* doc/avrdude.texi: (Dito.)
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
-	Submitted by HubertB:
 	patch #7657 Add ATmega406 support for avrdude using DRAGON + JTAG
 	* avrdude.conf.in (ATmega406): New entry.
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
-	Submitted by Marc de Hoop:
 	patch #7606 ATtiny43u support
 	* avrdude.conf.in (ATtiny43U): New entry.
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
 	patch #5708 avrdude should make 10 synchronization attempts instead of just one
 	* stk500.c (stk500_getsync): Loop 10 times trying to get in
 	sync with the programmer.
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
-	Contributed by Ricardo Martins:
 	bug #36384 ATxmega32A4 usersig size
 	* avrdude.conf.in: Revamp all the ATxmega* entries.  Add new
 	entries for ATxmega128A1U, ATxmega128A3U, ATxmega128A4U,
@@ -148,7 +141,7 @@
 	ATxmega384D3, ATxmega64A1U, ATxmega64A3U, ATxmega64A4U,
 	ATxmega64B1, ATxmega64B3, ATxmega64C3, ATxmega64D3
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
 	bug #35456 The progress bar for STK500V2 programmer is "wrong".
 	* avr.c (avr_read, avr_write): Change the progress reporting for
@@ -156,43 +149,42 @@
 	ought to give a realistic estimation about the time still to be
 	spent.
 
-2013-09-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-13
 
 	bug #34277: avrdude reads wrong byte order if using avr911 (aka butterfly)
 	* butterfly.c (butterfly_read_byte_flash): Swap bytes received.
 
-2013-09-12  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-12
 
 	bug #37768 Poll usbtiny 100 times at init time to handle low-clock devices
 	* doc/avrdude.texi: Add a FAQ entry about how to connect to a
 	target where the firmware has reduced the internal clock speed.
 
-2013-09-11  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-11
 
 	bug #28344 chip_erase_delay too short for ATmega324P, 644, 644P, and 1284P
 	* avrdude.conf: Bump the chip_erase_delay for all ATmega*4 devices
 	to 55 ms.  While the datasheet still claims 9 ms, all the XML files
 	tell either 45 or 55 ms, depending on STK600 or not.
 
-2013-09-11  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-11
 
 	* fileio.c (fileio): Don't exit(1) if something goes wrong; return
 	-1 instead.  Don't refer to obsolete option -f to specify the file
 	format.
 
-2013-09-10  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-10
 
-	Submitted by Matthias Trute:
 	bug #36901 flashing Atmega32U4 EEPROM produces garbage on chip
 	* avrdude.conf.in (ATmega32U4): Fix EEPROM pagesize to 4, the
 	datasheet is wrong here.
 
-2013-09-09  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-09
 
 	* configure.ac: check for ar and ranlib in the target tool
 	namespace, rather than on the host.
 
-2013-09-08  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-08
 
 	Fix byte-wise EEPROM and flash writes on Xmega
 	* jtagmkII_private.h (MTYPE_EEPROM_XMEGA): New memory type.
@@ -200,18 +192,18 @@
 	memory type MTYPE_EEPROM_XMEGA; for flash writes, always
 	write 2 bytes starting on an even address.
 
-2013-09-08  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-08
 
 	* term.c: Implement the "verbose" terminal mode command.
 	* avrdude.1: Document this.
 	* doc/avrdude.texi: (Dito.)
 
-2013-09-07  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-07
 
 	* jtag3.c (jtag3_write_byte): Do not attempt to start the paged
 	algorithm for EEPROM when being connected through debugWIRE.
 
-2013-09-06  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-06
 
 	Extend the single-byte algorithm to all devices, both flash and
 	EEPROM.  (Flash cells must have been erased before though.)
@@ -220,7 +212,7 @@
 	* jtag3.c (jtag3_write_byte): Use the paged algorithm for all
 	flash and EEPROM areas, not just Xmega.
 
-2013-09-05  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-05
 
 	Fix single-byte EEPROM updates on Xmega:
 	* jtag3_private.h (MTYPE_EEPROM_XMEGA): New define.
@@ -233,34 +225,31 @@
 	for Xmega devices, so single-byte EEPROM updates will
 	work.
 
-2013-09-04  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-04
 
-	Submitted by Matthias Neeracher:
 	bug #38732: Support for ATtiny1634
 	* avrdude.conf.in (ATtiny1634): New entry.
 
-2013-09-03  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-03
 
-	Submitted by Brane Ždralo:
 	patch #7769: Write flash fails for AVR910 programmers
 	* avr910.c (avr910_paged_write): Fix flash addresses in
 	'A' command.
 
-2013-09-03  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-03
 
-	Submitted by Fred (magister):
 	bug #38951: AVR109 use byte offset instead of word offset
 	patch #8045: AVR109 butterfly failing
 	* butterfly.c (butterfly_paged_load, butterfly_paged_write):
 	fix calculation of 'A' address when operating on flash memory.
 	It must be given in terms of 16-bit words rather than bytes.
 
-2013-09-03  Rene Liebscher <R.Liebscher@gmx.de>
+2013-09-03
 
 	* avrftdi.c, avrftdi_private.h: added tx buffer size, and use
 	smaller block sizes as larger sometimes hang
 
-2013-09-03  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-03
 
 	* avrdude.h: Remove the erase cycle counter (options -y / -Y).
 	* avr.c: (Dito.)
@@ -268,19 +257,19 @@
 	* avrdude.1: Undocument -y / -Y.
 	* doc/avrdude.texi: (Dito.)
 
-2013-09-03  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-03
 
 	bug #39691 Buffer overrun when reading EEPROM byte with JTAGICE3
 	* jtag3.c (jtag3_initialize): initialize the eeprom_pagesize
 	private attribute so the page cache will actually be usable
 
-2013-09-03  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-03
 
 	bug #38580 Current svn head, xmega and fuses, all fuses tied to fuse0
 	* jtag3.c (jtag3_read_byte, jtag3_write_byte): Correctly apply the
 	relevant part of mem->offset as the address to operate on.
 
-2013-09-03  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-03
 
 	* fileio.c: Fix "unused variable" warnings.
 	* avr.c: (Dito.)
@@ -290,20 +279,18 @@
 	* term.c: (Dito.)
 	* ser_posix.c: (Dito.)
 
-2013-09-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-02
 
-	Submitted by Travis Griggs:
 	bug #38307: Can't write usersig of an xmega256a3
 	* stk500v2.c (stk600_xprog_page_erase): allow erasing the usersig space.
 
-2013-09-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-02
 
-	Submitted by Robert Niemi:
 	bug #35800: Compilation error on certain systems if parport is disabled
 	* linux_ppdev.h: Conditionalize inclusion of <linux/parport.h> and
 	<linux/ppdev.h> on HAVE_PARPORT
 
-2013-09-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-02
 
 	bug #39794: warnings when building avrdude 6.0rc1 under CentOS 6.4
 	* pickit.c (usb_open_device): Use %p rather than %X to print "handle"
@@ -311,7 +298,7 @@
 	* jtag3.c (jtag3_initialize): Initialize "flashsize" to be sure it
 	proceeds with a valid value.
 
-2013-09-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-02
 
 	bug #39794: warnings when building avrdude 6.0rc1 under CentOS 6.4
 	* buspirate.c: Turn the "cmd" argument of the various methods into
@@ -332,25 +319,24 @@
 	* pgm.h: (Dito.)
 	* usbtiny.c: (Dito.)
 
-2013-09-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-02
 
 	bug #38023: avrdude doesn't return an error code when attempting
 	to upload an invalid Intel HEX file
 	* fileio.c (ihex2b): Turn the "No end of file record found" warning
 	into an error if no valid record was found at all.
 
-2013-09-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-02
 
-	Submitted by Claus-Justus Heine:
 	bug #38713: Compilation of the documentation breaks with texinfo-5
 	* doc/avrdude.texi: Turn @itemx into @item, add @headitem to STK600
 	Routing/Socket card table
 
-2013-09-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-02
 
 	* usbasp.c: Add trace output for -vvv to non-TPI functions, too.
 
-2013-09-01  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-01
 
 	* usbasp.c (usbasp_tpi_paged_load): Calculate correct
 	buffer address.
@@ -360,27 +346,27 @@
 	remove the code that attempted to handle partial page
 	writes, as all writes are now done with a full page.
 
-2013-09-01  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-09-01
 
 	* usbasp.c: Add more trace output, by now only for the TPI
 	functions.
 
-2013-08-31  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-08-31
 
 	* usbasp.c (usbasp_transmit): Add -vvvv trace output.
 
-2013-08-30  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-08-30
 
 	bug #39893: Verification failure with AVRISPmkII and Xmega
 	* stk500v2.c (stk600_xprog_page_erase): Fix argument that is
 	passed to stk600_xprog_memtype()
 
-2013-07-11  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-07-11
 
 	* fileio.c (elf2b): replace elf_getshstrndx() by
 	elf_getshdrstrndx() as the former one is deprecated
 
-2013-06-19  Rene Liebscher <R.Liebscher@gmx.de>
+2013-06-19
 
 	use bitbanging on ftdi mpsse when wrong pins are used
 	* avrftdi.c, avrftdi_private.h: added additional pin check 
@@ -388,9 +374,8 @@
 	* pindefs.[ch]: added a flag to enable/disable output
 	* ft245r.c: changes because of added flag above
 
-2013-05-17  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-05-17
 
-	Submitted by "Malte" and John McCorquodale:
 	patch #7876 JTAGICE mkII fails to connect to attiny if debugwire
 	is enabled AND target has a very slow clock
 	* jtagmkII.c (jtagmkII_getsync): When leaving debugWIRE mode
@@ -398,7 +383,7 @@
 	* stk500v2 (stk500v2_program_enable): Implemented similar logic
 	for the JTAGICE3.
 
-2013-05-16  Rene Liebscher <R.Liebscher@gmx.de>
+2013-05-16
 
 	* configure.ac: reactivate check for TYPE_232H, which does not
 	exist in libftdi < 0.20
@@ -406,13 +391,13 @@
 	232H if not available
 	* ft245r.c: changed include check for libftdi/libusb
 
-2013-05-08  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-05-08
 
 	* main.c (main): Add option -l logfile.
 	* avrdude.1: Document -l option.
 	* doc/avrdude.texi: (Dito.)
 
-2013-05-15  Rene Liebscher <R.Liebscher@gmx.de>
+2013-05-15
 
 	* configure.ac: if both found libftdi and libftdi1 use only libftdi1
 	* avrdude.conf.in: fixed buff pins of avrftdi programmers (low
@@ -422,11 +407,11 @@
 	* ft245r.c: accept libftdi1, code cleanup and make it more similar
 	to avrfdti (os they might be merged someday)
 
-2013-05-08  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-05-08
 
 	* configure.ac (AC_INIT): Bump version to 6.0rc1.
 
-2013-05-07  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-05-07
 
 	* avrftdi_private.h: Change size of pin_checklist to N_PINS (from N_PINS-1)
 	* avrftdi.c: Adapt code to new size of pin_checklist. Remove pins_check()
@@ -434,13 +419,13 @@
 	Add pgm->power[up|down] functions as well as fill pgm->enable|disable with
 	proper content as suggested by Rene Liebscher.
 
-2013-05-05  Rene Liebscher <R.Liebscher@gmx.de>
+2013-05-05
 
 	* pindefs.h: use unsigned int if stdint.h is not available and UINT_MAX is 0xffffffff
 	otherwise use unsinged long
 	* ft245r.c: added support for more pin functions led, vcc, buff
 
-2013-05-06  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-05-06
 
 	* avrftdi_tpi.c: instead of private set_pin() function pointer use the one
 	declared in struct PROGRAMMER.
@@ -451,11 +436,11 @@
 	* avrdude.conf.in: Change all avrftdi-based programmers' pin definitions to
 	0-based.
 
-2013-05-06  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-05-06
 
 	* pindefs.h: Include "ac_cfg.h" before testing for HAVE_* macros.
 
-2013-05-05  Rene Liebscher <R.Liebscher@gmx.de>
+2013-05-05
 
 	* main.c: revert to rev 1159 (doing pgm_display after pgm_open)
 	* avrpart.[ch]: moved avr_pin_name to pindefs.[ch]
@@ -466,7 +451,7 @@
           added a new generic check function for pins
 	* ft245r.c: used new generic pin check function
 
-2013-05-03  Rene Liebscher <R.Liebscher@gmx.de>
+2013-05-03
 
 	Create new pin definition data structures to support 0-based pin numbers,
 	and mixed inverse/non-inverse pin lists.
@@ -480,7 +465,7 @@
 	* pgm.[ch]: added new pin definitions field to programmer structure, 
           adapted pin display functions
 
-2013-05-03  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-05-03
 
 	* avrftdi_private.h: Remove update forward declaration from avrftdi_print to
 	avrftdi_log.
@@ -499,7 +484,7 @@
 	parameter.
 	* tpi.h: Adds SKEY array including CMD_SKEY in "correct" order.
 
-2013-05-02  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-05-02
 
 	* avrftdi_private.h: Add libusb-1.0 include to fix include order in windows.
 	* NEWS: Add notice avrftdi supporting TPI
@@ -507,13 +492,13 @@
 	* avrftdi_private.h, avrftdi.c: move logging #defines to from avrftdi.c to
 	avrftdi_private.h, so that they are available for avrftdi_tpi, too.
 
-2013-04-30  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-04-30
 
 	* tpi.h: Add definition for TPI Identification Code
 	* avrftdi_tpi.c: Add TPI-support for FTDI-based programmers
 	* avrftdi_private.h: Add common include file for FTDI-based programmers
 
-2013-04-28  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-04-28
 
 	* avrftdic: Rework of textual output. Messages are divided by severity and
 	printed accordingly to the verbosity,	as specified by the user. The provided
@@ -522,7 +507,7 @@
 	output was generated, and line number were also added.
 	Some log messages were updated and other code warnings removed.
 
-2013-04-27  Hannes Weisbach <hannes_weisbach@gmx.net>
+2013-04-27
 
 	* configure.ac: Add libftdi1 library check, remove TYPE_232H DECL check
 	* Makefile.am: Add @LIBFTDI1@ to avrdude_LDADD
@@ -536,56 +521,56 @@
 	cannot be issued due to the synchronous part of libftdi. This should fix
 	#38831 and #38659.
 
-2013-04-25  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-04-25
 
 	* configure.ac(AC_CONFIG_HEADERS): Replace the old AM_CONFIG_HEADER
 	by this; automake 1.13+ barfs.
 
-2013-03-12  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-03-12
 
 	* avrdude.conf.in (ATmega2564RFR2, ATmega1284RFR2, ATmega644RFR2):
 	New devices
 
-2013-01-30  Rene Liebscher <R.Liebscher@gmx.de>
+2013-01-30
 
 	patch #7724 Add TPI support for Bus Pirate using bitbang mode
 	* buspirate.[ch]: added support for BusPirate Bitbanging
 	* pgm_type.c: added entry for buspirate_bb
 	* avrdude.conf.in: added entry for buspirate_bb
 
-2013-01-30  Rene Liebscher <R.Liebscher@gmx.de>
+2013-01-30
 
 	patch #7936 Patch to support BusPirate AVR Extended Commands mode
 	* buspirate.c: added support for BusPirate AVR Extended Commands mode
 	* avrdude.1: added doc for nopagedread parameter
 	* doc/avrdude.texi: added doc for nopagedread parameter
 
-2013-01-30  Rene Liebscher <R.Liebscher@gmx.de>
+2013-01-30
 
 	patch #7723 Bus Pirate “raw-wire” mode which can run down to 5 kHz
 	* buspirate.c: added raw wire mode
 	* avrdude.1: added doc for rawfreq parameter
 	* doc/avrdude.texi: added doc for rawfreq parameter
 
-2013-01-30  Rene Liebscher <R.Liebscher@gmx.de>
+2013-01-30
 
 	bug #37977 Support for Openmoko Debug Board
 	* avrdude.conf.in: added openmoko entry
 
-2013-01-29  Rene Liebscher <R.Liebscher@gmx.de>
+2013-01-29
 
 	patch #7932 Read USBtiny VID and PID from avrdude.conf if provided.
 	* avrdude.conf.in: added usbpid, usbvid to usbtiny
 	* usbtiny.[ch]: use usbpid, usbpid if provided in config file
 
-2013-01-26  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-01-26
 
 	bug #38172: avrftdi: Incorrect information in avrdude.conf
 	* avrdude.conf.in (avrftdi): fix comments about ACBUS vs. ADBUS;
 	add a comment that the MPSSE signals are fixed by the FTDI
 	hardware and cannot be changed
 
-2013-01-09  Rene Liebscher <R.Liebscher@gmx.de>
+2013-01-09
 
 	patch #7165 Add support for bitbanging GPIO lines using the Linux sysf GPIO interface
 	* doc/avrdude.texi,avrdude.1: added doc for linuxgpio 
@@ -597,13 +582,13 @@
 	* Makefile.am: added linuxgpio to sources list
 	* pgm_type.c: added linuxgpio to programmer types list
 
-2013-01-08  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-01-08
 
 	* jtagmkI.c (jtagmkI_prmsg): replace a putchar() by putc(...stderr)
 	* jtagmkII.c (jtagmkII_prmsg): (Dito.)
 	* jtag3.c (jtag3_prevent, jtag3_prmsg): (Dito.)
 
-2013-01-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-01-02
 
 	* usb_libusb.c (usbdev_open): Downgrade the max transfer size for
 	the main data endpoints when being forced so by the USB; this can
@@ -613,6 +598,6 @@
 	to USB 1.1 only), bail out as its firmware cannot properly handle
 	this (by now)
 
-2013-01-02  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2013-01-02
 
 	* ChangeLog: annual ChangeLog rotation time

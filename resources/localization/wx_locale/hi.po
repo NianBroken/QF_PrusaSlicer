@@ -1,17 +1,8 @@
-# translation of wxstd-hi.po to हिन्दी (Hindi)
-# This file is distributed under the same license as the wxWidgets package.
-# Copyright (C) 2008 wxWidgets development team
-# प्रियंक बोल्या (Priyank Bolia) <priyank.bolia@gmail.com>, 2008.
-# धनञ्जय शर्मा (Dhananjaya Sharma) <dysxhi@yahoo.co.in>, 2004.
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2008-07-28 23:09+0530\n"
-"Last-Translator: Priyank Bolia <priyank.bolia@gmail.com>\n"
-"Language-Team: हिन्दी (Hindi) <dysxhi@yahoo.co.in>\n"
 "Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,7 +11,6 @@ msgstr ""
 "X-Poedit-Language: Hindi\n"
 "X-Poedit-Country: INDIA\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2368,8 +2358,6 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2380,7 +2368,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr ""
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2808,7 +2795,6 @@ msgstr "द्वारा विकसित"
 msgid "Developers"
 msgstr "विकासक"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2851,7 +2837,6 @@ msgstr "निर्देशिका विद्यमान नहीं ह
 msgid "Discard changes and reload the last saved version?"
 msgstr ""
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -3067,8 +3052,6 @@ msgstr "प्रविष्टियां मिली"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "डीएल लिफ़ाफ़ा, ११० x २२० मिलीमीटर"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr "वातावरण चरों का विस्तार असफ़ल रहा: '%c' विलुप्त %u स्थान पर '%s' में।"
@@ -3171,8 +3154,6 @@ msgstr "कार्यकारी, ७ १/४ x १० १/२ इंच"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3320,8 +3301,6 @@ msgstr "कर्सर का निर्माण करने में अ�
 msgid "Failed to create directory \"%s\""
 msgstr "\"%s\" निर्देशिका का निर्माण करने में असफ़ल।"
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3444,7 +3423,6 @@ msgstr "लॉक फ़ाइल '%s' को निरीक्षण करने
 msgid "Failed to install signal handler"
 msgstr "फ़ाइल हैन्डल को बन्द करने में असफ़ल"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3648,8 +3626,6 @@ msgstr "'%s' स्टेल लॉक फ़ाइल को हटाने म�
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "'%s' रजिस्ट्री वैल्यू को नाम बदल कर '%s' करने में असफ़ल।"
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3963,7 +3939,6 @@ msgstr "जीआईएफ़: जीआईएफ़ आकॄति प्रार�
 msgid "GIF: not enough memory."
 msgstr "जीआईएफ़: आवश्यकतानुसार स्मॄति अनुपलब्ध"
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4210,19 +4185,16 @@ msgstr "आईएफ़एफ़: अज्ञात त्रुटि!!!"
 msgid "ISO-2022-JP"
 msgstr ""
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4273,7 +4245,6 @@ msgstr "आकृति फ़ाइल %ld प्रकार की नहीं 
 msgid "Image is not of type %s."
 msgstr "आकृति फ़ाइल %s प्रकार की नहीं है।"
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4853,7 +4824,6 @@ msgstr ""
 msgid "MDI child"
 msgstr "एमडीआई चाइल्ड"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5247,8 +5217,6 @@ msgstr ""
 msgid "No entries found."
 msgstr "कोई प्रविष्टियां नहीं मिली।"
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5259,8 +5227,6 @@ msgstr ""
 "परन्तु एक वैकल्पिक एन्कोडिंग '%s' उपलब्ध है।\n"
 "क्या आप इस एन्कोडिंग को उपयोग करना चाहते है (अन्यथा आपकोएक अन्य का चयन करना पड़ेगा)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -6066,8 +6032,6 @@ msgstr "मुद्रण किया जा रहा है..."
 msgid "Printout"
 msgstr "मुद्रण"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6177,8 +6141,6 @@ msgstr "'%s' रजिस्ट्री कुँजी पहिले से 
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "'%s' रजिस्ट्री कुँजी विद्यमान नहीं है, इसका नाम नहीं बदला जा सकता है।"
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6408,8 +6370,6 @@ msgstr ""
 msgid "Search"
 msgstr "खोजें"
 
-#: ../src/html/helpwnd.cpp:537
-#, fuzzy
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6960,8 +6920,6 @@ msgstr "बुल्लेट संप्रतीक।"
 msgid "The character code."
 msgstr "का संप्रतीक कूट।"
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6981,8 +6939,6 @@ msgstr "क्लिपबोर्ड प्रारूप '%d' विद्�
 msgid "The default style for the next paragraph."
 msgstr "अगले अनुच्छेद के लिए डिफ़ाल्ट शैली।"
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6990,8 +6946,6 @@ msgstr ""
 "'%s' यह निर्देशिका विद्यमान नहीं है\n"
 "अभी इसका निर्माण किया जाएँ?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6999,8 +6953,6 @@ msgid ""
 "Would you like to proceed with printing it nevertheless?"
 msgstr ""
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7166,7 +7118,6 @@ msgstr ""
 msgid "The range to show."
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7304,8 +7255,6 @@ msgstr "'%s' विकल्प के लिए इस मूल्य को �
 msgid "The value of the corner radius."
 msgstr ""
 
-#: ../src/msw/dialup.cpp:433
-#, fuzzy, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7319,14 +7268,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "अगले अनुच्छेद के लिए डिफ़ाल्ट शैली।"
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "पॄष्ट स्थापना के दौरान एक समस्या थी: आपको एक डिफ़ाल्ट प्रिंटर को स्थापित करने की "
 "आवश्यकता है।"
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7341,13 +7288,11 @@ msgstr "पीसीएक्स: यह एक पीसीएक्स फ़ा�
 msgid "This platform does not support background transparency."
 msgstr ""
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
 msgstr ""
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7358,7 +7303,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "थ्रेड माड्यूल आरम्भीकरण असफ़ल रहा: थ्रेड कुँजी का निर्माण नहीं किया जा सका"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7464,8 +7408,6 @@ msgstr ""
 msgid "Type must have enum - long conversion"
 msgstr "प्रकार के पास ईनम - लंबा रूपांतरण अवश्य होना चाहिए"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8262,7 +8204,6 @@ msgstr "अनुरूप आकार करें (&F)"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "एक डीडीईएमएल कार्यक्रम ने एक बहुत लंबी रेस दशा का निर्माण कर दिया है।"
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8305,7 +8246,6 @@ msgid "a request to end an advise transaction has timed out."
 msgstr ""
 "एक परामर्श कार्यसंपादन को समाप्त करने हेतु एक निवेदन की समय-सीमा समाप्त हो चुकी है।"
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8323,7 +8263,6 @@ msgstr "एक कार्यसंपादन असफ़ल रहा।"
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8343,7 +8282,6 @@ msgstr "PostMessage चलन को एक आंतरिक कॉल अस�
 msgid "an internal error has occurred in the DDEML."
 msgstr "डीडीईएमएल में एक आंतरिक त्रुटि उत्पन्न हो गयी है।"
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -9224,19 +9162,6 @@ msgstr "~"
 #~ msgid "Could not set property flags."
 #~ msgstr "मुद्रण को आरम्भ नहीं किया जा सका।"
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "%s फ़ाइलों, जो कि \"%s उपनामों वाली है, के लिए उपयोग में लाये जाने वाले इस निर्देश को "
-#~ "बदल कर लिखना चाहते है\" ?\n"
-#~ "वर्तमान वैल्यू निम्न है \n"
-#~ "%s, \n"
-#~ "नयी वैल्यू निम्न है \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9254,13 +9179,6 @@ msgstr "~"
 #~ msgid "Next"
 #~ msgstr "अगला"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "कॄपया comctl32.dll का एक नये संस्मरण का संसाधन करें\n"
-#~ "(कम-से-कम ४।७० संस्मरण की आवश्यकता है परन्तु आपके पास %d.%02d है)\n"
 #~ "अन्यथा यह कार्यक्रम भली-भांति नहीं चलेगा।"
 
 #, fuzzy
@@ -9436,11 +9354,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "'%s' निर्देश का निष्पादन त्रुटि के साथ असफ़ल रहा: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "'%s' फ़ाइल पहिले से विद्यमान है।\n"
 #~ "क्या आप इसे बदलना चाहते है?"
 
 #~ msgid "HELP"
@@ -9841,9 +9754,6 @@ msgstr "~"
 #~ msgid "Sorry, could not save this file."
 #~ msgstr "क्षमा करें, इस फ़ाइल को सुरक्षित नहीं किया जा सका।"
 
-#~ msgid ""
-#~ "Sorry, docking is not supported for ports other than wxMSW, wxMac and "
-#~ "wxGTK"
 #~ msgstr "क्षमा करें, डॉकीन सिर्फ wxMSW, wxMac और wxGTK के लिए समर्थित हें।"
 
 #~ msgid "Sorry, print preview needs a printer to be installed."
@@ -9852,9 +9762,6 @@ msgstr "~"
 #~ msgid "Status: "
 #~ msgstr "अवस्था:"
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
-#~ msgstr ""
 #~ "स्ट्रीमिंग डेलीगेटों को पहिले से धाराप्रवाहित ऑबजेक्टों के लिए अभी समर्थन प्राप्त नहीं है"
 
 #~ msgid "String conversions not supported"
@@ -9870,11 +9777,6 @@ msgstr "~"
 #~ msgid "TIFF library warning."
 #~ msgstr "टीआईएफ़एफ़ लेखागार चेतावनी।"
 
-#~ msgid ""
-#~ "The file '%s' couldn't be opened.\n"
-#~ "It has been removed from the most recently used files list."
-#~ msgstr ""
-#~ "'%s' फ़ाइल को खोला नहीं जा सका।\n"
 #~ "इसे हाल ही में उपयोग में लायी गयी हुई फ़ाइलों की सूची में से हटा दिया गया है।"
 
 #~ msgid "The path '%s' contains too many \"..\"!"
@@ -10016,10 +9918,6 @@ msgstr "~"
 #~ msgid "unsupported zip archive"
 #~ msgstr "जीज़िप शीर्ष में असमर्थित ध्वज"
 
-#, fuzzy
-#~ msgid ""
-#~ "Failed to get stack backtrace:\n"
-#~ "%s"
 #~ msgstr "आईएसपी नामों को प्राप्त करने में असफ़ल: %s"
 
 #~ msgid "Loading Grey Ascii PNM image is not yet implemented."
@@ -10039,9 +9937,6 @@ msgstr "~"
 #~ msgid "ZIP handler currently supports only local files!"
 #~ msgstr "ज़िप हैन्डलर वर्तमान में सिर्फ़ स्थानीय फ़ाइलों को ही समर्थित करता है!"
 
-#, fuzzy
-#~ msgid ""
-#~ "can't seek on file descriptor %d, large files support is not enabled."
 #~ msgstr "फ़ाइल विवरणकर्ता %d पर खोज नहीं की जा सकती है"
 
 #~ msgid "More..."
@@ -10059,10 +9954,6 @@ msgstr "~"
 #~ msgid "GetUnusedColour:: No Unused Color in image "
 #~ msgstr "GetUnusedColour:: आकॄति में कोई बिनाउपयोग का रंग नहीं "
 
-#~ msgid ""
-#~ "Can't create list control window, check that comctl32.dll is installed."
-#~ msgstr ""
-#~ "सूची नियंत्रण खिड़की का निर्माण नहीं किया जा सकता है, जाँच करें कि comctl32.dll "
 #~ "संसाधित है।"
 
 #~ msgid "Can't delete value of key '%s'"
@@ -10076,3 +9967,6 @@ msgstr "~"
 
 #~ msgid "Invalid display mode । '%s'."
 #~ msgstr "अवैध अवलोकन विधा । '%s' ।"
+
+msgid "Project Ownership"
+msgstr ""

@@ -1,8 +1,5 @@
 /*
  * semver.h
- *
- * Copyright (c) 2015-2017 Tomas Aparicio
- * MIT licensed
  */
 
 #ifndef __SEMVER_H

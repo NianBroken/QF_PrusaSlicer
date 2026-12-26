@@ -2,7 +2,6 @@
 # within the original CMake 3.27 distribution
 
 # Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
-# file Copyright.txt or https://cmake.org/licensing for details.
 
 #[=======================================================================[.rst:
 FindwxWidgets
@@ -143,19 +142,6 @@ This module defines the following :prop_tgt:`IMPORTED` targets:
 # easily extend support to all possible builds, e.g., static/shared,
 # debug/release, unicode, universal, multilib/monolithic, etc..
 #
-# If you want to use the module and your build type is not supported
-# out-of-the-box, please contact me to exchange information on how
-# your system is setup and I'll try to add support for it.
-#
-# AUTHOR
-#
-# Miguel A. Figueroa-Villanueva (miguelf at ieee dot org).
-# Jan Woetzel (jw at mip.informatik.uni-kiel.de).
-#
-# Based on previous works of:
-# Jan Woetzel (FindwxWindows.cmake),
-# Jorgen Bodde and Jerry Fath (FindwxWin.cmake).
-
 # TODO/ideas
 #
 # (1) Option/Setting to use all available wx libs

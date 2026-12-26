@@ -1788,17 +1788,21 @@ void PrintablesWebViewPanel::show_download_notification(const std::string& filen
 void PrintablesWebViewPanel::show_loading_overlay()
 {
     BOOST_LOG_TRIVIAL(debug) << __FUNCTION__;
-    std::string script = R"(
+    std::string script = (boost::format(R"(
         function slic3r_showLoadingOverlay() {
             const body = document.getElementsByTagName('body')[0];
             const overlayDiv = document.createElement('div');
             overlayDiv.className = 'slic3r-loading-overlay'
             overlayDiv.id = 'slic3r-loading-overlay';
             overlayDiv.innerHTML = '<div class="slic3r-loading-anim"></div>';
+            const ownership = document.createElement('p');
+            ownership.textContent = '%1%';
+            ownership.style.textAlign = 'center';
+            overlayDiv.appendChild(ownership);
             body.appendChild(overlayDiv);
         }
         slic3r_showLoadingOverlay();
-    )";
+    )") % wxString(SLIC3R_OWNERSHIP_WNOTICE).utf8_string()).str();
     run_script(script);
 }
 

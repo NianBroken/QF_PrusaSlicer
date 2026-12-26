@@ -1,7 +1,3 @@
-///|/ Copyright (c) Prusa Research 2023 Enrico Turri @enricoturri1966
-///|/
-///|/ libvgcode is released under the terms of the AGPLv3 or higher
-///|/
 #ifndef VGCODE_TOOLMARKER_HPP
 #define VGCODE_TOOLMARKER_HPP
 

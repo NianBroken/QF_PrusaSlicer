@@ -1,10 +1,7 @@
 /*================================================================*/
 /*
- * Author:  Pavel Surynek, 2023 - 2025
- * Company: Prusa Research
- *
  * File:    seq_test_sequential.cpp
- *
+
  * Basic steel plate sequential object scheduling via SMT.
  */
 /*================================================================*/

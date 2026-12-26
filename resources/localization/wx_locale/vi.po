@@ -1,15 +1,8 @@
-# wxWidgets translation for Vietnamese.
-# This file is distributed under the same license as the wxWidgets package.
-# First translator Trần Ngọc Quân <vnwildman@gmail.com>, 2008-2014.
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2014-03-30 09:14+0700\n"
-"Last-Translator: Trần Ngọc Quân <vnwildman@gmail.com>\n"
-"Language-Team: Vietnamese <translation-team-vi@lists.sourceforge.net>\n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +11,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 1.5.5\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2298,8 +2290,6 @@ msgstr "Thêm cột"
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2311,7 +2301,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Hộp thoại dùng chung gặp lỗi %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2724,7 +2713,6 @@ msgstr "Được phát triển bởi "
 msgid "Developers"
 msgstr "Những người phát triển"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2767,7 +2755,6 @@ msgstr "Thư mục chưa tồn tại."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Không dùng những thay đổi này và tải lại dữ liệu đã lưu lần trước?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2975,8 +2962,6 @@ msgstr "Các mục tin tìm thấy"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Envelope Invite 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3076,8 +3061,6 @@ msgstr "Executive, 7 1/4 x 10 1/2 in"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3223,8 +3206,6 @@ msgstr "Tạo con trỏ chuột gặp lỗi."
 msgid "Failed to create directory \"%s\""
 msgstr "Tạo thư mục \"%s\" gặp lỗi"
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3344,7 +3325,6 @@ msgstr "Kiểm tra tập tin khóa '%s' gặp lỗi"
 msgid "Failed to install signal handler"
 msgstr "Cài đặt bộ điều khiển tín hiệu gặp lỗi"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3546,8 +3526,6 @@ msgstr "Gỡ bỏ tập tin khóa cũ '%s' gặp lỗi."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Đổi tên giá trị đăng ký '%s' thành '%s' gặp lỗi."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3857,7 +3835,6 @@ msgstr "GIF: lỗi trong định dạng ảnh GIF."
 msgid "GIF: not enough memory."
 msgstr "GIF: không có đủ bộ nhớ."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4108,7 +4085,6 @@ msgstr "IFF: lỗi không rõ!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
@@ -4116,7 +4092,6 @@ msgstr ""
 "Nếu có thể, hay thử thay đổi cách bố trí các tham số để mà in ra nhiều mũi "
 "tên hơn."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4124,7 +4099,6 @@ msgstr ""
 "Nếu bạn có thêm thông tin liên quan về lỗi báo cáo này,\n"
 "xin hãy nhập chúng vào đây và nó sẽ nối thêm vào nó:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4178,7 +4152,6 @@ msgstr "Tập tin ảnh không thuộc kiểu %d."
 msgid "Image is not of type %s."
 msgstr "Ảnh không thuộc kiểu %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4749,7 +4722,6 @@ msgstr "Chữ số La Mã thường"
 msgid "MDI child"
 msgstr "cửa sổ MDI con"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5131,8 +5103,6 @@ msgstr "Không có ứng dụng mặc định được cấu hình tập tin HTM
 msgid "No entries found."
 msgstr "Không tìm thấy đề mục nào."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5144,8 +5114,6 @@ msgstr ""
 "Bạn có muốn sử dụng bộ mã này không (nếu không bạn sẽ phải chọn một cái "
 "khác)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5920,8 +5888,6 @@ msgstr "Đang in..."
 msgid "Printout"
 msgstr "Dữ liệu in"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr "Sự tạo báo cáo gỡ lỗi bị lỗi, tập tin xuất ra trong thư mục \"%s\"."
@@ -6023,8 +5989,6 @@ msgstr "Khóa đăng ký '%s' đã tồn tại rồi."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Khóa đăng ký '%s' chưa tồn tại, không thể đổi tên được."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6251,7 +6215,6 @@ msgstr ""
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6787,8 +6750,6 @@ msgstr "Ký tự dùng với bullet."
 msgid "The character code."
 msgstr "Mã ký tự."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6808,8 +6769,6 @@ msgstr "Định dạng clipboard '%d' chưa tồn tại."
 msgid "The default style for the next paragraph."
 msgstr "Kiểu dáng mặc định cho đoạn tiếp theo."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6817,8 +6776,6 @@ msgstr ""
 "Thư mục '%s' chưa tồn tại\n"
 "Có tạo bây giờ không?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6830,8 +6787,6 @@ msgstr ""
 "\n"
 "Bạn có thực sự muốn in nó không?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6986,7 +6941,6 @@ msgstr "Thông điệp liền trước lặp đi lặp lại thông điệp."
 msgid "The range to show."
 msgstr "Chọn vùng cần hiện."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7118,8 +7072,6 @@ msgstr "Giá trị cho tùy chọn '%s' phải được định rõ."
 msgid "The value of the corner radius."
 msgstr "Giá trị cho bán kính góc."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7133,14 +7085,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Cho phép đoạn bù (offset) theo chiều dọc."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Có trục trặc xảy ra khi cài đặt kiểu giấy: có lẽ bạn cần phải đặt một máy in "
 "mặc định."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7157,7 +7107,6 @@ msgstr "Cái này không phải là một %s."
 msgid "This platform does not support background transparency."
 msgstr "Hệ thống này không hỗ trợ làm trong suốt nền"
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7165,7 +7114,6 @@ msgstr ""
 "Chương trình này được dịch với phiên bản cũ của GTK+, xin hãy dịch lại với "
 "GTK+ 2.12 hay mới hơn."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7177,7 +7125,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Khởi tạo mô đun tuyến trình gặp lỗi: lỗi tạo khóa tuyến trình"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7283,8 +7230,6 @@ msgstr "Không khớp kiểu trong tham số %u."
 msgid "Type must have enum - long conversion"
 msgstr "Kiểu phải ở dạng enum - long chuyển đổi"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8053,7 +7998,6 @@ msgstr "Phóng to Khít Cửa Sổ"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "một ứng dụng DDEML đã tạo ra một loại điều kiện nối dài."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8096,7 +8040,6 @@ msgstr "yêu cầu cho chuyển tác poke đồng bộ gặp lỗi quá lâu."
 msgid "a request to end an advise transaction has timed out."
 msgstr "yêu cầu cho chuyển tác end và advise đồng bộ gặp lỗi quá lâu."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8114,7 +8057,6 @@ msgstr "một chuyển tác bị lỗi."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8134,7 +8076,6 @@ msgstr "cuộc gọi nội tới hàm PostMessage gặp lỗi."
 msgid "an internal error has occurred in the DDEML."
 msgstr "một lỗi nội bộ phát sinh trong DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8952,10 +8893,6 @@ msgstr "~"
 #~ msgid "Bitmap renderer cannot render value; value type: "
 #~ msgstr "Bộ đáp ứng ảnh bitmap không thể trả về giá trị; kiểu giá trị: "
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "Không thể tạo mới chỉ số ID của cột. Hầu như chắc chắn trị số lớn nhất "
 #~ "của cột đã được dùng."
 
 #~ msgid "Column could not be added."
@@ -9030,19 +8967,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "Bộ đáp ứng Ngày tháng không trả về giá trị; giá trị kiểu: "
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Bạn có muốn ghi đè lệnh thường dùng với tập tin %s với phần mở rộng \"%s"
-#~ "\" ?\n"
-#~ "Giá trị hiện hành là \n"
-#~ "%s, \n"
-#~ "Giá trị mới là \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9075,10 +8999,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "Không cột nào cho vị trí cột đã tồn tại theo danh nghĩa."
 
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
-#~ msgstr ""
-#~ "Không có renderer hoặc kiểu renderer không hợp lệ chỉ định cho kiểu cột "
 #~ "dữ liệu tùy chỉnh."
 
 #~ msgid "No renderer specified for column."
@@ -9090,13 +9010,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "Hàm \"%s\" của OpenGL bị lỗi: %s (lỗi %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Xin hãy cài đặt phiên bản comctl32.dll mới hơn\n"
-#~ "(ít nhất yêu cầu phiên bản 4.70 nhưng bạn phải có %d.%02d)\n"
 #~ "nếu không chương trình sẽ không làm việc đúng."
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -9113,10 +9026,6 @@ msgstr "~"
 #~ msgid "Rendering failed."
 #~ msgstr "Rendering gặp lỗi."
 
-#~ msgid ""
-#~ "Setting directory access times is not supported under this OS version"
-#~ msgstr ""
-#~ "Cài đặt về thời gian truy cập thư mục không được hỗ trợ trong phiên bản "
 #~ "hệ điều hành này"
 
 #~ msgid "Show hidden directories"
@@ -9128,11 +9037,6 @@ msgstr "~"
 #~ msgid "There is no column or renderer for the specified column index."
 #~ msgstr "Không có cột hay bộ xử lý nào cho chỉ số cột đã định sẵn."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Hệ thống không hỗ trợ điều khiển ngày tháng, xin hãy cập nhật phiên bản "
 #~ "mới của comctl32.dll"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9306,11 +9210,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Thi hành lệnh '%s' gặp lỗi với lỗi: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "Tập tin '%s' đã tồn tại. \n"
 #~ "Bạn có muốn thay thế nó không?"
 
 #~ msgid "HELP"
@@ -9619,11 +9518,6 @@ msgstr "~"
 #~ msgid "Goto Page"
 #~ msgstr "Nhảy tới Trang"
 
-#~ msgid ""
-#~ "HTML pagination algorithm generated more than the allowed maximum number "
-#~ "of pages and it can't continue any longer!"
-#~ msgstr ""
-#~ "Thuật toán chia trang HTML tạo ra nhiều hơn số tối đa trang được phép và "
 #~ "nó không thể tiếp tục được nữa!"
 
 #~ msgid "I64"
@@ -9665,22 +9559,10 @@ msgstr "~"
 #~ msgid "SHIFT-JIS"
 #~ msgstr "SHIFT-JIS"
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
 #~ msgstr "Đại diện Streaming cho đối tượng streamed vẫn chưa được hỗ trợ"
 
-#~ msgid ""
-#~ "The data format for the GET-direction of the to be added data object "
-#~ "already exists"
-#~ msgstr ""
-#~ "Định dạng dữ liệu cho bộ điều hướng GET của đối tượng dữ liệu được thêm "
 #~ "vào đã có rồi"
 
-#~ msgid ""
-#~ "The data format for the SET-direction of the to be added data object "
-#~ "already exists"
-#~ msgstr ""
-#~ "Định dạng dữ liệu cho bộ điều hướng SET của đối tượng dữ liệu được thêm "
 #~ "vào đã có rồi"
 
 #~ msgid "The file '%s' doesn't exist and couldn't be opened."
@@ -9846,9 +9728,6 @@ msgstr "~"
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "Tài nguyên XRC: Không thể tạo ảnh bitmap từ '%s'."
 
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
-#~ msgstr ""
 #~ "Tài nguyên XRC: Sự định màu '%s' không chính xác cho thuộc tính '%s'."
 
 #~ msgid "[EMPTY]"
@@ -9874,3 +9753,6 @@ msgstr "~"
 
 #~ msgid "wxSocket: unknown event!."
 #~ msgstr "wxSocket: không rõ sự kiện!."
+
+msgid "Project Ownership"
+msgstr ""

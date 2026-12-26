@@ -1,15 +1,8 @@
-#
-# Translation of wxWidgets to Norwegian Bokmål.
-# Hans Fredrik Nordhaug <hans@nordhaug.priv.no>, 2004-2005
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2015-10-27 22:33+0100\n"
-"Last-Translator: Hans Fredrik Nordhaug <hans@nordhaug.priv.no>\n"
-"Language-Team: Norwegian Bokmål <i18n-nb@lister.ping.uio.no>\n"
 "Language: nb\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -17,7 +10,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 1.7.5\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2396,8 +2388,6 @@ msgstr "Legg til Kolonne"
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2408,7 +2398,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Utførelse av kommandoen «%s» feilet med feil: %ul"
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2837,7 +2826,6 @@ msgstr "Utviklet av"
 msgid "Developers"
 msgstr "Utviklere"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2880,7 +2868,6 @@ msgstr "Mappen eksisterer ikke."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Forkast endringene og last opp den forrige versjonen?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -3088,8 +3075,6 @@ msgstr "Oppføringer funnet"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "DL-konvolutt, 11 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3194,8 +3179,6 @@ msgstr "Executive, 7 1/4 x 10 1/2 tommer"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3345,8 +3328,6 @@ msgstr "Klarte ikke opprette peker."
 msgid "Failed to create directory \"%s\""
 msgstr "Klarte ikke opprette mappe «%s»"
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3469,7 +3450,6 @@ msgstr "Klarte ikke inspisere låsefilen «%s»"
 msgid "Failed to install signal handler"
 msgstr "Klarte ikke lukke filreferanse"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3674,8 +3654,6 @@ msgstr "Klarte ikke slette forslitt låsefil «%s»."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Klarte ikke endre navn på registerverdi «%s» til «%s»."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3992,7 +3970,6 @@ msgstr "GIF: Feil i GIF-bildeformat."
 msgid "GIF: not enough memory."
 msgstr "GIF: Ikke nok minne."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4238,13 +4215,11 @@ msgstr "IFF: Ukjent feil!"
 msgid "ISO-2022-JP"
 msgstr ""
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr "Om mulig forsøk å endre parametrene for å gjøre utskriften smalere."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4252,7 +4227,6 @@ msgstr ""
 "Hvis du har mer informasjon som hører til denne feilrapporten,\n"
 "skriv det inn her og det vil bli lagt til:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4302,7 +4276,6 @@ msgstr "Bildefil er ikke av type %d."
 msgid "Image is not of type %s."
 msgstr "Bildefil er ikke av type %d."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4875,7 +4848,6 @@ msgstr "Romerske tall med små bokstaver"
 msgid "MDI child"
 msgstr "MDI-barn"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5261,8 +5233,6 @@ msgstr "Ingen applikasjon satt opp for HTML-filer."
 msgid "No entries found."
 msgstr "Ingen oppføringer funnet."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5273,8 +5243,6 @@ msgstr ""
 "men en alternativ koding «%s» er tilgjengelig.\n"
 "Vil du bruke denne koding (hvis ikke må du velge en annen)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -6092,8 +6060,6 @@ msgstr "Skriver ut..."
 msgid "Printout"
 msgstr "Utskrift"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6203,8 +6169,6 @@ msgstr "Registernøkkel «%s» eksisterer allerede."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Registernøkkel «%s» eksisterer ikke, kan ikke endre navn."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6436,8 +6400,6 @@ msgstr ""
 msgid "Search"
 msgstr "Søk"
 
-#: ../src/html/helpwnd.cpp:537
-#, fuzzy
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6986,8 +6948,6 @@ msgstr "Punktbokstaven."
 msgid "The character code."
 msgstr "Tegnkoden."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -7006,8 +6966,6 @@ msgstr "Utklippstavleformatet «%d» finnes ikke."
 msgid "The default style for the next paragraph."
 msgstr "Standard stil for neste avsnitt."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -7015,8 +6973,6 @@ msgstr ""
 "Mappen «%s» finnes ikke.\n"
 "Opprett den nå?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -7028,8 +6984,6 @@ msgstr ""
 "\n"
 "Vil du fortsette likevel?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7189,7 +7143,6 @@ msgstr "Den forrige meldingen repetert en gang."
 msgid "The range to show."
 msgstr "Område som skal vises."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7322,8 +7275,6 @@ msgstr "Verdien for opsjonen «%s» må oppgies."
 msgid "The value of the corner radius."
 msgstr "Størrelsen på hjørneradius."
 
-#: ../src/msw/dialup.cpp:433
-#, fuzzy, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7337,14 +7288,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Klarte ikke starte utskrift."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Det oppstod et problem med sideoppsettet - kanskje du må installere en "
 "skriver."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7361,13 +7310,11 @@ msgstr "PCX: Dette er ikke en PCX-fil"
 msgid "This platform does not support background transparency."
 msgstr "Denne plattformen støtter ikke transparente bakgrunner."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
 msgstr ""
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7379,7 +7326,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Initialisering av trådmodul feilet: klarte ikke opprette trådnøkkel"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7485,8 +7431,6 @@ msgstr ""
 msgid "Type must have enum - long conversion"
 msgstr "Type må ha enum - long conversion"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8271,7 +8215,6 @@ msgstr "Tilpass til skjerm"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "et DDEML-program har skapt en prolongert kappløpsbetingelse."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8315,7 +8258,6 @@ msgid "a request to end an advise transaction has timed out."
 msgstr ""
 "en forespørsel om å avslutte en rådgivningstransaksjon har gått ut på tid."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8333,7 +8275,6 @@ msgstr "en transaksjon feilet."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8353,7 +8294,6 @@ msgstr "Et internt kall til PostMessage-funksjonen feilet."
 msgid "an internal error has occurred in the DDEML."
 msgstr "En intern feil har oppstått i DDEML-en."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -9164,10 +9104,6 @@ msgstr "zlib-feil %d"
 msgid "~"
 msgstr ""
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "Kan ikke opprette nye kolonne-IDer. Sannsynligvis nådd maks. antall "
 #~ "kolonner."
 
 #, fuzzy
@@ -9238,18 +9174,6 @@ msgstr ""
 #~ msgid "Could not set property flags."
 #~ msgstr "Klarte ikke å sette egenskapsflagg."
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Vil du overskrive kommandoen brukt for å %s filer av type «%s»?\n"
-#~ "Gjeldende verdi er \n"
-#~ "%s, \n"
-#~ "Ny verdi er \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9270,13 +9194,6 @@ msgstr ""
 #~ msgid "Number of columns could not be determined."
 #~ msgstr "Antall kolonner kunne ikke fastslås."
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Installer en nyere versjon av comctl32.dll\n"
-#~ "(minst versjon 4.70 er påkrevd, men du har %d.%02d)\n"
 #~ "eller så kommer ikke dette programmet til å virke."
 
 #, fuzzy
@@ -9286,12 +9203,6 @@ msgstr ""
 #~ msgid "Show hidden directories"
 #~ msgstr "Vis skjulte mapper"
 
-#, fuzzy
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Dette systemet støtter ikke datavalgkontrollen. Oppgrader din versjon av "
 #~ "comctl32.dll."
 
 #~ msgid "Too many colours in PNG, the image may be slightly blurred."
@@ -9371,9 +9282,6 @@ msgstr ""
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Utførelse av kommandoen «%s» feilet med feil: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
 #~ msgstr "Filen «%s» eksisterer allerede. Vil du virkelig bytte den ut?"
 
 #~ msgid "Timer creation failed."
@@ -9562,19 +9470,11 @@ msgstr ""
 #~ msgid "Status: "
 #~ msgstr "Status: "
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
-#~ msgstr ""
 #~ "Dataflyt-delegater for ikke allerede flytende objekter er ikke støttet"
 
 #~ msgid "Subclass '%s' not found for resource '%s', not subclassing!"
 #~ msgstr "Underklasse «%s» ikke funnet i ressurs «%s», ikke subclassing!"
 
-#~ msgid ""
-#~ "The file '%s' couldn't be opened.\n"
-#~ "It has been removed from the most recently used files list."
-#~ msgstr ""
-#~ "Klarte ikke åpne filen «%s».\n"
 #~ "Den er fjernet fra listen over nylig brukte filer."
 
 #~ msgid "The path '%s' contains too many \"..\"!"
@@ -9602,9 +9502,6 @@ msgstr ""
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "XRC-ressurs: Klarte opprette bitmap fra «%s»."
 
-#, fuzzy
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
 #~ msgstr "XRC-ressurs: Ugyldig fargespesifikasjon «%s» for egenskap «%s»."
 
 #~ msgid "[EMPTY]"
@@ -9663,30 +9560,13 @@ msgstr ""
 #~ msgid "*** It can be found in \"%s\"\n"
 #~ msgstr "*** Den kan bli funnet i «%s»\n"
 
-#~ msgid ""
-#~ ", expected static, #include or #define\n"
-#~ "while parsing resource."
-#~ msgstr ""
-#~ ", forventet static, #include eller #define\n"
 #~ "under tolking av ressurs."
 
 #~ msgid "Bitmap resource specification %s not found."
 #~ msgstr "Bitmap ressursspesifikasjon %s ikke funnet."
 
-#~ msgid ""
-#~ "Could not resolve control class or id '%s'. Use (non-zero) integer "
-#~ "instead\n"
-#~ " or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "Klarte ikke finne kontrollklasse eller ID «%s». Bruk (ikke-null) heltall "
-#~ "istedenfor\n"
 #~ "eller oppgi #define (se manual for advarsler)"
 
-#~ msgid ""
-#~ "Could not resolve menu id '%s'. Use (non-zero) integer instead\n"
-#~ "or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "Klarte ikke finne meny-ID «%s». Bruk (ikke-null) heltall istedenfor\n"
 #~ "eller oppgi #define (se manual for advarsler)"
 
 #, fuzzy
@@ -9702,25 +9582,10 @@ msgstr ""
 #~ msgid "Expected 'char' while parsing resource."
 #~ msgstr "Forventet «tegn» under tolking av ressurs."
 
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "Klarte ikke finne XBM-ressurs %s.\n"
 #~ "Glemt å bruke wxResourceLoadBitmapData?"
 
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadIconData?"
-#~ msgstr ""
-#~ "Klarte ikke finne XBM-ressurs %s.\n"
 #~ "Glemt å bruke wxResourceLoadIconData?"
 
-#~ msgid ""
-#~ "Failed to find XPM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "Klarte ikke finne XPM-ressurs %s.\n"
 #~ "Glemt å bruke wxResourceLoadBitmapData?"
 
 #~ msgid "Failed to get clipboard data."
@@ -9823,9 +9688,6 @@ msgstr ""
 #~ msgid "unsupported zip archive"
 #~ msgstr "ikke-støttet zip-arkiv"
 
-#~ msgid ""
-#~ "Failed to get stack backtrace:\n"
-#~ "%s"
 #~ msgstr "Klarte ikke få tak stabeltilbakesporing: %s"
 
 #~ msgid "Loading Grey Ascii PNM image is not yet implemented."
@@ -9843,10 +9705,6 @@ msgstr ""
 #~ msgid "ZIP handler currently supports only local files!"
 #~ msgstr "ZIP-behandler støtter for øyeblikket kun lokale filer!"
 
-#~ msgid ""
-#~ "can't seek on file descriptor %d, large files support is not enabled."
-#~ msgstr ""
-#~ "klarte ikke søke på fildeskriptor %d, støtte for store filer er ikke "
 #~ "aktivert."
 
 #~ msgid "More..."
@@ -9854,3 +9712,6 @@ msgstr ""
 
 #~ msgid "Setup"
 #~ msgstr "Sett opp"
+
+msgid "Project Ownership"
+msgstr ""

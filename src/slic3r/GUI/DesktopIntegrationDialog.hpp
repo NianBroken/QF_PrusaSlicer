@@ -1,7 +1,3 @@
-///|/ Copyright (c) Prusa Research 2021 - 2023 David Kocík @kocikdav
-///|/
-///|/ the editor is released under the terms of the AGPLv3 or higher
-///|/
 #ifdef __linux__
 #ifndef slic3r_DesktopIntegrationDialog_hpp_
 #define slic3r_DesktopIntegrationDialog_hpp_

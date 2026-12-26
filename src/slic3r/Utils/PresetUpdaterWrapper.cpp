@@ -356,7 +356,7 @@ void PresetUpdaterUIStatus::end()
 namespace GUI {
 ProgressUpdaterDialog::ProgressUpdaterDialog(PresetUpdaterUIStatus* ui_status, wxWindow* parent, const wxString first_line)
     // TRN: Text of progress dialog.
-    :wxGenericProgressDialog(first_line, _L("Initializing"), 100, parent,  wxPD_AUTO_HIDE|wxPD_APP_MODAL|wxPD_CAN_ABORT)	
+    :wxGenericProgressDialog(first_line, with_project_ownership(_L("Initializing")), 100, parent,  wxPD_AUTO_HIDE|wxPD_APP_MODAL|wxPD_CAN_ABORT)
     , PresetUpdaterUIStatusCancel(ui_status)
 {
     SetMinSize(wxSize(32 * wxGetApp().em_unit(),12 * wxGetApp().em_unit()));
@@ -366,7 +366,7 @@ ProgressUpdaterDialog::~ProgressUpdaterDialog()
 }
 void ProgressUpdaterDialog::on_set_status(const PresetUpdaterStatusMessageEvent& evt)
 {
-    if (!Pulse(evt.data)) {
+    if (!Pulse(with_project_ownership(evt.data))) {
         set_cancel(true);
     }
 }
@@ -446,4 +446,3 @@ DummyPresetUpdaterUIStatusHandler::DummyPresetUpdaterUIStatusHandler()
 #endif
 }
 }
-

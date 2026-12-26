@@ -1,10 +1,3 @@
-///|/ Copyright (c) Prusa Research 2017 - 2022 Enrico Turri @enricoturri1966, Vojtěch Bubník @bubnikv
-///|/
-///|/ ported from lib/Slic3r/GUI/GLShader.pm:
-///|/ Copyright (c) Prusa Research 2016 - 2017 Vojtěch Bubník @bubnikv
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include <boost/nowide/fstream.hpp>
 #include <GL/glew.h>
 #include <boost/log/trivial.hpp>

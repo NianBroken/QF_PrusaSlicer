@@ -1,21 +1,12 @@
-///|/ Copyright (c) Prusa Research 2019 Vojtěch Bubník @bubnikv
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 // clonable_ptr: a smart pointer with a usage similar to unique_ptr, with the exception, that
 // the copy constructor / copy assignment operator work by calling the ->clone() method.
 
 // derived from https://github.com/SRombauts/shared_ptr/blob/master/include/unique_ptr.hpp
-/**
+/*
  * @file  clonable_ptr.hpp
  * @brief clonable_ptr is a fake implementation to use in place of a C++11 std::clonable_ptr when compiling on an older compiler.
- *
+
  * @see http://www.cplusplus.com/reference/memory/clonable_ptr/
- *
- * Copyright (c) 2014-2019 Sebastien Rombauts (sebastien.rombauts@gmail.com)
- *
- * Distributed under the MIT License (MIT) (See accompanying file LICENSE.txt
- * or copy at http://opensource.org/licenses/MIT)
  */
 
 #ifndef libslic3r_clonable_ptr_hpp_

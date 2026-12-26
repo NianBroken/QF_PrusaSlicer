@@ -1,9 +1,3 @@
-///|/ Copyright (c) Prusa Research 2016 - 2023 Tomáš Mészáros @tamasmeszaros, Oleksandra Iushchenko @YuSanka, Vojtěch Bubník @bubnikv, Lukáš Matěna @lukasmatena, Lukáš Hejl @hejllukas, David Kocík @kocikdav, Enrico Turri @enricoturri1966, Vojtěch Král @vojtechkral
-///|/ Copyright (c) 2018 Martin Loidl @LoidlM
-///|/ Copyright (c) Slic3r 2015 Alessandro Ranellucci @alranel
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include "GUI.hpp"
 #include "GUI_App.hpp"
 #include "format.hpp"
@@ -40,6 +34,13 @@ namespace Slic3r {
 class AppConfig;
 
 namespace GUI {
+
+wxString with_project_ownership(const wxString& message)
+{
+    if (message.empty())
+        return SLIC3R_OWNERSHIP_WNOTICE;
+    return message + "\n\n" + SLIC3R_OWNERSHIP_WNOTICE;
+}
 
 #if __APPLE__
 IOPMAssertionID assertionID;

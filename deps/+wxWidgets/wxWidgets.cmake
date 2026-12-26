@@ -15,7 +15,7 @@ if (UNIX AND NOT APPLE) # wxWidgets will not use char as the underlying type for
 endif()
 
 if (MSVC)
-    set(_wx_webview "-DwxUSE_WEBVIEW_EDGE=ON")
+    set(_wx_webview "-DwxUSE_WEBVIEW_EDGE=ON" "-DwxUSE_WEBVIEW_EDGE_STATIC=ON")
 
 else ()
     set(_wx_webview "-DwxUSE_WEBVIEW=ON")
@@ -66,13 +66,18 @@ add_cmake_project(wxWidgets
 
 set(DEP_wxWidgets_DEPENDS ZLIB PNG EXPAT JPEG NanoSVG)
 
-
 if (MSVC)
-    # After the build, copy the WebView2Loader.dll into the installation directory.
-    # This should probably be done better.
+    ExternalProject_Get_Property(dep_wxWidgets BINARY_DIR)
+    if (DEPS_BITS EQUAL 64)
+        set(_wx_edge_arch x64)
+    else ()
+        set(_wx_edge_arch x86)
+    endif ()
     add_custom_command(TARGET dep_wxWidgets POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy
-            "${CMAKE_CURRENT_BINARY_DIR}/builds/wxWidgets/lib/vc_x64_lib/WebView2Loader.dll"
-            "${${PROJECT_NAME}_DEP_INSTALL_PREFIX}/bin/WebView2Loader.dll")
-endif()
-
+        COMMAND "${CMAKE_COMMAND}"
+            "-DWX_BUILD_DIR=${BINARY_DIR}"
+            "-DWX_EDGE_ARCH=${_wx_edge_arch}"
+            "-DWX_DEP_LIBDIR=${${PROJECT_NAME}_DEP_INSTALL_PREFIX}/lib"
+            -P "${CMAKE_CURRENT_LIST_DIR}/InstallWebViewLoader.cmake"
+        VERBATIM)
+endif ()

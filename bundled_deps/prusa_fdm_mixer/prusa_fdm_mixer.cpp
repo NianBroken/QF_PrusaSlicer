@@ -1,8 +1,5 @@
 /*
  * prusa_fdm_mixer.cpp — Implementation of the prusa-fdm-mixer color mixing model.
- *
- * Copyright (c) Prusa Research s.r.o.
- * MIT License — see LICENSE.
  */
 
 #include "prusa_fdm_mixer.hpp"

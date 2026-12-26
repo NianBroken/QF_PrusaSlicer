@@ -1,13 +1,3 @@
-#/|/ Copyright (c) Prusa Research 2017 - 2023 Tomáš Mészáros @tamasmeszaros, Vojtěch Bubník @bubnikv, Lukáš Matěna @lukasmatena, Filip Sykala @Jony01, Oleksandra Iushchenko @YuSanka, Lukáš Hejl @hejllukas, David Kocík @kocikdav, Enrico Turri @enricoturri1966, Vojtěch Král @vojtechkral
-#/|/ Copyright (c) 2023 Ben Greiner
-#/|/ Copyright (c) 2021 D-mo @dimitry-ishenko
-#/|/ Copyright (c) 2020 Pascal de Bruijn @pmjdebruijn
-#/|/ Copyright (c) 2019 Sam Segers
-#/|/ Copyright (c) 2019 Colin Gilgenbach @hexane360
-#/|/ Copyright (c) 2018 Dan Kortschak
-#/|/
-#/|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-#/|/
 cmake_minimum_required(VERSION 3.13)
 project(QinfenPPS)
 
@@ -626,14 +616,18 @@ if(SLIC3R_BUILD_TESTS)
 endif()
 
 
+configure_file(cmake/project_ownership.js.in project_ownership.js @ONLY)
+
 if (WIN32)
     install(DIRECTORY "${SLIC3R_RESOURCES_DIR}/" DESTINATION "resources")
+    set(SLIC3R_WEB_RESOURCES "resources/web")
 elseif (SLIC3R_FHS)
     # CMAKE_INSTALL_FULL_DATAROOTDIR: read-only architecture-independent data root (share)
     set(SLIC3R_FHS_RESOURCES "${CMAKE_INSTALL_FULL_DATAROOTDIR}/QinfenPPS")
     install(DIRECTORY ${SLIC3R_RESOURCES_DIR}/ DESTINATION ${SLIC3R_FHS_RESOURCES}
         PATTERN "*/udev" EXCLUDE
     )
+    set(SLIC3R_WEB_RESOURCES "${SLIC3R_FHS_RESOURCES}/web")
     install(FILES src/platform/unix/QinfenPPS.desktop DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications)
     install(FILES src/platform/unix/QinfenPPSGcodeviewer.desktop DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications)
     foreach(SIZE 32 128 192)
@@ -650,4 +644,6 @@ else ()
     install(FILES src/platform/unix/QinfenPPS.desktop DESTINATION ${CMAKE_INSTALL_PREFIX}/resources/applications)
     install(FILES src/platform/unix/QinfenPPSGcodeviewer.desktop DESTINATION ${CMAKE_INSTALL_PREFIX}/resources/applications)
     install(DIRECTORY "${SLIC3R_RESOURCES_DIR}/" DESTINATION "${CMAKE_INSTALL_PREFIX}/resources")
+    set(SLIC3R_WEB_RESOURCES "${CMAKE_INSTALL_PREFIX}/resources/web")
 endif ()
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/project_ownership.js" DESTINATION "${SLIC3R_WEB_RESOURCES}")

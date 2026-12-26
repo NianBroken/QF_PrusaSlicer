@@ -1,37 +1,13 @@
 /*
-
 QOI - The "Quite OK Image" format for fast, lossless image compression
 
 Dominic Szablewski - https://phoboslab.org
-
-
--- LICENSE: The MIT License(MIT)
-
-Copyright(c) 2021 Dominic Szablewski
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files(the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and / or sell copies
-of the Software, and to permit persons to whom the Software is furnished to do
-so, subject to the following conditions :
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
 
 -- About
 
 QOI encodes and decodes images in a lossless format. Compared to stb_image and
 stb_image_write QOI offers 20x-50x faster encoding, 3x-4x faster decoding and
 20% better compression.
-
 
 -- Synopsis
 
@@ -56,8 +32,6 @@ qoi_write("image_new.qoi", rgba_pixels, &(qoi_desc){
 qoi_desc desc;
 void *rgba_pixels = qoi_read("image.qoi", &desc, 4);
 
-
-
 -- Documentation
 
 This library provides the following functions;
@@ -76,7 +50,6 @@ you can define QOI_MALLOC and QOI_FREE before including this library.
 
 This library uses memset() to zero-initialize the index. To supply your own
 implementation you can define QOI_ZEROARR before including this library.
-
 
 -- Data Format
 
@@ -122,9 +95,7 @@ presence of an 8-bit tag first.
 
 The byte stream's end is marked with 7 0x00 bytes followed a single 0x01 byte.
 
-
 The possible chunks are:
-
 
 .- QOI_OP_INDEX ----------.
 |         Byte[0]         |
@@ -137,7 +108,6 @@ The possible chunks are:
 
 A valid encoder must not issue 2 or more consecutive QOI_OP_INDEX chunks to the
 same index. QOI_OP_RUN should be used instead.
-
 
 .- QOI_OP_DIFF -----------.
 |         Byte[0]         |
@@ -157,7 +127,6 @@ Values are stored as unsigned integers with a bias of 2. E.g. -2 is stored as
 0 (b00). 1 is stored as 3 (b11).
 
 The alpha value remains unchanged from the previous pixel.
-
 
 .- QOI_OP_LUMA -------------------------------------.
 |         Byte[0]         |         Byte[1]         |
@@ -184,7 +153,6 @@ and a bias of 8 for the red and blue channel.
 
 The alpha value remains unchanged from the previous pixel.
 
-
 .- QOI_OP_RUN ------------.
 |         Byte[0]         |
 |  7  6  5  4  3  2  1  0 |
@@ -197,7 +165,6 @@ The alpha value remains unchanged from the previous pixel.
 The run-length is stored with a bias of -1. Note that the run-lengths 63 and 64
 (b111110 and b111111) are illegal as they are occupied by the QOI_OP_RGB and
 QOI_OP_RGBA tags.
-
 
 .- QOI_OP_RGB ------------------------------------------.
 |         Byte[0]         | Byte[1] | Byte[2] | Byte[3] |
@@ -212,7 +179,6 @@ QOI_OP_RGBA tags.
 
 The alpha value remains unchanged from the previous pixel.
 
-
 .- QOI_OP_RGBA ---------------------------------------------------.
 |         Byte[0]         | Byte[1] | Byte[2] | Byte[3] | Byte[4] |
 |  7  6  5  4  3  2  1  0 | 7 .. 0  | 7 .. 0  | 7 .. 0  | 7 .. 0  |
@@ -224,8 +190,7 @@ The alpha value remains unchanged from the previous pixel.
 8-bit green channel value
 8-bit  blue channel value
 8-bit alpha channel value
-
-*/
+ */
 
 
 /* -----------------------------------------------------------------------------

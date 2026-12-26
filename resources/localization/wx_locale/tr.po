@@ -1,17 +1,8 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-#
-# Translators:
-# Kaya Zeren <kayazeren@gmail.com>, 2013-2014
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2017-08-12 12:53+0300\n"
-"Last-Translator: Kaya Zeren <kayazeren@gmail.com>\n"
-"Language-Team: Turkish (Turkey) (http://www.transifex.com/projects/p/"
 "wxwidgets_unofficial/language/tr_TR/)\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
@@ -20,7 +11,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 2.0.3\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2284,8 +2274,6 @@ msgstr "Sütun %u"
 msgid "Command"
 msgstr "Komut"
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2296,7 +2284,6 @@ msgstr "%d komut satırı değişkeni Unikoda çevrilemediğinden yok sayılacak
 msgid "Common dialog failed with error code %0lx."
 msgstr "Ortak diyalog %0lx hata koduyla sonlandı."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2704,7 +2691,6 @@ msgstr "Geliştirici "
 msgid "Developers"
 msgstr "Geliştiriciler"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2747,7 +2733,6 @@ msgstr "Klasör bulunamadı."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Değişiklikler iptal edilip son kaydedilmiş sürüme dönülsün mü?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2949,8 +2934,6 @@ msgstr "Bulunan kayıt"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Davetiye Zarf 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr "Ortam değişkenleri açılamadı: eksik '%c', konum %u, '%s' içinde."
@@ -3048,8 +3031,6 @@ msgstr "Executive, 7 1/4 x 10 1/2 inç"
 msgid "Expand"
 msgstr "Genişlet"
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr "Kayıt anahtarı verme: \"%s\" dosyası zaten var, üzerine yazılmayacak."
@@ -3194,8 +3175,6 @@ msgstr "İmleç oluşturulamadı."
 msgid "Failed to create directory \"%s\""
 msgstr "\"%s\" klasörü oluşturulamadı"
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3314,7 +3293,6 @@ msgstr "'%s' kilit dosyası incelenemedi"
 msgid "Failed to install signal handler"
 msgstr "İşaret işleyici kurulamadı"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3516,8 +3494,6 @@ msgstr "'%s' eski kilit dosyası silinemedi."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "'%s' kayıt değeri '%s' olarak yeniden adlandırılamadı."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3825,7 +3801,6 @@ msgstr "GIF: GIF görsel biçimi hatası."
 msgid "GIF: not enough memory."
 msgstr "GIF: bellek yetersiz."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4074,14 +4049,12 @@ msgstr "IIF: bilinmeyen hata!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr ""
 "Olabiliyorsa, çıktıyı daraltmak için sayfa ayarlarını değiştirmeyi deneyin."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4089,7 +4062,6 @@ msgstr ""
 "Bu hata raporuna ekleyeceğiniz bir bilgi varsa,\n"
 "lütfen buraya yazın:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4139,7 +4111,6 @@ msgstr "Görsel dosyası %d türünde değil."
 msgid "Image is not of type %s."
 msgstr "Görsel dosyası %s türünde değil."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4693,7 +4664,6 @@ msgstr "Küçük harf Romen rakamları"
 msgid "MDI child"
 msgstr "MDI alt"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5073,8 +5043,6 @@ msgstr "HTML dosyaları için varsayılan uygulama ayarlanmamış."
 msgid "No entries found."
 msgstr "Hiç bir kayıt bulunamadı."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5086,8 +5054,6 @@ msgstr ""
 "Bu kodlamayı kullanmak istiyor musunuz (aksi halde başka bir tane "
 "seçmelisiniz) ?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5852,8 +5818,6 @@ msgstr "Yazdırılıyor..."
 msgid "Printout"
 msgstr "Çıktı"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -5954,8 +5918,6 @@ msgstr "'%s' kayıt anahtarı zaten var."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "'%s' kayıt anahtarı bulunamadığından yeniden adlandırılamıyor."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6179,7 +6141,6 @@ msgstr "Kaydırma çubuğu"
 msgid "Search"
 msgstr "Ara"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6708,8 +6669,6 @@ msgstr "Madde imi karakteri."
 msgid "The character code."
 msgstr "Karakter kodu."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6729,8 +6688,6 @@ msgstr "'%d' pano biçimi bulunamıyor."
 msgid "The default style for the next paragraph."
 msgstr "Sonraki paragraf için varsayılan biçem."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6738,8 +6695,6 @@ msgstr ""
 "'%s' klasörü bulunamadı\n"
 "Şimdi oluşturulsun mu?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6750,8 +6705,6 @@ msgstr ""
 "\n"
 "Buna rağmen yazdırmak istiyor musunuz?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6905,7 +6858,6 @@ msgstr "Önceki ileti bir kez yinelendi."
 msgid "The range to show."
 msgstr "Görüntülenecek aralık."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7036,8 +6988,6 @@ msgstr "'%s' seçeneği için değer belirtilmelidir."
 msgid "The value of the corner radius."
 msgstr "Köşe yarıçapı değeri."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7050,14 +7000,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Dikey öteleme."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Sayfa ayarlanırken bir sorun çıktı: bir varsayılan yazıcı belirlemeniz "
 "gerekebilir."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7072,7 +7020,6 @@ msgstr "Bu bir %s değil."
 msgid "This platform does not support background transparency."
 msgstr "Bu platformda art alan saydamlığı desteklenmiyor."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7080,7 +7027,6 @@ msgstr ""
 "Bu program çok eski bir GTK+ sürümüyle derlenmiş. Lütfen GTK+ 2.12 ya da "
 "üzeri bir sürümle yeniden derleyin."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7091,7 +7037,6 @@ msgid "Thread module initialization failed: failed to create thread key"
 msgstr ""
 "İş parçacığı modülü başlatılamadı: iş parçacığı anahtarı oluşturulamadı"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7195,8 +7140,6 @@ msgstr "%u argümanında tür uyuşmazlığı."
 msgid "Type must have enum - long conversion"
 msgstr "Tür enum - long çevrimini desteklemelidir"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -7954,7 +7897,6 @@ msgstr "Sığdır"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "bir DDEML uygulaması uzun koşu durumu oluşturdu."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -7997,7 +7939,6 @@ msgstr "eşzamanlı itme işlemi isteği zaman aşımına uğradı."
 msgid "a request to end an advise transaction has timed out."
 msgstr "danışma işlemi bitirme isteği zaman aşımına uğradı."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8015,7 +7956,6 @@ msgstr "işlem tamamlanamadı.."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8035,7 +7975,6 @@ msgstr "PostMessage işlevine içsel çağrı yapılamadı. "
 msgid "an internal error has occurred in the DDEML."
 msgstr "DDEML içsel hatası."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8852,10 +8791,6 @@ msgstr "~"
 #~ msgid "Bitmap renderer cannot render value; value type: "
 #~ msgstr "Bitmap görüntüleyici değeri işleyemiyor; değer tipi:"
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "Yeni sütunun kodu oluşturulamadı. En fazla sütun sayısına ulaşılmış "
 #~ "olabilir."
 
 #~ msgid "Column could not be added."
@@ -8930,19 +8865,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "Tarih görüntüleyici değeri işleyemiyor; değer tipi:"
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "%s dosyaları için kullanılan komutu değiştirmek istiyor musunuz (\"%s\" "
-#~ "uzantılı dosyalar) ?\n"
-#~ "Geçerli değer \n"
-#~ "%s, \n"
-#~ "Yeni değer \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -8975,8 +8897,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "Belirtilen konumda sütun bulunamadı."
 
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
 #~ msgstr "Özel veri sütunu için görüntüleyici belirtilmemiş ya da geçersiz."
 
 #~ msgid "No renderer specified for column."
@@ -8988,13 +8908,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "\"%s\" OpenGL işlevi çalıştırılamadı: %s (hata %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Lütfen daha yeni bir comctl32.dll sürümü yükleyin\n"
-#~ "(en az 4.70 sürümü kullanılabilir, %d.%02d sürümü yüklü)\n"
 #~ "yoksa bu program düzgün şekilde çalışamaz."
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -9009,9 +8922,6 @@ msgstr "~"
 #~ msgid "Rendering failed."
 #~ msgstr "Görüntülenemiyor."
 
-#~ msgid ""
-#~ "Setting directory access times is not supported under this OS version"
-#~ msgstr ""
 #~ "Klasör erişim zamanları ayarı bu işletim sistemi sürümünde desteklenmiyor"
 
 #~ msgid "Show hidden directories"
@@ -9023,11 +8933,6 @@ msgstr "~"
 #~ msgid "There is no column or renderer for the specified column index."
 #~ msgstr "Belirtilen sütun dizin için sütun ya da görüntüleyici bulunamadı."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Bu sistem tarih ögelerini desteklemiyor, lütfen comctl32.dll sürümünü "
 #~ "yükseltin"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9130,3 +9035,6 @@ msgstr "~"
 
 #~ msgid "wxWidget's control not initialized."
 #~ msgstr "wxWidget denetimi başlatılamadı."
+
+msgid "Project Ownership"
+msgstr ""

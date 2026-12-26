@@ -1,18 +1,14 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2005-02-16 09:03+0200\n"
-"Last-Translator: InterZone <info@interzone.gr>\n"
-"Language-Team: Tsolakos Stavros <tsolako1@otenet.gr>, Nassos Yiannopoulos "
 "<nassosy@compulink.gr>\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2424,8 +2420,6 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2436,7 +2430,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Η εκτέλεση της εντολής '%s' απέτυχε με σφάλμα: %ul"
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2883,7 +2876,6 @@ msgstr ""
 msgid "Developers"
 msgstr ""
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2928,7 +2920,6 @@ msgstr "Ο κατάλογος δεν υπάρχει."
 msgid "Discard changes and reload the last saved version?"
 msgstr ""
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -3143,8 +3134,6 @@ msgstr "Εισαγωγές(entries) βρέθηκαν"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Φάκελος DL, 110 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, fuzzy, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3251,8 +3240,6 @@ msgstr "Executive, 7 1/4 x 10 1/2 ίντσες"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3404,8 +3391,6 @@ msgstr "Αποτυχία δημιουργίας δείκτη."
 msgid "Failed to create directory \"%s\""
 msgstr "Απέτυχε η δημιουργία καταλόγου '%s'/.gnome."
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3533,7 +3518,6 @@ msgstr "Αποτυχία επιθεώρησης του αρχείου 'κλει�
 msgid "Failed to install signal handler"
 msgstr "Αποτυχία κλεισίματος του χειριστηρίου του αρχείου(file handle)"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3744,8 +3728,6 @@ msgstr ""
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Αποτυχία της μετονομασίας της τιμής μητρώου '%s' σε '%s'."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -4070,7 +4052,6 @@ msgstr "GIF: σφάλμα στην μορφή εικόνας GIF."
 msgid "GIF: not enough memory."
 msgstr "GIF: ανεπαρκής μνήμη."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4316,19 +4297,16 @@ msgstr "IFF: άγνωστο λάθος!!!"
 msgid "ISO-2022-JP"
 msgstr ""
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4375,7 +4353,6 @@ msgstr "Αρχείο εικόνας δεν είναι τύπυ %d."
 msgid "Image is not of type %s."
 msgstr "Αρχείο εικόνας δεν είναι τύπυ %d."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4954,7 +4931,6 @@ msgstr ""
 msgid "MDI child"
 msgstr "MDI παιδί"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5346,8 +5322,6 @@ msgstr ""
 msgid "No entries found."
 msgstr "Δεν βρέθηκαν εισαγωγές(entries)."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5360,8 +5334,6 @@ msgstr ""
 "Θέλετε να χρησιμοποιήσετε αυτή την κωδικοποίηση (διαφορετικά θα πρέπει να "
 "επιλέξετε μία άλλη) ;"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -6184,8 +6156,6 @@ msgstr "Γίνεται εκτύπωση..."
 msgid "Printout"
 msgstr "Εκτύπωση"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6294,8 +6264,6 @@ msgstr "Το κλειδί μητρώου '%s' υπάρχει ήδη."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Το κλειδί μητρώου '%s' δεν υπάρχει, αδύνατη η μετονομασία του."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6531,8 +6499,6 @@ msgstr ""
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: ../src/html/helpwnd.cpp:537
-#, fuzzy
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -7093,8 +7059,6 @@ msgstr ""
 msgid "The character code."
 msgstr ""
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -7114,8 +7078,6 @@ msgstr "O τύπος προχείρου(clipboard format) '%d' δεν υπάρχ
 msgid "The default style for the next paragraph."
 msgstr ""
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -7123,8 +7085,6 @@ msgstr ""
 "Ο κατάλογος '%s' δεν υπάρχει\n"
 "Να δημιουργηθεί τώρα;"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -7132,8 +7092,6 @@ msgid ""
 "Would you like to proceed with printing it nevertheless?"
 msgstr ""
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7303,7 +7261,6 @@ msgstr ""
 msgid "The range to show."
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7442,8 +7399,6 @@ msgstr "Η τιμή για την επιλογή '%s' πρέπει να προσ
 msgid "The value of the corner radius."
 msgstr ""
 
-#: ../src/msw/dialup.cpp:433
-#, fuzzy, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7458,14 +7413,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Δεν ήταν δυνατή η εκκίνηση της εκτύπωσης."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Υπήρξε πρόβλημα κατά την διάρκεια οργάνωσης δελίδας (page setup): ίσως να "
 "χρειαστεί να θέσετε έναν προεπιλεγμένο (default) εκτυπωτή."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7480,13 +7433,11 @@ msgstr "PCX: αυτό δεν είναι αρχείο PCX."
 msgid "This platform does not support background transparency."
 msgstr ""
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
 msgstr ""
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7500,7 +7451,6 @@ msgstr ""
 "Η αρχικοποίηση μονάδας νήματος εκτέλεσης (thread module) απέτυχε: αποτυχία "
 "δημιουργίας κλειδιού νήματος (thread key)"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7612,8 +7562,6 @@ msgstr ""
 msgid "Type must have enum - long conversion"
 msgstr "Ο τύπος πρέπει να έχει μετατροπή enum - long"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8433,7 +8381,6 @@ msgstr "Βέλτιστο ζουμ"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "μια DDEML εφαρμογή έχει δημιουργήσει έναν παρατεταμένο race condition."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8489,7 +8436,6 @@ msgstr ""
 "μία αίτηση για τερματισμό μιας ενημερωτικής(advise) συναλλαγής(transaction) "
 "ξεπέρασε το χρονικό περιθώριο (timed out)"
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8508,7 +8454,6 @@ msgstr "μία συναλλαγή (transaction) απέτυχε."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8528,7 +8473,6 @@ msgstr "μία εσωτερική κλήση στην συνάρτηση (functi
 msgid "an internal error has occurred in the DDEML."
 msgstr "ένα εσωτερικό λάθος συνέβη στο DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -9427,19 +9371,6 @@ msgstr ""
 #~ msgid "Could not set property flags."
 #~ msgstr "Δεν ήταν δυνατή η εκκίνηση της εκτύπωσης."
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Θέλετε να επικαλύψετε την εντολή που χρησιμοποιήθηκε για να %s τα αρχεία "
-#~ "με επέκταση \"%s\" ?\n"
-#~ "Η τρέχουσα τιμή είναι \n"
-#~ "%s, \n"
-#~ "Η νέα τιμή είναι \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9461,13 +9392,6 @@ msgstr ""
 #~ msgid "Number of columns could not be determined."
 #~ msgstr "Το αρχείο δεν μπόρεσε να φορτωθεί."
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Παρακαλώ εγκαταστήστε μια νεότερη έκδοση του comctl32.dll\n"
-#~ "(η ελάχιστη απαραίτητη έκδοση είναι η 4.70 αλλά εσείς έχετε την %d.%02d)\n"
 #~ "διαφορετικά αυτό το πρόγραμμα δεν θα λειτουργήσει κανονικά."
 
 #, fuzzy
@@ -9607,11 +9531,6 @@ msgstr ""
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Η εκτέλεση της εντολής '%s' απέτυχε με σφάλμα: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "Το αρχείο '%s' υπάρχει ήδη.\n"
 #~ "Θέλετε να αντικατασταθεί;"
 
 #~ msgid "Timer creation failed."
@@ -9816,21 +9735,12 @@ msgstr ""
 #~ msgid "Status: "
 #~ msgstr "Κατάσταση: "
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
-#~ msgstr ""
-#~ "Οι εκπροσωπήσεις ροών για μη ροοποιημένα αντικείμενα δεν υποστηρίζονται "
 #~ "ακόμα"
 
 #~ msgid "Subclass '%s' not found for resource '%s', not subclassing!"
 #~ msgstr ""
 #~ "Η υπο-κλάση '%s' δεν βρέθηκε για τον πόρο '%s', δεν θα γίνει subclassing!"
 
-#~ msgid ""
-#~ "The file '%s' couldn't be opened.\n"
-#~ "It has been removed from the most recently used files list."
-#~ msgstr ""
-#~ "Το αρχείο '%s' δεν μπόρεσε να ανοιχτεί.\n"
 #~ "Αφαιρέθηκε από την λίστα με τα πρόσφατα χρησιμοποιημένα αρχεία."
 
 #~ msgid "The path '%s' contains too many \"..\"!"
@@ -9857,10 +9767,6 @@ msgstr ""
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "XRC resource: Δεν είναι δυνατή η δημιουργία bitmap από '%s'."
 
-#, fuzzy
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
-#~ msgstr ""
 #~ "XRC resource: Λανθασμένος καθορισμός χρώματος '%s' για την ιδιότητα '%s'."
 
 #~ msgid "[EMPTY]"
@@ -9910,31 +9816,13 @@ msgstr ""
 #~ msgid "&Print"
 #~ msgstr "&Εκτύπωση"
 
-#~ msgid ""
-#~ ", expected static, #include or #define\n"
-#~ "while parsing resource."
-#~ msgstr ""
-#~ ", αναμενόταν static, #include ή #define\n"
 #~ "κατά την ανάγνωση του πόρου."
 
 #~ msgid "Bitmap resource specification %s not found."
 #~ msgstr "Δεν βρέθηκε ο καθοριμός πόρου bitmap %s"
 
-#~ msgid ""
-#~ "Could not resolve control class or id '%s'. Use (non-zero) integer "
-#~ "instead\n"
-#~ " or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "Δεν ήταν δυνατή η αντιστοίχηση της κλάσης ελέγχου ή του id '%s'. "
-#~ "Χρησιμοποιήστε (μη-μηδενικό) ακέραιο\n"
 #~ " ή μία οδηγία #define (ανατρέξατε στο εγχειρίδιο για λεπτομέρειες)"
 
-#~ msgid ""
-#~ "Could not resolve menu id '%s'. Use (non-zero) integer instead\n"
-#~ "or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "Δεν ήταν δυνατή η αντιστοίχηση του menu id '%s'. Χρησιμοποιήστε (μη-"
-#~ "μηδενικό) ακέραιο\n"
 #~ "ή μία οδηγία #define (ανατρέξατε στο εγχειρίδιο για λεπτομέρειες)"
 
 #, fuzzy
@@ -9951,25 +9839,10 @@ msgstr ""
 #~ msgid "Expected 'char' while parsing resource."
 #~ msgstr "Αναμενόταν 'char' κατά την ανάγνωση του πόρου(resource)."
 
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "Απέτυχε η έυρεση XBM πόρου %s.\n"
 #~ "Ξεχάσατε να χρησιμοποιήσετε το wxResourceLoadBitmapData ;"
 
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadIconData?"
-#~ msgstr ""
-#~ "Απέτυχε η έυρεση XBM πόρου %s.\n"
 #~ "Ξεχάσατε να χρησιμοποιήσετε το wxResourceLoadIconData ;"
 
-#~ msgid ""
-#~ "Failed to find XPM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "Απέτυχε η έυρεση XPM πόρου %s.\n"
 #~ "Ξεχάσατε να χρησιμοποιήσετε το wxResourceLoadBitmapData ;"
 
 #~ msgid "Failed to get clipboard data."
@@ -10076,10 +9949,6 @@ msgstr ""
 #~ msgid "unsupported zip archive"
 #~ msgstr "Μη υποστηριζόμενο συμπιεσμένο αρχείο zip"
 
-#, fuzzy
-#~ msgid ""
-#~ "Failed to get stack backtrace:\n"
-#~ "%s"
 #~ msgstr "Αποτυχία λήψης πορείας στοίβας"
 
 #~ msgid "Loading Grey Ascii PNM image is not yet implemented."
@@ -10097,10 +9966,6 @@ msgstr ""
 #~ msgid "ZIP handler currently supports only local files!"
 #~ msgstr "ο χειριστής ZIP προς το παρόν υποστηρίζει μόνο τοπικά αρχεία!"
 
-#~ msgid ""
-#~ "can't seek on file descriptor %d, large files support is not enabled."
-#~ msgstr ""
-#~ "αδύνατη η αναζήτηση(seek) στον περιγραφέα(descriptor) αρχείου %d, η "
 #~ "υποστήριξη μεγάλων αρχείων δεν είναι ενεργοποιημένη."
 
 #~ msgid "More..."
@@ -10115,10 +9980,6 @@ msgstr ""
 #~ msgid "GetUnusedColour:: No Unused Color in image "
 #~ msgstr "GetUnusedColour:: Κανένα Αχρησιμοποίητο Χρώμα στην εικόνα "
 
-#~ msgid ""
-#~ "Can't create list control window, check that comctl32.dll is installed."
-#~ msgstr ""
-#~ "Δεν είναι δυνατή η δημιουργία του στοιχείου ελέγχου λίστας (list "
 #~ "control). Ελέγξτε ότι το comctl32.dll είναι εγατεστημένο."
 
 #~ msgid "Can't delete value of key '%s'"
@@ -10153,13 +10014,6 @@ msgstr ""
 #~ msgid "Fatal error: exiting"
 #~ msgstr "Μοιραίο σφάλμα: έξοδος"
 
-#~ msgid ""
-#~ "HTML files (*.htm)|*.htm|HTML files (*.html)|*.html|Help books (*.htb)|*."
-#~ "htb|Help books (*.zip)|*.zip|HTML Help Project (*.hhp)|*.hhp|All files (*."
-#~ "*)|*"
-#~ msgstr ""
-#~ "Αρχεία HTML (*.htm)|*.htm|Αρχεία HTML (*.html)|*.html|Βιβλία βοηθείας (*."
-#~ "htb)|*.htb|Βιβλία βοηθείας (*.zip)|*.zip|Project HTML βοήθειας (*.hhp)|*."
 #~ "hhp|Ολα τα αρχεία (*.*)|*"
 
 #~ msgid "Load file"
@@ -10176,3 +10030,6 @@ msgstr ""
 
 #~ msgid "wxDynamicLibrary failed to GetSymbol '%s'"
 #~ msgstr "Αποτυχία του wxDynamicLibrary να κάνει GetSymbol '%s'"
+
+msgid "Project Ownership"
+msgstr ""

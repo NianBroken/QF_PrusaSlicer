@@ -1,10 +1,7 @@
 /*================================================================*/
 /*
- * Author:  Pavel Surynek, 2023 - 2025
- * Company: Prusa Research
- *
  * File:    sequential_decimator.cpp
- *
+
  * Polygon decimator utility (especially for extruder models).
  */
 /*================================================================*/
@@ -52,7 +49,6 @@ void print_IntroductoryMessage(void)
 {
     printf("----------------------------------------------------------------\n");
     printf("Polygon decimation utility\n");
-    printf("(C) 2024 Prusa Research \n");
     printf("================================================================\n");	
 }
 

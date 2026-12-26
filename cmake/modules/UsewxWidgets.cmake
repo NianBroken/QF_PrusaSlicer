@@ -1,9 +1,3 @@
-# PrusaSlicer: this is a direct copy of the UsewxWidgets.cmake module
-# within the original CMake 3.27 distribution
-
-# Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
-# file Copyright.txt or https://cmake.org/licensing for details.
-
 #[=======================================================================[.rst:
 UsewxWidgets
 ------------
@@ -34,11 +28,6 @@ DEPRECATED
 
 
 
-AUTHOR
-
-::
-
-  Jan Woetzel <jw -at- mip.informatik.uni-kiel.de>
 #]=======================================================================]
 
 if   (wxWidgets_FOUND)

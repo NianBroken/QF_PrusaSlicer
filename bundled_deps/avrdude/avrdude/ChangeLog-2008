@@ -1,17 +1,16 @@
-2008-11-20  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-11-20
 
 	* avrdude.h: Change the prototype for usleep() to be more Cygwin-
 	friendly.
 	* ppiwin.c: (Ditto.)
 
-2008-11-06  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-11-06
 
-	Submitted by limor <limor@ladyada.net>
 	* usbtiny.c (usbtiny_cmd): Replace sizeof() by a fixed constant
 	4 for the result array, because otherwise it would take the size
 	of a pointer which miserably fails on 64-bit machines.
 
-2008-11-05  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-11-05
 
 	patch #6609: Using PCI parallel port cards on Windows
 	* ppiwin.c (ppi_open): If the port parameter passed from the
@@ -20,27 +19,27 @@
 	* avrdude.1: Document the change.
 	* doc/avrdude.texi: (Ditto.)
 
-2008-11-04  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-11-04
 
 	bug #22882: Erase Cycle Counter does not work for stk500v2
 	* stk500v2.c (stk500v2_chip_erase,stk500hv_chip_erase): Return
 	the expected 0 for success rather than a protocol-dependant
 	number.
  
-2008-11-04  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-11-04
 
 	bug #22883: Chip Erase performed even with no-write flag (-n)
 	* main.c: Do not erase the chip if both, -e and -n options have
 	been specified.
 
-2008-11-04  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-11-04
 
 	bug #24589: AT90USB64* have wrong signature
 	* avrdude.conf.in: Uncomment the correct, and delete the wrong
 	signature for AT90USB646/647.  Alas, the datasheet has never been
 	corrected for years.
 
-2008-10-31  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-10-31
 
 	* jtagmkII.c: Fix a serious memory corruption that happened when
 	using the JTAG ICE mkII (or AVR Dragon) in ISP mode.  The wrong
@@ -49,12 +48,12 @@
 	* jtagmkII.h: (Ditto.)
 	* stk500v2.c: (Ditto.)
 
-2008-07-29  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-07-29
 
 	* jtagmkII.c: Implement Xmega JTAG support.
 	* jtagmkII_private.h: Add EMULATOR_MODE_JTAG_XMEGA.
 
-2008-07-29  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-07-29
 
 	* main.c: Remember whether the device initialization worked, and
 	allow to continue with -F if it failed yet do not attempt to
@@ -65,13 +64,13 @@
 	* avrdude.1: Document that possible use of the -F option.
 	* doc/avrdude.texi: (Ditto.)
 
-2008-07-29  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-07-29
 
 	* stk500v2.c (stk600_xprog_paged_write): Fix a fatal miscalculation
 	of the number of bytes to be written which caused a malloc chunk
 	corruption.
 
-2008-07-27  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-07-27
 
 	First implementation of ATxmega support.  By now, only the
 	PDI mode of the STK600 is supported.  Single-byte EEPROM
@@ -90,7 +89,7 @@
 	* avrdude.1: Document the changes.
 	* doc/avrdude.texi: (Ditto.)
 
-2008-07-25  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-07-25
 
 	Fix a bunch of warnings.
 	* avr910.c (avr910_paged_load): possible unitialized use of
@@ -101,18 +100,16 @@
 	* usbasp.c (usbasp_transmit): pointer signedness mixup
 	* ser_avrdoper.c (usbGetReport): remove useless pointer deref
 
-2008-07-25  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-07-25
 
-	Contributed by Ville Voipio:
 	patch #6501: New autotools support for avrdude
 	* Makefile.am: add @WINDOWS_DIRS@ to SUBDIR
 	* bootstrap: allow for autconf-2.61 and automake-1.10, too
 	* configure.ac: fix @WINDOWS_DIRS@ recursion, replace
 	AC_PROG_CC by AM_PROG_CC_C_O, for esoteric reasons
 
-2008-06-13  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-06-13
 
-	Contributed by Janos Sallai <janos.sallai@vanderbilt.edu>:
 	patch #6074: added support for crossbow's MIB510 programmer
 	* avrdude.conf.in: Add entry for mib510.
 	* stk500.c: Add special hooks to handle the MIB510 programmer.
@@ -120,34 +117,32 @@
 	goodbye sequence, and uses a fixed block size of 256 bytes.
 	* doc/avrdude.texi: Document support for mib510.
 
-2008-06-07  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-06-07
 
-	Contributed by Klaus Leidinger <klaus@mikrocontroller-projekte.de>:
 	* main.c: Realign verbose messages.
 	* avrpart.c: (Ditto.)
 	* avr910.c: Print the device code selected in verbose mode.
 	* butterfly.c: (Ditto.)
 
-2008-06-07  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-06-07
 
-	Contributed by Klaus Leidinger <klaus@mikrocontroller-projekte.de>:
 	Add check for buffermode feature, and use it if present.  Can be
 	turned off using -x no_blockmode.
 	* avr910.c: Implement buffermode test and usage.
 	* avrdude.1: Document -x no_blockmode.
 	* doc/avrdude.texi: (Ditto.)
 
-2008-03-24  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-03-24
 
 	* usb_libusb.c: #undef interface for Win32
 
-2008-03-24  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-03-24
 
 	* avr910.c: Add support for the -x devcode option.
 	* avrdude.1: Document -x devcode for avr910.
 	* doc/avrdude.texi: (Ditto.)
 
-2008-03-14  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-03-14
 
 	Add initial support for the Atmel STK600, for
 	"classic" AVRs (AT90, ATtiny, ATmega) in both,
@@ -178,7 +173,7 @@
 	* doc/avrdude.texi: Ditto.  Added a new chapter for
 	Programmer Specific Information.
 
-2008-01-26  Joerg Wunsch <j.gnu@uriah.heep.sax.de>
+2008-01-26
 
 	* stk500v2.c (stk500v2_recv): Make length computation unsigned so
 	it cannot accidentally become negative.

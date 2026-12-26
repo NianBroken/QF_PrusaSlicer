@@ -504,7 +504,6 @@
 
 2003-03-11  Theodore A. Roth  <troth@openavr.org>
 
-	* AUTHORS: Updated.
 	* CHANGELOG: Move contents to NEWS and remove file.
 	* ChangeLog: All of the changes for this year.
 	* ChangeLog-2001: All 2001 changes.
@@ -917,7 +916,6 @@
 	build system.
 
 	* .cvsignore: Ignore autoconf files.
-	* AUTHORS: New file.
 	* ChangeLog: New file.
 	* Makefile: Removed file.
 	* Makefile.am: New file.

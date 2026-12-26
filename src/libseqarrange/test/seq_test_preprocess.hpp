@@ -1,10 +1,7 @@
 /*================================================================*/
 /*
- * Author:  Pavel Surynek, 2023 - 2025
- * Company: Prusa Research
- *
  * File:    seq_test_preprocess.hpp
- *
+
  * Object preprocessing for sequential priting via SMT.
  */
 /*================================================================*/

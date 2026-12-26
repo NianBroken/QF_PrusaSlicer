@@ -1,20 +1,15 @@
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2011-03-02 18:30+0900\n"
-"Last-Translator: Suzumizaki-Kimitaka(鈴見咲君高) <suzumizaki@free."
 "japandesign.ne.jp>\n"
-"Language-Team: Japanese <wx-translators@wxwidgets.org>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2332,8 +2327,6 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2344,7 +2337,6 @@ msgstr "コマンドライン引数 %d はユニコードに変換できませ�
 msgid "Common dialog failed with error code %0lx."
 msgstr "共通ダイアログがエラー %0lx で失敗しました。"
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2763,7 +2755,6 @@ msgstr "開発 : "
 msgid "Developers"
 msgstr "開発者"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2806,7 +2797,6 @@ msgstr "ディレクトリーが存在しません。"
 msgid "Discard changes and reload the last saved version?"
 msgstr "変更を破棄して最後に保存したものを読み直しますか?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -3020,8 +3010,6 @@ msgstr "候補が見つかりました"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "封筒 Invite 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3123,8 +3111,6 @@ msgstr "エグゼキュティブ, 7 1/4 x 10 1/2インチ"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3271,8 +3257,6 @@ msgstr "カーソルを作成できませんでした。"
 msgid "Failed to create directory \"%s\""
 msgstr "ディレクトリー \"%s\" を作成できませんでした。"
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3391,7 +3375,6 @@ msgstr "ロックファイル '%s' を検査できませんでした"
 msgid "Failed to install signal handler"
 msgstr "シグナルハンドラーのインストールに失敗しました。"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3593,8 +3576,6 @@ msgstr "失効ロックファイル '%s' を削除できませんでした。"
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "レジストリーの値を '%s' から '%s' に改名できませんでした。"
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3909,7 +3890,6 @@ msgstr "GIF: GIF画像形式にエラーがありました。"
 msgid "GIF: not enough memory."
 msgstr "GIF: メモリ不足です。"
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4160,13 +4140,11 @@ msgstr "IFF: 未対応のエラーが発生しました。"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr "出力結果がより狭い範囲に収まるように印刷設定値を変更してください。"
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4174,7 +4152,6 @@ msgstr ""
 "このバグレポートに関連する追加情報をお持ちの場合は\n"
 "ここに記入頂くことでバグレポートに追加されます:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4225,7 +4202,6 @@ msgstr "画像ファイルは %ld 形式ではないようです。"
 msgid "Image is not of type %s."
 msgstr "画像ファイルは %s 形式ではないようです。"
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4805,7 +4781,6 @@ msgstr "小文字ローマ数字"
 msgid "MDI child"
 msgstr "MDI子ウィンドウ"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5195,8 +5170,6 @@ msgstr "HTMLファイルに対する既定のアプリケーション設定が�
 msgid "No entries found."
 msgstr "項目が見つかりません。"
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5207,8 +5180,6 @@ msgstr ""
 "他のエンコーディング '%s' でありば利用可能です。\n"
 "このエンコーディングを使いますか(そうでなければ別のものを選びます)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5998,8 +5969,6 @@ msgstr "印刷中 ..."
 msgid "Printout"
 msgstr "印刷出力"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6107,8 +6076,6 @@ msgstr "レジストリーキー '%s' はすでに存在します。"
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "改名元に指定されたレジストリーキー '%s' は存在しません。"
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6339,7 +6306,6 @@ msgstr ""
 msgid "Search"
 msgstr "検索"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6884,8 +6850,6 @@ msgstr "行頭文字を指定します。"
 msgid "The character code."
 msgstr "文字コードです。"
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6905,8 +6869,6 @@ msgstr "クリップボード様式 '%d' は存在しません。"
 msgid "The default style for the next paragraph."
 msgstr "次の段落に適用されるスタイルを指定します。"
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6914,8 +6876,6 @@ msgstr ""
 "ディレクトリー '%s' は存在しません\n"
 "作成しますか?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6927,8 +6887,6 @@ msgstr ""
 "\n"
 "ご承知の上で印刷処理を進めますか?"
 
-#: ../src/common/docview.cpp:1202
-#, fuzzy, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7092,7 +7050,6 @@ msgstr "直前のメッセージは %lu 回繰り返されました。"
 msgid "The range to show."
 msgstr "表示する範囲を指定できます。"
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7230,8 +7187,6 @@ msgstr "オプション '%s' とその値は必ず指定してください。"
 msgid "The value of the corner radius."
 msgstr ""
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7245,14 +7200,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "整列方法を設定できませんでした。"
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "ページの準備中に問題が検出されました: 既定のプリンターが未指定なら指定してく"
 "ださい。"
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7269,13 +7222,11 @@ msgstr "PCX: PCXファイルではないようです。"
 msgid "This platform does not support background transparency."
 msgstr ""
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
 msgstr ""
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7287,7 +7238,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "スレッドモジュールの初期化に失敗: スレッドキーを作成できませんでした"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7395,8 +7345,6 @@ msgstr ""
 msgid "Type must have enum - long conversion"
 msgstr "型は列挙からlongへの変換が可能でなくてはなりません。"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8185,7 +8133,6 @@ msgstr "画面に合わせる(&F)"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "DDEML アプリケーションが競合状態の延長として作成されています｡"
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8228,7 +8175,6 @@ msgstr "非同期 poke トランザクションの要求が時間切れになり
 msgid "a request to end an advise transaction has timed out."
 msgstr "advise トランザクション終了の要求が時間切れになりました。"
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8246,7 +8192,6 @@ msgstr "トランザクションが失敗しました。"
 msgid "alt"
 msgstr "Alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8266,7 +8211,6 @@ msgstr "PostMessage関数の内部呼び出しが失敗しました。"
 msgid "an internal error has occurred in the DDEML."
 msgstr "DDEMLの内部エラーが発生しました。"
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -9087,9 +9031,6 @@ msgstr "~"
 #~ msgid "Bitmap renderer cannot render value; value type: "
 #~ msgstr "ビットマップレンダラーが値をレンダリングできません; 値の型:"
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
 #~ "新しい列への識別子を作成できません。作成数が上限に達した可能性があります。"
 
 #~ msgid "Column could not be added."
@@ -9164,18 +9105,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "日付レンダラーが値をレンダリングできません; 値の型:"
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "%s コマンドを拡張子 \"%s\" に適用するときの値を上書きしますか?\n"
-#~ "現在の値 :\n"
-#~ "%s, \n"
-#~ "新しい値 :\n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9208,9 +9137,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "指定された位置には列がありません。"
 
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
-#~ msgstr ""
 #~ "カスタムデータ列に不適切なレンダラーまたは不適切なその型が与えられました。"
 
 #~ msgid "No renderer specified for column."
@@ -9222,13 +9148,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "OpenGL 関数 \"%s\" が失敗: %s (エラー %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "comctl32.dll の新しい版をインストールしてください。\n"
-#~ "4.70 以上の版が必要ですが現在インストールされているのは %d.%02d です｡\n"
 #~ "適切な版がないと正しく動作いたしません。"
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -9243,8 +9162,6 @@ msgstr "~"
 #~ msgid "Rendering failed."
 #~ msgstr "レンダリングに失敗しました。"
 
-#~ msgid ""
-#~ "Setting directory access times is not supported under this OS version"
 #~ msgstr "このバージョンの OS ではディレクトリアクセス時刻を設定できません"
 
 #~ msgid "Show hidden directories"
@@ -9256,11 +9173,6 @@ msgstr "~"
 #~ msgid "There is no column or renderer for the specified column index."
 #~ msgstr "指定された列のレンダラーまたは列そのものが存在しません。"
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "このシステムは、date コントロールに未対応です。comctl32.dllを更新してくだ"
 #~ "さい"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9446,11 +9358,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "コマンド '%s' を実行できませんでした。エラーコード: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "ファイル '%s' はすでに存在します。\n"
 #~ "置き換えますか?"
 
 #~ msgid "HELP"
@@ -9760,11 +9667,6 @@ msgstr "~"
 #~ msgid "Goto Page"
 #~ msgstr "ページ番号指定"
 
-#~ msgid ""
-#~ "HTML pagination algorithm generated more than the allowed maximum number "
-#~ "of pages and it can't continue any longer!"
-#~ msgstr ""
-#~ "HTMLのページ化アルゴリズムが出力可能数より多くのページを生成しました。生成"
 #~ "を中断します。"
 
 #~ msgid "I64"
@@ -9800,24 +9702,10 @@ msgstr "~"
 #~ msgid "SHIFT-JIS"
 #~ msgstr "SHIFT-JIS"
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
-#~ msgstr ""
-#~ "ストリーム化されていないオブジェクトへのストリーム委譲は実装されていませ"
 #~ "ん。"
 
-#~ msgid ""
-#~ "The data format for the GET-direction of the to be added data object "
-#~ "already exists"
-#~ msgstr ""
-#~ "追加しようとしているデータオブジェクトのGET方向に関するデータ様式はすでに"
 #~ "存在します。"
 
-#~ msgid ""
-#~ "The data format for the SET-direction of the to be added data object "
-#~ "already exists"
-#~ msgstr ""
-#~ "追加しようとしているデータオブジェクトのSET方向に関するデータ様式はすでに"
 #~ "存在します。"
 
 #~ msgid "The file '%s' doesn't exist and couldn't be opened."
@@ -9892,11 +9780,6 @@ msgstr "~"
 #~ msgid "&Print"
 #~ msgstr "印刷 (&P)"
 
-#~ msgid ""
-#~ ", expected static, #include or #define\n"
-#~ "while parsing resource."
-#~ msgstr ""
-#~ "を見つけましたが static, #include, #defineの\n"
 #~ "どれでもありません｡"
 
 #~ msgid "Archive doesnt contain #SYSTEM file"
@@ -9935,19 +9818,8 @@ msgstr "~"
 #~ msgid "Could not find resource include file %s."
 #~ msgstr "リソースインクルードファイル %s が見つかりません。"
 
-#~ msgid ""
-#~ "Could not resolve control class or id '%s'. Use (non-zero) integer "
-#~ "instead\n"
-#~ " or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "制御クラスまたは識別子 '%s' を解決できません。\n"
 #~ "0以外の整数を使うか #defineを用いてください (説明書の注意参照) 。"
 
-#~ msgid ""
-#~ "Could not resolve menu id '%s'. Use (non-zero) integer instead\n"
-#~ "or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "識別子 '%s' を解決できません。\n"
 #~ "0以外の整数を使うか #define を用いてください (説明書の注意参照) 。"
 
 #~ msgid "Could not unlock mutex"
@@ -9977,25 +9849,10 @@ msgstr "~"
 #~ msgid "Failed to connect to session manager: %s"
 #~ msgstr "セッションマネージャへの接続に失敗しました: %s"
 
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "XBM リソース %s が見つかりません。\n"
 #~ "wxResourceLoadBitmapData を使うのを忘れていませんか?"
 
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadIconData?"
-#~ msgstr ""
-#~ "XBM リソース %s が見つかりません。\n"
 #~ "wxResourceLoadIconData を使うのを忘れていませんか?"
 
-#~ msgid ""
-#~ "Failed to find XPM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "XPM リソース %s が見つかりません。\n"
 #~ "wxResourceLoadBitmapData を使うのを忘れていませんか?"
 
 #~ msgid "Failed to get clipboard data."
@@ -10079,9 +9936,6 @@ msgstr "~"
 #~ msgid "Sorry, could not save this file."
 #~ msgstr "ファイルを保存することができませんでした。"
 
-#~ msgid ""
-#~ "Sorry, docking is not supported for ports other than wxMSW, wxMac and "
-#~ "wxGTK"
 #~ msgstr "ドッキングに対応しているのは wxMSW, wxMac, wxGTK だけです"
 
 #~ msgid "Sorry, print preview needs a printer to be installed."
@@ -10104,11 +9958,6 @@ msgstr "~"
 #~ msgid "TIFF library warning."
 #~ msgstr "TIFFライブラリーの警告。"
 
-#~ msgid ""
-#~ "This system doesn't support date picker control, please upgrade your "
-#~ "version of comctl32.dll"
-#~ msgstr ""
-#~ "お使いのシステムは date picker コントロールに未対応です。comctl32.dll を新"
 #~ "しいものに更新してください"
 
 #~ msgid "Trying to solve a NULL hostname: giving up"
@@ -10194,3 +10043,6 @@ msgstr "~"
 
 #~ msgid "wxSocket: unknown event!."
 #~ msgstr "wxSocket: 未対応のイベントです。"
+
+msgid "Project Ownership"
+msgstr ""

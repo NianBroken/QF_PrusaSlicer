@@ -1,7 +1,3 @@
-///|/ Copyright (c) Prusa Research 2017 - 2022 Tomáš Mészáros @tamasmeszaros, Vojtěch Bubník @bubnikv, Filip Sykala @Jony01
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #ifndef slic3r_MutablePriorityQueue_hpp_
 #define slic3r_MutablePriorityQueue_hpp_
 
@@ -207,7 +203,6 @@ inline void MutablePriorityQueue<T, LessPredicate, IndexSetter, ResetIndexWhenRe
 // Mostly copied from the following great source:
 // https://playfulprogramming.blogspot.com/2015/08/cache-optimizing-priority-queue.html
 // https://github.com/rollbear/prio_queue/blob/master/prio_queue.hpp
-// original source Copyright Björn Fahller 2015, Boost Software License, Version 1.0, http://www.boost.org/LICENSE_1_0.txt
 template <std::size_t blocking>
 struct SkipHeapAddressing
 {

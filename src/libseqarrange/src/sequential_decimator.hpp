@@ -1,10 +1,7 @@
 /*================================================================*/
 /*
- * Author:  Pavel Surynek, 2023 - 2025
- * Company: Prusa Research
- *
  * File:    sequential_decimator.hpp
- *
+
  * Polygon decimator utility (especially for extruder models).
  */
 /*================================================================*/

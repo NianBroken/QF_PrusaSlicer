@@ -1,17 +1,10 @@
-/**
+/*
  * @preserve jquery.layout 1.3.0 - Release Candidate 30.51
  * $Date$
  * $Rev: 303005 $
- *
- * Copyright (c) 2012 
- *   Fabrizio Balliano (http://www.fabrizioballiano.net)
- *   Kevin Dalman (http://allpro.net)
- *
- * Dual licensed under the GPL (http://www.gnu.org/licenses/gpl.html)
- * and MIT (http://www.opensource.org/licenses/mit-license.php) licenses.
- *
+
  * Changelog: http://layout.jquery-dev.net/changelog.cfm#1.3.0.rc30.5
- *
+
  * Docs: http://layout.jquery-dev.net/documentation.html
  * Tips: http://layout.jquery-dev.net/tips.html
  * Help: http://groups.google.com/group/jquery-ui-layout
@@ -4716,19 +4709,13 @@ $.fn.layout = function (opts) {
 
 
 
-/**
+/*
  * jquery.layout.state 1.0
  * $Date$
- *
- * Copyright (c) 2010 
- *   Kevin Dalman (http://allpro.net)
- *
- * Dual licensed under the GPL (http://www.gnu.org/licenses/gpl.html)
- * and MIT (http://www.opensource.org/licenses/mit-license.php) licenses.
- *
+
  * @dependancies: UI Layout 1.3.0.rc30.1 or higher
  * @dependancies: $.ui.cookie (above)
- *
+
  * @support: http://groups.google.com/group/jquery-ui-layout
  */
 /*
@@ -5072,20 +5059,14 @@ $.layout.onUnload.push( $.layout.state._unload );
 
 
 
-/**
+/*
  * jquery.layout.buttons 1.0
  * $Date$
- *
- * Copyright (c) 2010 
- *   Kevin Dalman (http://allpro.net)
- *
- * Dual licensed under the GPL (http://www.gnu.org/licenses/gpl.html)
- * and MIT (http://www.opensource.org/licenses/mit-license.php) licenses.
- *
+
  * @dependancies: UI Layout 1.3.0.rc30.1 or higher
- *
+
  * @support: http://groups.google.com/group/jquery-ui-layout
- *
+
  * Docs: [ to come ]
  * Tips: [ to come ]
  */
@@ -5354,20 +5335,14 @@ $.layout.onLoad.push(  $.layout.buttons._load );
 
 
 
-/**
+/*
  * jquery.layout.browserZoom 1.0
  * $Date$
- *
- * Copyright (c) 2012 
- *   Kevin Dalman (http://allpro.net)
- *
- * Dual licensed under the GPL (http://www.gnu.org/licenses/gpl.html)
- * and MIT (http://www.opensource.org/licenses/mit-license.php) licenses.
- *
+
  * @dependancies: UI Layout 1.3.0.rc30.1 or higher
- *
+
  * @support: http://groups.google.com/group/jquery-ui-layout
- *
+
  * @todo: Extend logic to handle other problematic zooming in browsers
  * @todo: Add hotkey/mousewheel bindings to _instantly_ respond to these zoom event
  */

@@ -20,10 +20,10 @@
 * avrdude: Like ad-mesh, many customization, need to be in the source tree.
 * clipper: An important library we have to have full control over it. We also have some slicer specific modifications.
 * glu-libtess: This is an extract of the mesa/glu library not officially available as a package.
-* imgui: no packages for debian, author suggests using in the source tree
-* miniz: No packages, author suggests using in the source tree
+* imgui: bundled in the source tree
+* miniz: bundled in the source tree
 * qhull: libqhull-dev does not contain libqhullcpp => link errors. Until it is fixed, we will use the builtin version. https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=925540
-* semver: One module C library, author expects to use clib for installation. No packages.
+* semver: bundled C library for semantic versions.
 
 ## Header only
 * igl

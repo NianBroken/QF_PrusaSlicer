@@ -1,14 +1,8 @@
-# translation of wxstd_gl_ES.po to Galician
-# Leandro Regueiro <leandro.regueiro@gmail.com>, 2006.
-# Nuria Andión <nandiez@gmail.com>, 2013.
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2013-11-01 21:34+0100\n"
-"Last-Translator: Nuria Andión <nandiez@gmail.com>\n"
-"Language-Team: Proxecto Trasno <proxecto@trasno.net>\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -17,7 +11,6 @@ msgstr ""
 "X-Generator: Poedit 1.5.7\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2298,8 +2291,6 @@ msgstr "Engadir columna"
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2312,7 +2303,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Fallo no diálogo común co código de erro %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2730,7 +2720,6 @@ msgstr "Desenvolvido por "
 msgid "Developers"
 msgstr "Desenvolvedores"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2773,7 +2762,6 @@ msgstr "O cartafol non existe."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Omitir os cambios e cargar a última versión gardada?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2981,8 +2969,6 @@ msgstr "Entradas atopadas"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Sobre de invitación 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3083,8 +3069,6 @@ msgstr "Executivo, 7 1/4 x 10 1/2 polgadas"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3231,8 +3215,6 @@ msgstr "Fallo ao crear un cursor."
 msgid "Failed to create directory \"%s\""
 msgstr "Erro ao crear o cartafol \"%s\""
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3353,7 +3335,6 @@ msgstr "Erro ao inspeccionar ficheiro de bloqueo '%s'"
 msgid "Failed to install signal handler"
 msgstr "Erro ao instalar manexador de sinal"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3555,8 +3536,6 @@ msgstr "Erro ao eliminar o ficheiro de bloqueo obsoleto '%s'."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Erro ao renomear o valor de rexistro '%s' a '%s'."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3869,7 +3848,6 @@ msgstr "GIF: erro no formato da imaxe GIF."
 msgid "GIF: not enough memory."
 msgstr "GIF: memoria insuficiente."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4121,7 +4099,6 @@ msgstr "IFF: erro descoñecido!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
@@ -4129,7 +4106,6 @@ msgstr ""
 "Se é posíbel, intente cambiar os parámetros de deseño para facer a impresión "
 "máis estreita."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4137,7 +4113,6 @@ msgstr ""
 "Se ten algunha información adicional sobre este informe de erros,\n"
 "por favor, insíraa aquí e se engadirá:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4189,7 +4164,6 @@ msgstr "O ficheiro de imaxe non é do tipo %d."
 msgid "Image is not of type %s."
 msgstr "A imaxe non é do tipo %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4761,7 +4735,6 @@ msgstr "Núeros romanos en minúscula"
 msgid "MDI child"
 msgstr "Fillo MDI"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5142,8 +5115,6 @@ msgstr "Non hai aplicación predeterminada para ficheiros HTML."
 msgid "No entries found."
 msgstr "Non se atoparon entradas."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5154,8 +5125,6 @@ msgstr ""
 "pero a codificación alternativa '%s' está dispoñíbel.\n"
 "Quere utilizar esta configuración? (Se non é así deberá elixir outra)"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5930,8 +5899,6 @@ msgstr "Imprimindo..."
 msgid "Printout"
 msgstr "Saída de impresión"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6035,8 +6002,6 @@ msgstr "A clave do rexistro '%s' xa existe."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "A clave do rexistro '%s' non existe, non se puido renomear."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6263,7 +6228,6 @@ msgstr ""
 msgid "Search"
 msgstr "Buscar"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6799,8 +6763,6 @@ msgstr "O caracter das viñetas."
 msgid "The character code."
 msgstr "O código do caracter."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6821,8 +6783,6 @@ msgstr "O formato '%d' do portapapeis non existe."
 msgid "The default style for the next paragraph."
 msgstr "O estilo predeterminado para o seguinte parágrafo."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6830,8 +6790,6 @@ msgstr ""
 "O cartafol '%s' non existe\n"
 "Desexa crealo agora?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6843,8 +6801,6 @@ msgstr ""
 "\n"
 "Quere continuar coa impresión en calquera caso?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7000,7 +6956,6 @@ msgstr "A mensaxe anterior repetida unha vez."
 msgid "The range to show."
 msgstr "O rango para amosar."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7132,8 +7087,6 @@ msgstr "Debe especificarse o valor para a opción '%s'."
 msgid "The value of the corner radius."
 msgstr ""
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7148,14 +7101,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Activar aliñamento vertical."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Houbo un problema mentres se configuraba a páxina: cómpre estabelecer unha "
 "impresora predeterminada."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7172,7 +7123,6 @@ msgstr "Isto non é un %s."
 msgid "This platform does not support background transparency."
 msgstr "Esta plataforma non admite a transparencia de fondo."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7180,7 +7130,6 @@ msgstr ""
 "Este programa compilouse cunha versión moi antiga de GTK+. Por favor, "
 "utilice GTK+ 2.12 ou posterior."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7194,7 +7143,6 @@ msgstr ""
 "Erro ao inicar o módulo de fíos de execución: non se puido crear clave de "
 "fíos"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7302,8 +7250,6 @@ msgstr "Os tipos non coinciden no argumento %u."
 msgid "Type must have enum - long conversion"
 msgstr "O tipo debe ter un conversor enum - long"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8069,7 +8015,6 @@ msgstr "Axustar zoom"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "un aplicativo DDEML creou unha situación de posíbel inconsistencia."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8112,7 +8057,6 @@ msgstr "expirou unha solicitude de transacción síncrona de asignación."
 msgid "a request to end an advise transaction has timed out."
 msgstr "expirou unha solicitude de fin de transacción de aviso."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8130,7 +8074,6 @@ msgstr "erro nunha transacción."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8150,7 +8093,6 @@ msgstr "erro nunha chamada interna á función PostMessage."
 msgid "an internal error has occurred in the DDEML."
 msgstr "ocorreu un erro interno no DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8971,9 +8913,6 @@ msgstr "~"
 #~ msgid "Bitmap renderer cannot render value; value type: "
 #~ msgstr "O renderizador do mapa de bits non pode xerar valor; tipo de valor:"
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
 #~ "Non se pode crear nova columna. Probabelmente acadouse o número máximo."
 
 #~ msgid "Column could not be added."
@@ -9048,19 +8987,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "O renderizador de datos non pode xerar valor; tipo de valor:"
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Quere sobreescribir o comando utilizado nos ficheiros %s coa extensión "
-#~ "\"%s\"? \n"
-#~ "O valor actual é \n"
-#~ "%s, \n"
-#~ "Novo valor é \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9094,10 +9020,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "Non hai columna para a posición de columna existente especificada."
 
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
-#~ msgstr ""
-#~ "Non hai renderizador ou non é válido para a columna de datos "
 #~ "personalizados."
 
 #~ msgid "No renderer specified for column."
@@ -9109,13 +9031,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "Función \"%s\" de OpenGL fallou: %s (erro %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Por favor, instale unha versión máis nova de comctl32.dll\n"
-#~ "(precisa polo menos a versión 4.70 pero Vd. ten %d.%02d)\n"
 #~ "ou este programa non funcionará correctamente."
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -9131,10 +9046,6 @@ msgstr "~"
 #~ msgid "Rendering failed."
 #~ msgstr "Erro de renderización."
 
-#~ msgid ""
-#~ "Setting directory access times is not supported under this OS version"
-#~ msgstr ""
-#~ "Estabelecer os tempos de acceso do cartafol non está permitido nesta "
 #~ "versión de OS"
 
 #~ msgid "Show hidden directories"
@@ -9147,11 +9058,6 @@ msgstr "~"
 #~ msgstr ""
 #~ "Non hai columna nin renderizador para o índice de columnas especificado."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "O sistema non é compatíbel co control de datas. Por favor, actualice a "
 #~ "versión de comctl32.dll"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9329,11 +9235,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Fallou a execución do comando '%s' co erro: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "O ficheiro '%s' xa existe.\n"
 #~ "Desexa substituílo?"
 
 #~ msgid "HELP"
@@ -9714,12 +9615,6 @@ msgstr "~"
 #~ msgid "TIFF library warning."
 #~ msgstr "Advertencia da librería TIFF."
 
-#, fuzzy
-#~ msgid ""
-#~ "The file '%s' couldn't be opened.\n"
-#~ "It has been removed from the most recently used files list."
-#~ msgstr ""
-#~ "El fichero '%s' no pudo abrirse.\n"
 #~ "Ha sido borrado de la lista de archivos recientes."
 
 #, fuzzy
@@ -9755,11 +9650,6 @@ msgstr "~"
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "Recurso XRC: No se puede crear el mapa de bits de '%s'."
 
-#, fuzzy
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
-#~ msgstr ""
-#~ "Recurso XRC: Especificación de color '%s' incorrecta para la propiedad "
 #~ "'%s'."
 
 #, fuzzy
@@ -9825,34 +9715,14 @@ msgstr "~"
 #~ msgid "*** It can be found in \"%s\"\n"
 #~ msgstr "*** Pode atoparse en \"%s\"\n"
 
-#, fuzzy
-#~ msgid ""
-#~ ", expected static, #include or #define\n"
-#~ "while parsing resource."
-#~ msgstr ""
-#~ ", se esperaba estático, #include o #define\n"
 #~ "al analizar recurso."
 
 #, fuzzy
 #~ msgid "Bitmap resource specification %s not found."
 #~ msgstr "Especificación de recurso de mapa de bits %s no encontrada."
 
-#, fuzzy
-#~ msgid ""
-#~ "Could not resolve control class or id '%s'. Use (non-zero) integer "
-#~ "instead\n"
-#~ " or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "No se pudo resolver la clase de control o el id '%s'. Use un entero "
-#~ "distinto de cero\n"
 #~ " o proporcione el #define (vea las advertencias del manual)"
 
-#, fuzzy
-#~ msgid ""
-#~ "Could not resolve menu id '%s'. Use (non-zero) integer instead\n"
-#~ "or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "No se pudo resolver el id de menú '%s'. Use un entero distinto de cero\n"
 #~ " o proporcione el #define (vea las advertencias del manual)"
 
 #, fuzzy
@@ -9868,28 +9738,10 @@ msgstr "~"
 #~ msgid "Expected 'char' while parsing resource."
 #~ msgstr "Esperábase 'char' mentres se analizaba o recurso."
 
-#, fuzzy
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "Error al buscar el recurso XBM %s. \n"
 #~ "¿Olvidó usar xwResourceLoadBitmapData?"
 
-#, fuzzy
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadIconData?"
-#~ msgstr ""
-#~ "Error al buscar el recurso XBM %s. \n"
 #~ "¿Olvidó usar wxResourceLoadIconData?"
 
-#, fuzzy
-#~ msgid ""
-#~ "Failed to find XPM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "Error al buscar el recurso XPM %s. \n"
 #~ "¿Olvidó usar wxResourceLoadBitmapData?"
 
 #~ msgid "Failed to get clipboard data."
@@ -10013,3 +9865,6 @@ msgstr "~"
 
 #~ msgid "unsupported zip archive"
 #~ msgstr "arquivo zip non soportado"
+
+msgid "Project Ownership"
+msgstr ""

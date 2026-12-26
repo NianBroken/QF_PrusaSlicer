@@ -1,7 +1,6 @@
 #ifndef IGL_PLY_H
 #define IGL_PLY_H
 /*
-
 Header for PLY polygon files.
 
 - Greg Turk, March 1994
@@ -17,27 +16,9 @@ have as properties three floating-point values x,y,z and three unsigned
 chars for red, green and blue.
 
 ---------------------------------------------------------------
-
-Copyright (c) 1994 The Board of Trustees of The Leland Stanford
-Junior University.  All rights reserved.   
-  
-Permission to use, copy, modify and distribute this software and its   
-documentation for any purpose is hereby granted without fee, provided   
-that the above copyright notice and this permission notice appear in   
-all copies of this software and that you do not sell the software.   
-  
-THE SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,   
-EXPRESS, IMPLIED OR OTHERWISE, INCLUDING WITHOUT LIMITATION, ANY   
-WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.   
-
-*/
+ */
 
 /*
---------------------------------------------------------------------------------
-Joao Fradinho Oliveira, July 2005
-Copyright (c) 2005 University College London 
-copyright conditions as above
-
 update for ply reading of multi OS ply files, in any OS (Unix, Macintosh, PC)
 --------------------------------------------------------------------------------
 
@@ -50,12 +31,10 @@ read with this binary mode.
 
 * code tested on pc and mac
 
-
 get_words
 
 * was changed to handle line breaks in UNIX, MACINTOSH, PC, it resets the file pointer
 accordingly for the next read.
-
 
 NOTES:
 The ply file, has always an ascii part for the header, and a binary or ascii
@@ -66,8 +45,7 @@ on a macintosh, with \r, and on a pc with \r\n  <--2 unsigned chars, 2 bytes, in
 
 get_words allows reading of any OS, text editors such as BBEdit do not save the linebreaks
 properly to target OSs with binary files.  
-
-*/
+ */
 
 #ifndef __PLY_H__
 #define __PLY_H__
@@ -250,7 +228,6 @@ inline int equal_strings(const char *, const char *);
 }
 #endif /* !__PLY_H__ */
 /*
-
 The interface routines for reading and writing PLY polygon files.
 
 Greg Turk, February 1994
@@ -268,20 +245,7 @@ have as properties the floating-point values x,y,z and the three unsigned
 chars representing red, green and blue.
 
 ---------------------------------------------------------------
-
-Copyright (c) 1994 The Board of Trustees of The Leland Stanford
-Junior University.  All rights reserved.   
-  
-Permission to use, copy, modify and distribute this software and its   
-documentation for any purpose is hereby granted without fee, provided   
-that the above copyright notice and this permission notice appear in   
-all copies of this software and that you do not sell the software.   
-  
-THE SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,   
-EXPRESS, IMPLIED OR OTHERWISE, INCLUDING WITHOUT LIMITATION, ANY   
-WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.   
-
-*/
+ */
 
 /*
 --------------------------------------------------------------------------------

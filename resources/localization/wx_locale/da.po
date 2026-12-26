@@ -1,16 +1,8 @@
-# Danish translation for wxWidgets.
-# Copyright (C) 2016 wxWidgets development team
-# This file is distributed under the same license as the wxWidgets package.
-# scootergrisen, 2016-2017.
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.0\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2017-07-26 00:00+0000\n"
-"Last-Translator: scootergrisen\n"
-"Language-Team: Danish\n"
 "Language: da\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +11,6 @@ msgstr ""
 "X-Language: da_DK\n"
 "X-Source-Language: C\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2285,8 +2276,6 @@ msgstr "Kolonne %u"
 msgid "Command"
 msgstr "Kommando"
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2298,7 +2287,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Almindelig dialog fejlede med fejlkode %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2708,7 +2696,6 @@ msgstr "Udviklet af "
 msgid "Developers"
 msgstr "Udviklere"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2751,7 +2738,6 @@ msgstr "Mappen findes ikke."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Forkast ændringer og genindlæs den sidst gemte version?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2953,8 +2939,6 @@ msgstr "Indgange fundet"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Konvolut invitation 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3053,8 +3037,6 @@ msgstr "Executive, 7 1/4 x 10 1/2 tommer"
 msgid "Expand"
 msgstr "Fold ud"
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3201,8 +3183,6 @@ msgstr "Kunne ikke oprette markør."
 msgid "Failed to create directory \"%s\""
 msgstr "Kunne ikke oprette mappen \"%s\""
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3322,7 +3302,6 @@ msgstr "Kunne ikke inspicere låsfilen \"%s\""
 msgid "Failed to install signal handler"
 msgstr "Kunne ikke installere signalbehandler"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3524,8 +3503,6 @@ msgstr "Kunne ikke fjerne gammel låsfil \"%s\"."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Kunne ikke omdøbe registreringsværdi \"%s\" til \"%s\"."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3832,7 +3809,6 @@ msgstr "GIF: fejl i GIF billedformat."
 msgid "GIF: not enough memory."
 msgstr "GIF: ikke nok ledig hukommelse."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4079,7 +4055,6 @@ msgstr "IFF: ukendt fejl!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
@@ -4087,7 +4062,6 @@ msgstr ""
 "Hvis det er muligt, så prøv at ændre layout-parametrene, så udskriften "
 "bliver smallere."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4095,7 +4069,6 @@ msgstr ""
 "Hvis du har yderligere oplysninger til fejlfindingsrapporten, \n"
 "så skriv dem venligst her og de vil blive vedhæftet rapporten:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4146,7 +4119,6 @@ msgstr "Billedfilen er ikke af type %d."
 msgid "Image is not of type %s."
 msgstr "Billedet er ikke af typen %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4700,7 +4672,6 @@ msgstr "Små romertal"
 msgid "MDI child"
 msgstr "MDI-barn"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5081,8 +5052,6 @@ msgstr "Intet standardprogram konfigureret for HTML-filer."
 msgid "No entries found."
 msgstr "Ingen indgange fundet."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5093,8 +5062,6 @@ msgstr ""
 "men en alternativ kodning \"%s\" er tilgængelig.\n"
 "Vil du bruge denne kodning (eller skal du vælge en anden)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5858,8 +5825,6 @@ msgstr "Udskriver..."
 msgid "Printout"
 msgstr "Udskrift"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -5961,8 +5926,6 @@ msgstr "Registreringsnøglen \"%s\" findes allerede."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Registreringsnøglen \"%s\" findes ikke og kan ikke omdøbes."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6187,7 +6150,6 @@ msgstr "Rullebjælke"
 msgid "Search"
 msgstr "Søg"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6714,8 +6676,6 @@ msgstr "Punkttegn."
 msgid "The character code."
 msgstr "Tegnkode."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6735,8 +6695,6 @@ msgstr "Udklipsholderformat \"%d\" findes ikke."
 msgid "The default style for the next paragraph."
 msgstr "Standardtypografi for næste afsnit."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6744,8 +6702,6 @@ msgstr ""
 "Mappen \"%s\" findes ikke\n"
 "Opret den nu?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6757,8 +6713,6 @@ msgstr ""
 "\n"
 "Vil du alligevel fortsætte med udskrivningen?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6913,7 +6867,6 @@ msgstr "Den forrige meddelelse gentaget én gang."
 msgid "The range to show."
 msgstr "Område, der skal vises."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7044,8 +6997,6 @@ msgstr "Værdien til tilvalget \"%s\" skal angives."
 msgid "The value of the corner radius."
 msgstr "Værdien af hjørneradius."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7059,12 +7010,10 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Den lodrette forskydning."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr "Problem ved sideopsætning: du skal muligvis vælge en standardprinter."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7081,7 +7030,6 @@ msgstr "Dette er ikke nogen %s."
 msgid "This platform does not support background transparency."
 msgstr "Denne platform understøtter ikke gennemsigtig baggrund."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7089,7 +7037,6 @@ msgstr ""
 "Dette program blev kompileret med en for gammel version af GTK+. Genbyg "
 "venligst med GTK+ 2.12 eller nyere."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7101,7 +7048,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Trådmodul initialisering fejlede: kunne ikke oprette trådnøgle"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7209,8 +7155,6 @@ msgstr "Type uoverensstemmelse i argument %u."
 msgid "Type must have enum - long conversion"
 msgstr "Type skal have enum - long-konvertering"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -7968,7 +7912,6 @@ msgstr "Zoom tilpasset"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "en DDEML-applikation har lavet en forlænget race condition."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8011,7 +7954,6 @@ msgstr "en anmodning om en synkron poke-transaktion fik timeout."
 msgid "a request to end an advise transaction has timed out."
 msgstr "en anmodning om at afslutte en advise-transaktion fik timeout."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8029,7 +7971,6 @@ msgstr "en transaktion fejlede."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8049,7 +7990,6 @@ msgstr "et internt kald til PostMessage-funktionen fejlede. "
 msgid "an internal error has occurred in the DDEML."
 msgstr "intern fejl opstået i DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8855,3 +8795,6 @@ msgstr "zlib fejl %d"
 #: ../src/richtext/richtextbulletspage.cpp:288
 msgid "~"
 msgstr "~"
+
+msgid "Project Ownership"
+msgstr ""

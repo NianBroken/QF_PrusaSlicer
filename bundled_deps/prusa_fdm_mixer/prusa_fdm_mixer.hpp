@@ -1,30 +1,27 @@
 /*
  * prusa_fdm_mixer.hpp — Predicts the apparent color of FDM filament mixes.
- *
+
  * The prusa-fdm-mixer model, calibrated against measured prints. Produces
  * predictions with a median ΔE2000 of ~5.7 against real samples
  * (Linear RGB ~14.5 for comparison).
- *
+
  * Drop-in usage in PrusaSlicer / OrcaSlicer / any C++17 project:
- *
+
  *     #include "prusa_fdm_mixer.hpp"
- *
+
  *     std::vector<prusa_fdm_mixer::Part> parts = {
  *         { "#007a9d", 0.75 },   // 75% azure blue
  *         { "#f6b921", 0.25 },   // 25% yellow
  *     };
  *     std::string mixed_hex = prusa_fdm_mixer::mix(parts);
  *     // mixed_hex == "#XXXXXX" — predicted apparent color
- *
+
  * Properties:
  *   - Gradient-safe: a part with ratio 1.0 returns that part's hex exactly.
  *   - Smooth: small ratio changes produce small color changes.
  *   - Works for 2 or 3+ components; ratios should sum to 1.
- *
+
  * No external dependencies beyond the C++ standard library.
- *
- * Copyright (c) Prusa Research s.r.o.
- * MIT License — see LICENSE.
  */
 
 #ifndef PRUSA_FDM_MIXER_HPP

@@ -1,8 +1,5 @@
 /*
  * semver.c
- *
- * Copyright (c) 2015-2017 Tomas Aparicio
- * MIT licensed
  */
 
 #include <stdio.h>

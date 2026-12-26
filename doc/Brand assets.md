@@ -27,7 +27,7 @@ python -X utf8 build-utils/generate_brand_assets.py --check
 
 ## 打包 Windows x64
 
-完成带图形界面与 STEP 支持的 Visual Studio x64 Release 构建后，在 PowerShell 7 中调用打包入口。构建目录应含有 CMake 生成的安装脚本，依赖目录应为 CMake 的依赖构建目录。入口使用已安装的 CMake、NSIS、7-Zip 和 Visual Studio x64 运行库。
+完成带图形界面与 STEP 支持的 Visual Studio x64 Release 构建后，在 PowerShell 7 中调用打包入口。构建目录应含有 CMake 生成的安装脚本，依赖目录应为 CMake 的依赖构建目录。入口使用已安装的 CMake、NSIS、7-Zip 和 Visual Studio x64 运行库工具。安装程序检测并按需静默部署系统级 Visual C++ x64 运行库。
 
 ```powershell
 pwsh -File build-utils/package_windows.ps1 `

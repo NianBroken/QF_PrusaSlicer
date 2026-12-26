@@ -1,4 +1,3 @@
-// The RetinaHelper was originally written by Andreas Stahl, 2013
 
 #import "RetinaHelper.hpp"
 #import "RetinaHelperImpl.hmm"

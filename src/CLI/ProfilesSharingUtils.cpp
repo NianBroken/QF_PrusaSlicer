@@ -1,7 +1,3 @@
-///|/ Copyright (c) Prusa Research 2021 - 2023 Oleksandra Iushchenko @YuSanka
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include "ProfilesSharingUtils.hpp"
 #include "libslic3r/Utils.hpp"
 #include "libslic3r/format.hpp"

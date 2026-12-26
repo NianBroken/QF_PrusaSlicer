@@ -1,11 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: \n"
-"Last-Translator: Cătălin Răceanu <cata_sr@yahoo.com>\n"
-"Language-Team: ro.ro\n"
 "Language: ro_RO\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -17,7 +14,6 @@ msgstr ""
 "X-Generator: Poedit 1.5.7\n"
 "X-Poedit-SearchPath-0: \n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2299,8 +2295,6 @@ msgstr "Adaugă coloană"
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2313,7 +2307,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Dialogul comun a eșuat cu eroarea %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2730,7 +2723,6 @@ msgstr "Dezvoltat de "
 msgid "Developers"
 msgstr "Dezvoltatori"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2773,7 +2765,6 @@ msgstr "Directorul nu există."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Anulează modificările și reîncarcă ultima versiune salvată?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2981,8 +2972,6 @@ msgstr "Intrări găsite"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Plic Invitație 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3083,8 +3072,6 @@ msgstr "Executiv, 7 1/4 x 10 1/2 in"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3231,8 +3218,6 @@ msgstr "A eșuat crearea unui cursor."
 msgid "Failed to create directory \"%s\""
 msgstr "A eșuat crearea directorului \"%s\""
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3356,7 +3341,6 @@ msgstr "A eșuat inspectarea fișierului de blocaj '%s'"
 msgid "Failed to install signal handler"
 msgstr "A eșuat instalarea manipulatorului de semnale"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3559,8 +3543,6 @@ msgstr "A eșuat înlăturarea vechiului fișier de blocaj '%s'."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "A eșuat redenumirea valorii de regiștri '%s' în '%s'."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3872,7 +3854,6 @@ msgstr "GIF: eroare în formatul de imagine GIF."
 msgid "GIF: not enough memory."
 msgstr "GIF: memorie insuficientă."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4123,7 +4104,6 @@ msgstr "IFF: eroare necunoscută!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
@@ -4131,7 +4111,6 @@ msgstr ""
 "Dacă este posibil, schimbați parametrii de formatare pentru a ingusta zona "
 "tiparită."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4139,7 +4118,6 @@ msgstr ""
 "Dacă aveți informații adiționale cu privire la acest raport de\n"
 "defecte, introduceți-le aici și îi vor fi alăturate:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4191,7 +4169,6 @@ msgstr "Fișierul imagine nu e de tipul %d."
 msgid "Image is not of type %s."
 msgstr "Imaginea nu e de tipul %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4762,7 +4739,6 @@ msgstr "Numere romane în litere mici"
 msgid "MDI child"
 msgstr "Copil MDI"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5143,8 +5119,6 @@ msgstr "Nu există aplicație implicită configurată pentru fișierele HTML."
 msgid "No entries found."
 msgstr "Nu s-au găsit intrări."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5155,8 +5129,6 @@ msgstr ""
 "dar o codificare alternativă '%s' este disponibilă.\n"
 "Vreți să folosiți această codificare (altfel va trebui aleasă alta diferită)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5933,8 +5905,6 @@ msgstr "Se tipărește..."
 msgid "Printout"
 msgstr "Tipărire"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6038,8 +6008,6 @@ msgstr "Cheia de regiștri '%s' există deja."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Cheia de regiștri '%s' nu există, nu se poate redenumi."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6267,7 +6235,6 @@ msgstr ""
 msgid "Search"
 msgstr "Caută"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6804,8 +6771,6 @@ msgstr "Caracterul de marcaj."
 msgid "The character code."
 msgstr "Codul caracterului."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6825,8 +6790,6 @@ msgstr "Formatul '%d' pentru memoria de clipboard nu există."
 msgid "The default style for the next paragraph."
 msgstr "Stilul implicit pentru următorul paragraf."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6834,8 +6797,6 @@ msgstr ""
 "Directorul '%s' nu există\n"
 "Să fie creat acum?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6847,8 +6808,6 @@ msgstr ""
 "\n"
 "Doriți să fie tipărit oricum?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7005,7 +6964,6 @@ msgstr "Mesajul anterior e repetat o dată."
 msgid "The range to show."
 msgstr "Intervalul de afișat."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7137,8 +7095,6 @@ msgstr "Valoarea pentru opțiunea '%s' trebuie specificată."
 msgid "The value of the corner radius."
 msgstr "Valoarea razei colțului rotunjit."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7153,14 +7109,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Activează alinierea verticală."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "A fost o problemă în timpul setării paginii: se poate să trebuiască setată o "
 "imprimantă implicită."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7177,7 +7131,6 @@ msgstr "Acesta nu este un %s."
 msgid "This platform does not support background transparency."
 msgstr "Această platformă nu suportă transparență pentru fundal."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7185,7 +7138,6 @@ msgstr ""
 "Acest program a fost compilat cu o versiune de GTK+ prea veche, recompilați "
 "cu GTK+ 2.12 sau mai recent."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7199,7 +7151,6 @@ msgstr ""
 "Inițializarea modulului pentru fire de execuție a eșuat: cheia pentru firul "
 "de execuție nu a putut fi creată"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7308,8 +7259,6 @@ msgstr "Tip nepotrivit pentru argumentul %u."
 msgid "Type must have enum - long conversion"
 msgstr "Tipul trebuie să aibă o conversie enum - long"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8078,7 +8027,6 @@ msgstr "Redimensionează cât să încapă"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "o aplicație DDEML a creat o condiție de rulare concurentă prelungită."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8122,7 +8070,6 @@ msgstr "o cerere pentru o tranzacție sincronă de test a expirat."
 msgid "a request to end an advise transaction has timed out."
 msgstr "o cerere de încheiere a unei tranzacții de informare a expirat."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8140,7 +8087,6 @@ msgstr "o tranzacție a eșuat."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8160,7 +8106,6 @@ msgstr "un apel intern către funcția PostMessage a eșuat. "
 msgid "an internal error has occurred in the DDEML."
 msgstr "o eroare internă a survenit în DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8986,10 +8931,6 @@ msgstr "~"
 #~ msgstr ""
 #~ "Interpretorul pentru Bitmap nu poate interpreta valoarea; tipul valorii: "
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "Nu se poate crea ID-ul coloanei noi. Probabil a fost atins numărul maxim "
 #~ "de coloane."
 
 #~ msgid "Column could not be added."
@@ -9064,19 +9005,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "Renderer-ul de date nu poate reda valoarea; tipul valorii: "
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Vreți să suprascrieți comanda folosită la fișierele %s cu extensia \"%s"
-#~ "\" ?\n"
-#~ "Valoarea curentă este \n"
-#~ "%s, \n"
-#~ "Valoarea nouă este \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9110,10 +9038,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "Nu există coloană pentru poziția de coloană specificată."
 
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
-#~ msgstr ""
-#~ "Renderer nespecificat sau tip invalid de renderer specificat pentru "
 #~ "coloana de date personalizată."
 
 #~ msgid "No renderer specified for column."
@@ -9125,13 +9049,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "Funcția OpenGL \"%s\" a eșuat: %s (eroare %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Instalați o versiune mai nouă a comctl32.dll\n"
-#~ "(este necesară minim versiunea 4.70, dar aveți %d.%02d)\n"
 #~ "sau acest program nu va funcționa corect."
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -9148,10 +9065,6 @@ msgstr "~"
 #~ msgid "Rendering failed."
 #~ msgstr "Redarea a eșuat."
 
-#~ msgid ""
-#~ "Setting directory access times is not supported under this OS version"
-#~ msgstr ""
-#~ "Setarea timpilor de acces pentru directoare nu este suportată de această "
 #~ "versiune de OS"
 
 #~ msgid "Show hidden directories"
@@ -9164,11 +9077,6 @@ msgstr "~"
 #~ msgstr ""
 #~ "Nu este nicio coloană sau renderer pentru indexul de coloană specificat."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Acest sistem nu suportă controale de tip dată, trebuie să actualizați "
 #~ "comctl32.dll la o versiune mai nouă"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9344,11 +9252,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Executarea comenzii '%s' a eșuat cu eroarea: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "Fișierul '%s' există deja.\n"
 #~ "Vreți să fie înlocuit?"
 
 #~ msgid "HELP"
@@ -9664,11 +9567,6 @@ msgstr "~"
 #~ msgid "Goto Page"
 #~ msgstr "Spre pagina"
 
-#~ msgid ""
-#~ "HTML pagination algorithm generated more than the allowed maximum number "
-#~ "of pages and it can't continue any longer!"
-#~ msgstr ""
-#~ "Algoritmul de paginare HTML a generat mai multe pagini decât numărul "
 #~ "maxim și nu mai poate continua!"
 
 #~ msgid "I64"
@@ -9704,22 +9602,10 @@ msgstr "~"
 #~ msgid "SHIFT-JIS"
 #~ msgstr "SHIFT-JIS"
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
-#~ msgstr ""
-#~ "Delegările pentru fluxurile de date ale obiectelor netransmise nu sunt "
 #~ "suportate încă"
 
-#~ msgid ""
-#~ "The data format for the GET-direction of the to be added data object "
-#~ "already exists"
-#~ msgstr ""
 #~ "Formatul de date pentru direcția GET a obiectului de adaugat există deja"
 
-#~ msgid ""
-#~ "The data format for the SET-direction of the to be added data object "
-#~ "already exists"
-#~ msgstr ""
 #~ "Formatul de date pentru direcția SET a obiectului de adaugat există deja"
 
 #~ msgid "The file '%s' doesn't exist and couldn't be opened."
@@ -9757,3 +9643,6 @@ msgstr "~"
 
 #~ msgid "|<<"
 #~ msgstr "|<<"
+
+msgid "Project Ownership"
+msgstr ""

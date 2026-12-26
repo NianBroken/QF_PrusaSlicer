@@ -1,11 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2020-06-26 21:31+0700\n"
-"Last-Translator: Hertatijanto Hartono <dvertx@gmail.com>\n"
-"Language-Team: ID <doplank@gmx.com>\n"
 "Language: id_ID\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -16,7 +13,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Poedit-Bookmarks: 912,-1,-1,-1,-1,-1,-1,-1,-1,1004\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2242,10 +2238,6 @@ msgstr "Kolom %u"
 msgid "Command"
 msgstr "Command"
 
-# verifikasi terjemahan s/d 2156
-# 20131008
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be ignored."
 msgstr "Perintah Command Line %d tidak dapat diubah ke Unicode dan akan dibiarkan."
@@ -2255,7 +2247,6 @@ msgstr "Perintah Command Line %d tidak dapat diubah ke Unicode dan akan dibiarka
 msgid "Common dialog failed with error code %0lx."
 msgstr "Dialog umum gagal dengan kode galat %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window Manager."
 msgstr ""
@@ -2661,7 +2652,6 @@ msgstr "Dikembangkan oleh "
 msgid "Developers"
 msgstr "Pengembang"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is not "
 "installed on this machine. Please install it."
@@ -2704,7 +2694,6 @@ msgstr "Direktori tidak ada."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Batalkan semua perubahan dan buka ulang simpanan versi terakhir?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case insensitive."
 msgstr ""
@@ -3143,8 +3132,6 @@ msgstr "Gagal membuat kursor."
 msgid "Failed to create directory \"%s\""
 msgstr "Gagal membuat direktori \"%s\""
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3263,7 +3250,6 @@ msgstr "Gagal memeriksa berkas terkunci '%s'"
 msgid "Failed to install signal handler"
 msgstr "Gagal memasang pengendali sinyal"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3465,8 +3451,6 @@ msgstr "Gagal menghapus berkas pengunci ‘%s’."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Gagal mengganti nama nilai registri '%s' ke '%s'."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already exists."
 msgstr "Gagal mengubah nama berkas '%s' ke '%s' karena berkas tujuan sudah ada."
@@ -3773,7 +3757,6 @@ msgstr "GIF: kesalahan pada format citra GIF."
 msgid "GIF: not enough memory."
 msgstr "GIF: tidak cukup memori."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, please "
 "install GTK+ 2.12 or later."
@@ -4019,14 +4002,12 @@ msgstr "IFF: kesalahan yang tidak diketahui!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more narrow."
 msgstr ""
 "Jika memungkinkan, cobalah untuk mengubah parameter untuk membuat hasil cetakan "
 "mengecil."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4034,7 +4015,6 @@ msgstr ""
 "Jika anda memiliki informasi tambahan mengenai laporan kekutu ini,\n"
 "tolong tuliskan disini dan info tersebut akan digabungkan:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the \"Cancel\" "
 "button,\n"
@@ -4085,7 +4065,6 @@ msgstr "Berkas citra bukan bertipe %d."
 msgid "Image is not of type %s."
 msgstr "Citra bukan dari tipe %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4633,7 +4612,6 @@ msgstr "Huruf kecil angka romawi"
 msgid "MDI child"
 msgstr "MDI child"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is not "
 "installed on this machine. Please install it."
@@ -5006,8 +4984,6 @@ msgstr "Aplikasi standar untuk membuka berkas HTML tidak tersedia."
 msgid "No entries found."
 msgstr "Tidak ada entri yang ditemukan."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5018,8 +4994,6 @@ msgstr ""
 "Apakah anda ingin menggunakan pengkodean ini (jika tidak anda harus memilih "
 "lainnya)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5881,8 +5855,6 @@ msgstr "Kunci registri '%s' sudah ada."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Kunci registri '%s' tidak ada, tidak bisa mengubah namanya."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6105,7 +6077,6 @@ msgstr "BatangScroll"
 msgid "Search"
 msgstr "Cari"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed above"
 msgstr ""
@@ -6623,8 +6594,6 @@ msgstr "Karakter bullet."
 msgid "The character code."
 msgstr "Kode karakter."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6644,8 +6613,6 @@ msgstr "Format clipboard '%d' tidak ada."
 msgid "The default style for the next paragraph."
 msgstr "Gaya standar untuk paragraf selanjutnya."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6653,8 +6620,6 @@ msgstr ""
 "Direktori '%s' tidak ada\n"
 "Buat sekarang?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be truncated if "
 "printed.\n"
@@ -6666,8 +6631,6 @@ msgstr ""
 "\n"
 "Apakah akan dilanjutkan?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6812,7 +6775,6 @@ msgstr "Pesan sebelumnya diulang sekali."
 msgid "The range to show."
 msgstr "Jangkauan yang akan diperlihatkan."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain private "
 "information,\n"
@@ -6937,8 +6899,6 @@ msgstr "Nilai untuk pilihan '%s' harus dispesifikasikan."
 msgid "The value of the corner radius."
 msgstr "Nilai radius pojokan."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too old, "
 "please upgrade (the following required function is missing: %s)."
@@ -6956,7 +6916,6 @@ msgid "There was a problem during page setup: you may need to set a default prin
 msgstr ""
 "Ada masalah pada saat mengatur halaman: mungkin perlu ditetapkan pencetak default."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated when it "
 "is printed."
@@ -6972,7 +6931,6 @@ msgstr "Ini bukan %s."
 msgid "This platform does not support background transparency."
 msgstr "Platform ini tidak mendukung transparansi background."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild with GTK+ "
 "2.12 or newer."
@@ -6980,7 +6938,6 @@ msgstr ""
 "Program ini telah dibuat dengan GTK+ lama, mohon dibuat kembali dengan GTK+ 2.12 "
 "atau lebih baru."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local storage"
 msgstr ""
@@ -6991,7 +6948,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Inisialisasi modul thread gagal: gagal menciptakan kunci thread"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread local "
 "storage"
@@ -7095,8 +7051,6 @@ msgstr "Tipe tidak sesuai pada argumen %u."
 msgid "Type must have enum - long conversion"
 msgstr "Tipe harus memiliki konversi enum - long"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT \"%s"
 "\"."
@@ -7843,7 +7797,6 @@ msgstr "Perbesar agar Pas"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "aplikasi DDEML telah menciptakan kondisi race berkesinambungan."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize function,\n"
 "or an invalid instance identifier\n"
@@ -7885,7 +7838,6 @@ msgstr "permintaan untuk transaksi poke sinkron telah habis waktunya."
 msgid "a request to end an advise transaction has timed out."
 msgstr "permintaan untuk mengakhiri transaksi advise telah habis waktunya."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -7903,7 +7855,6 @@ msgstr "transaksi gagal."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -7923,7 +7874,6 @@ msgstr "panggilan internal ke fungsi PostMessage telah gagal. "
 msgid "an internal error has occurred in the DDEML."
 msgstr "kesalahan internal muncul dalam DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8792,18 +8742,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "Gagal merender nilai penanggalan; tipe nilai: "
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Apakah anda ingin menimpa perintah yang digunakan untuk %s berkas dengan "
-#~ "ekstensi \"%s\" ?\n"
-#~ "Nilai saat ini adalah \n"
-#~ "%s, \n"
-#~ "Nilai baru adalah \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -8848,13 +8786,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "Fungsi OpenGL \"%s\" gagal: %s (galat %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Silahkan install versi comctl32.dll yang lebih baru\n"
-#~ "(setidaknya dibutuhkan versi 4.70 tetapi anda mempunyai %d.%02d)\n"
 #~ "atau program ini tidak akan beroperasi dengan benar."
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -8881,11 +8812,6 @@ msgstr "~"
 #~ msgid "There is no column or renderer for the specified column index."
 #~ msgstr "Tidak ada kolom atau renderer untuk indeks kolom yang ditentukan."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Sistem ini tidak mendukung kontrol penanggalan, mohon perbaharui versi comctl32."
 #~ "dll anda"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9062,11 +8988,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Eksekusi perintah '%s' gagal dengan galat: %u|"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "Berkas '%s' sudah ada.\n"
 #~ "Apakah anda ingin menggantinya?"
 
 #~ msgid "HELP"
@@ -9227,3 +9148,6 @@ msgstr "~"
 
 #~ msgid "percent"
 #~ msgstr "persen"
+
+msgid "Project Ownership"
+msgstr ""

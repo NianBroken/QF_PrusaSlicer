@@ -1,11 +1,3 @@
-///|/ Copyright (c) Prusa Research 2018 - 2023 Vojtěch Bubník @bubnikv, Oleksandra Iushchenko @YuSanka, Lukáš Matěna @lukasmatena, Tomáš Mészáros @tamasmeszaros, David Kocík @kocikdav, Enrico Turri @enricoturri1966, Lukáš Hejl @hejllukas, Filip Sykala @Jony01, Vojtěch Král @vojtechkral
-///|/ Copyright (c) 2022 KARBOWSKI Piotr
-///|/ Copyright (c) 2022 ole00 @ole00
-///|/ Copyright (c) 2020 Tuomas Kuosmanen @tigert
-///|/ Copyright (c) 2020 Klaus Naumann
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include "libslic3r/Technologies.hpp"
 #include "GUI_App.hpp"
 #include "GUI_Init.hpp" // IWYU pragma: keep
@@ -288,7 +280,7 @@ private:
             // dynamically get the version to display
             version = _L("Version") + " " + std::string(SLIC3R_VERSION);
 
-            credits = format_wxstr(_L("Published by %1%"), SLIC3R_PUBLISHER_WNAME);
+            credits = SLIC3R_OWNERSHIP_WNOTICE;
             title_font = version_font = credits_font = init_font;
         }
     } 
@@ -309,11 +301,10 @@ private:
         float version_font_scale = (float)text_banner_width / GetTextExtent(m_constant_text.version).GetX();
         scale_font(m_constant_text.version_font, version_font_scale > 2.f ? 2.f : version_font_scale);
 
-        // The width of the credits information string doesn't respect to the banner width some times.
-        // So, scale credits_font in the respect to the longest string width
-        int   longest_string_width = word_wrap_string(m_constant_text.credits);
-        float font_scale = (float)text_banner_width / longest_string_width;
-        scale_font(m_constant_text.credits_font, font_scale);
+        SetFont(m_constant_text.credits_font);
+        const int ownership_width = GetTextExtent(m_constant_text.credits).GetX();
+        if (ownership_width > text_banner_width)
+            scale_font(m_constant_text.credits_font, float(text_banner_width) / ownership_width);
     }
 
     void set_bitmap(wxBitmap& bmp)
@@ -1886,9 +1877,9 @@ void GUI_App::recreate_GUI(const wxString& msg_name)
 
     mainframe->shutdown();
 
-    wxProgressDialog dlg(msg_name, msg_name, 100, nullptr, wxPD_AUTO_HIDE);
+    wxProgressDialog dlg(msg_name, with_project_ownership(msg_name), 100, nullptr, wxPD_AUTO_HIDE);
     dlg.Pulse();
-    dlg.Update(10, _L("Recreating") + dots);
+    dlg.Update(10, with_project_ownership(_L("Recreating") + dots));
 
     MainFrame *old_main_frame = mainframe;
     mainframe = new MainFrame(get_app_font_pt_size(app_config));
@@ -1899,15 +1890,15 @@ void GUI_App::recreate_GUI(const wxString& msg_name)
     sidebar().obj_list()->init_objects();
     SetTopWindow(mainframe);
 
-    dlg.Update(30, _L("Recreating") + dots);
+    dlg.Update(30, with_project_ownership(_L("Recreating") + dots));
     old_main_frame->Destroy();
 
-    dlg.Update(80, _L("Loading of current presets") + dots);
+    dlg.Update(80, with_project_ownership(_L("Loading of current presets") + dots));
     m_printhost_job_queue.reset(new PrintHostJobQueue(mainframe->printhost_queue_dlg()));
     load_current_presets();
     mainframe->Show(true);
 
-    dlg.Update(90, _L("Loading of a mode view") + dots);
+    dlg.Update(90, with_project_ownership(_L("Loading of a mode view") + dots));
 
     obj_list()->set_min_height();
     update_mode();

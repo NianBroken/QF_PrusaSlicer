@@ -51,6 +51,11 @@ CPackSourceConfig.cmake
 *.pdb
 *.ilk
 
+# Sequential arrangement test previews
+/src/libseqarrange/polygon_test_*.svg
+/src/libseqarrange/preprocess_test_*.svg
+/src/libseqarrange/sequential_test_*.svg
+
 # Local dependencies, caches and editor settings
 node_modules/
 .venv/

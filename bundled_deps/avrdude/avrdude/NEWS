@@ -592,16 +592,14 @@ Version 4.4.0:
   * Native Win32 support: The windows build doesn't need Cygwin
     anymore. Additionally, the delay timing on windows should be
     more accurate now.
-    Contributed by Martin Thomas
 
   * Add support for
-    - ATmega48, ATmega88 (contributed by Galen Seitz)
-    - ATtiny2313 (contributed by Bob Paddock)
-    - ATtiny13 (contributed by Pawel Moll)
+    - ATmega48, ATmega88
+    - ATtiny2313
+    - ATtiny13
 
   * Added command to change the SCK of STK500-programmers. Now it
     is possible to program uC with slow oscillator.
-    Contributed by Galen Seitz
 
   * Baudrate for serial programmers (STK500 and AVR910) is
     configurable in the config or at the command-line.
@@ -621,14 +619,11 @@ Version 4.3.0:
   * Added "Troubleshooting"-Appendix to the manual.
 
   * Add ATmega8515 support.
-    Contributed by: Matthias Weiﬂer <matthias@matwei.de>
 
   * Add ATmega64 support.
-    Contributed by: Erik Christiansen <erik@dd.nec.com.au>
 
   * Improved polling algorithm to speed up
     programming of byte oriented parallel programmers.
-    Contributed by: Jan-Hinnerk Reichert <jan-hinnerk_reichert@hamburg.de>
 
   * Add "fuse" and "lock" definitions for the AT90S8535.
 
@@ -667,7 +662,6 @@ Version 4.2.0:
     parameters (Vtarget, Varef, Master clock).
 
   * Add 'picoweb' programming cable programmer.
-    Contributed by Rune Christensen <rune.christensen@adslhome.dk>.
 
   * Add support for the sp12 programmer.  Submitted by
     Larry Barello <larryba@barrello.net>.
@@ -769,7 +763,6 @@ Version 2.1.5:
     the /RESET line from the programmer needs to be directly connected
     to the AVR /RESET line and not via the buffer chip.
 
-    Feature contributed by Rick C. Petty <rick@KIWI-Computer.com>.
 
   * When in interactive terminal mode and dumping memory using the
     'dump <memtype>' command without any address information, and the
@@ -800,7 +793,6 @@ Version 2.1.2:
 Version 2.1.1:
 
   * Fix ATmega128 instruction sequences for reading fuse bits -
-    contributed by Joerg Wunsch.
 
   * Modify erase-rewrite cycle counter code to use a 4 byte counter
     instead of a two byte counter.
@@ -814,7 +806,7 @@ Version 2.1.0:
 
 Version 2.0.5:
 
-  * Support for ATtiny15 - contributed by Asher Hoskins
+  * Support for ATtiny15
 
 
 Version 2.0.4:
@@ -843,7 +835,6 @@ Version 2.0.2 :
   * Fix writing to read-only memories such as the lock bits of the
     AT90S2313.
 
-  * Copyright updates.
 
 
 Version 2.0.1 :
@@ -887,7 +878,6 @@ Version 1.4.2 :
 
 Version 1.4.1 :
 
-  * No functional changes, update to Copyrights only.
 
 
 Version 1.4.0 :

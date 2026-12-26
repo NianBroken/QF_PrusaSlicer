@@ -30,11 +30,11 @@ VIAddVersionKey /LANG=2052 "ProductName" "${APP_LABEL}"
 VIAddVersionKey /LANG=2052 "ProductVersion" "${APP_VERSION}"
 VIAddVersionKey /LANG=2052 "FileVersion" "${FILE_VERSION}"
 VIAddVersionKey /LANG=2052 "FileDescription" "${APP_LABEL} 安装程序"
-VIAddVersionKey /LANG=2052 "LegalCopyright" "Prusa Research and PrusaSlicer contributors"
+VIAddVersionKey /LANG=2052 "LegalCopyright" "${OWNERSHIP}"
 VIAddVersionKey /LANG=2052 "Comments" "${APP_ENGLISH_NAME} | Source revision ${BUILD_ID}"
 
+!define MUI_WELCOMEPAGE_TEXT "${OWNERSHIP}"
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "${STAGE}\LICENSE.txt"
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_WELCOME
@@ -73,6 +73,17 @@ FunctionEnd
 Section "${APP_LABEL}"
     SetRegView 64
     SetShellVarContext all
+    InitPluginsDir
+    File /oname=$PLUGINSDIR\ensure_windows_runtime.ps1 "${RUNTIME_SETUP}"
+    ${DisableX64FSRedirection}
+    nsExec::ExecToLog '"$WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$PLUGINSDIR\ensure_windows_runtime.ps1" -MinimumVersion ${VC_RUNTIME_VERSION}'
+    Pop $0
+    ${EnableX64FSRedirection}
+    StrCmp $0 0 runtime_ready
+    MessageBox MB_ICONSTOP "Visual C++ 运行库安装失败。请检查网络和系统安装记录。" /SD IDOK
+    SetErrorLevel 4
+    Abort
+runtime_ready:
     ClearErrors
     !include "${INSTALL_LIST}"
     SetOutPath "$INSTDIR"

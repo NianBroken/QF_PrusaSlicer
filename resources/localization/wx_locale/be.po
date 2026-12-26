@@ -1,16 +1,8 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2023-05-18 15:00+0200\n"
 "PO-Revision-Date: 2023-01-23 10:02+0300\n"
-"Last-Translator: Дзмітры К <dzmitry@lidacity.by>\n"
-"Language-Team: \n"
 "Language: be\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,7 +11,6 @@ msgstr ""
 "%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: Poedit 3.2.2\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2155,8 +2146,6 @@ msgstr "Слупок %u"
 msgid "Command"
 msgstr "Каманда"
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2167,7 +2156,6 @@ msgstr "Аргумент каманднага радка %d не атрымал�
 msgid "Common dialog failed with error code %0lx."
 msgstr "У агульным дыялогавым акне адбылася памылка з кодам %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2543,7 +2531,6 @@ msgstr "Распрацаваны "
 msgid "Developers"
 msgstr "Распрацоўшчыкі"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2584,7 +2571,6 @@ msgstr "Каталог не існуе."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Адмовіцца ад зменаў і паўторна загрузіць апошнюю захаваную версію?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2776,8 +2762,6 @@ msgstr "Знойдзена запісаў"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Канверт Запрашэння 220 x 220 мм"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr "Памылка пашырэння зменных асяроддзя: адсутнічае '%c' у становішчы %u у '%s'."
@@ -2865,8 +2849,6 @@ msgstr "Прадстаўніцкі, 7 1/4 x 10 1/2 цалі"
 msgid "Expand"
 msgstr "Пашырыць"
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr "Экспарт ключа рэестра: файл '%s' ужо існуе і не будзе перазапісаны."
@@ -3011,8 +2993,6 @@ msgstr "Не атрымалася стварыць паказальнік."
 msgid "Failed to create directory \"%s\""
 msgstr "Не атрымалася стварыць каталог \"%s\""
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3131,7 +3111,6 @@ msgstr "Не атрымалася праверыць файл блакаванн
 msgid "Failed to install signal handler"
 msgstr "Не атрымалася ўсталяваць апрацоўшчык сігнала"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3331,8 +3310,6 @@ msgstr "Не атрымалася выдаліць састарэлы файл �
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Не атрымалася пераназваць значэнне рэестру з '%s' у '%s'."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3634,7 +3611,6 @@ msgstr "GIF: памылка ў фармаце малюнкаў GIF."
 msgid "GIF: not enough memory."
 msgstr "GIF: недастаткова памяці."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -3868,13 +3844,11 @@ msgstr "IIF: невядомая памылка!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr "Калі магчыма, паспрабуйце змяніць налады макета, каб зрабіць друк больш вузкім."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -3882,7 +3856,6 @@ msgstr ""
 "Калі ў вас ёсць якая-небудзь дадатковая інфармацыя, якая адносіцца да гэтага паведамлення\n"
 "аб памылцы, калі ласка, увядзіце тут, і яна будзе далучана да справаздачы:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -3932,7 +3905,6 @@ msgstr "Файл малюнка не мае тыпу %d."
 msgid "Image is not of type %s."
 msgstr "Малюнак не мае тыпу %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4464,7 +4436,6 @@ msgstr "Малыя рымскія лічбы"
 msgid "MDI child"
 msgstr "Дачынны MDI"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -4838,8 +4809,6 @@ msgstr "Не вызначана першапачатковая праграма 
 msgid "No entries found."
 msgstr "Запісаў не знойдзена."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -4850,8 +4819,6 @@ msgstr ""
 "але даступная альтэрнатыўная кадыроўка '%s'.\n"
 "Ці жадаеце вы ўжыць гэтую кадыроўку (у адваротным выпадку патрэбна абраць іншую)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5549,8 +5516,6 @@ msgstr "Друкаванне..."
 msgid "Printout"
 msgstr "Раздрукоўка"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr "Апрацоўка справаздачы аб адладцы завяршылася няўдала, файлы засталіся ў каталогу \"%s\"."
@@ -5633,8 +5598,6 @@ msgstr "Ключ рэестра '%s' ужо існуе."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Ключ рэестра '%s' не існуе, яго немагчыма пераназваць."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -5831,7 +5794,6 @@ msgstr "Scroll_lock"
 msgid "Scrollbar"
 msgstr "Паласа пракруткі"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6331,8 +6293,6 @@ msgstr "Знак маркера."
 msgid "The character code."
 msgstr "Код знака."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6352,8 +6312,6 @@ msgstr "Фармат буфера абмену '%d' не існуе."
 msgid "The default style for the next paragraph."
 msgstr "Першапачатковы стыль для наступнага абзаца."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6361,8 +6319,6 @@ msgstr ""
 "Каталог '%s' не існуе\n"
 "Стварыць яго зараз?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6373,8 +6329,6 @@ msgstr ""
 "\n"
 "Тым не меньш, вы сапраўды жадаеце працягнуць друк?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6530,7 +6484,6 @@ msgstr "Папярэдняе паведамленне паўтарылася а�
 msgid "The range to show."
 msgstr "Дыяпазон адлюстравання."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -6660,8 +6613,6 @@ msgstr "Неабходна ўказаць значэнне для налады '
 msgid "The value of the corner radius."
 msgstr "Значэнне радыуса кута."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -6672,12 +6623,10 @@ msgstr "Версія службы падаленага доступу (RAS), я�
 msgid "The vertical offset."
 msgstr "Зрушэнне па вертыкалі."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr "Узнікла праблема пры наладцы старонкі: неабхдна задаць першапачатковую друкарку."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -6692,13 +6641,11 @@ msgstr "Гэта не %s."
 msgid "This platform does not support background transparency."
 msgstr "Гэтая платформа не падтрымлівае празрыстасць фону."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
 msgstr "Гэтая праграма была скампіляваная з занадта старой версіяй GTK+, калі ласка, перабудуйце яе ў GTK+ 2.12 ці больш новай."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -6708,7 +6655,6 @@ msgstr "Памылка ініцыялізацыі модуля патокаў: �
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Памылка ініцыялізацыі модуля патокаў: не атрымалася стварыць ключ патоку"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -6806,8 +6752,6 @@ msgstr "Неадпаведныя тыпы ў аргуменце %u."
 msgid "Type must have enum - long conversion"
 msgstr "Тып павінен мець пераўтварэнне enum - long"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -7550,7 +7494,6 @@ msgstr "Упісаць"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "дадатак DDEML стварыў працяглы race condition."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -7592,7 +7535,6 @@ msgstr "час чакання запыту на сінхронную транз�
 msgid "a request to end an advise transaction has timed out."
 msgstr "час чакання запыту на завяршэнне транзакцыі праводкі рэкамендацый скончыўся."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -7610,7 +7552,6 @@ msgstr "транзакцыя завяршылася няўдачай."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -7630,7 +7571,6 @@ msgstr "не атрымаўся ўнутраны выклік функцыі Pos
 msgid "an internal error has occurred in the DDEML."
 msgstr "у DDEML адбылася ўнутраная памылка."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8432,4 +8372,5 @@ msgstr "памылка zlib %d"
 msgid "~"
 msgstr "~"
 
-
+msgid "Project Ownership"
+msgstr ""

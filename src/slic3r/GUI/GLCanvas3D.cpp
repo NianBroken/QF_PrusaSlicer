@@ -1,13 +1,3 @@
-///|/ Copyright (c) Prusa Research 2018 - 2023 Enrico Turri @enricoturri1966, Oleksandra Iushchenko @YuSanka, Tomáš Mészáros @tamasmeszaros, Lukáš Matěna @lukasmatena, Vojtěch Bubník @bubnikv, David Kocík @kocikdav, Filip Sykala @Jony01, Lukáš Hejl @hejllukas, Vojtěch Král @vojtechkral
-///|/ Copyright (c) BambuStudio 2023 manch1n @manch1n
-///|/ Copyright (c) SuperSlicer 2023 Remi Durand @supermerill
-///|/ Copyright (c) 2020 Benjamin Greiner
-///|/ Copyright (c) 2019 John Drake @foxox
-///|/ Copyright (c) 2019 BeldrothTheGold @BeldrothTheGold
-///|/ Copyright (c) 2019 Thomas Moore
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include "libslic3r/libslic3r.h"
 #include "GLCanvas3D.hpp"
 
@@ -64,11 +54,13 @@
 #include <wx/glcanvas.h>
 #include <wx/bitmap.h>
 #include <wx/dcmemory.h>
+#include <wx/filefn.h>
 #include <wx/image.h>
 #include <wx/settings.h>
 #include <wx/tooltip.h>
 #include <wx/debug.h>
 #include <wx/fontutil.h>
+#include <wx/utils.h>
 
 // Print now includes tbb, and tbb includes Windows. This breaks compilation of wxWidgets if included before wx.
 #include "libslic3r/Print.hpp"
@@ -2316,6 +2308,30 @@ void GLCanvas3D::render()
         wxGetApp().plater()->render_sliders(*this);
 
     wxGetApp().imgui()->render();
+
+#ifdef _WIN32
+    // Capture the rendered back buffer on request, including when the desktop compositor cannot capture the canvas.
+    static const wxString capture_request = [] {
+        wxString path;
+        wxGetEnv("QINFENPPS_CAPTURE_FRAME_REQUEST", &path);
+        return path;
+    }();
+    if (!capture_request.empty() && wxFileExists(capture_request) && !wxFileExists(capture_request + ".png")) {
+        const int width = cnv_size.get_width();
+        const int height = cnv_size.get_height();
+        if (width > 0 && height > 0) {
+            wxImage frame(width, height, false);
+            if (frame.IsOk()) {
+                GLint pack_alignment = 0;
+                glsafe(::glGetIntegerv(GL_PACK_ALIGNMENT, &pack_alignment));
+                glsafe(::glPixelStorei(GL_PACK_ALIGNMENT, 1));
+                glsafe(::glReadPixels(0, 0, width, height, GL_RGB, GL_UNSIGNED_BYTE, frame.GetData()));
+                glsafe(::glPixelStorei(GL_PACK_ALIGNMENT, pack_alignment));
+                frame.Mirror(false).SaveFile(capture_request + ".png", wxBITMAP_TYPE_PNG);
+            }
+        }
+    }
+#endif
 
     m_canvas->SwapBuffers();
     m_render_stats.increment_fps_counter();

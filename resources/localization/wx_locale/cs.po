@@ -1,11 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2017-05-21 20:42+0200\n"
-"Last-Translator: PB <pbfordev@gmail.com>\n"
-"Language-Team: wxWidgets translators <wx-translators@wxwidgets.org>\n"
 "Language: cs_CZ\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -15,7 +12,6 @@ msgstr ""
 "X-Poedit-Bookmarks: 1524,-1,-1,-1,-1,-1,-1,-1,-1,-1\n"
 "X-Generator: Poedit 2.0.1\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2280,8 +2276,6 @@ msgstr "Sloupec %u"
 msgid "Command"
 msgstr "Command"
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2292,7 +2286,6 @@ msgstr "Argument příkazové řádky %d nelze převést na Unicode a bude ignor
 msgid "Common dialog failed with error code %0lx."
 msgstr "Dialogové okno selhalo s kódem chyby %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2700,7 +2693,6 @@ msgstr "Vyvinuto "
 msgid "Developers"
 msgstr "Vývojáři"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2743,7 +2735,6 @@ msgstr "Adresář neexistuje."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Zahodit změny a znovu nahrát poslední uloženou verzi?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2945,8 +2936,6 @@ msgstr "Nalezené položky"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Obálka pozvánka 220 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3045,8 +3034,6 @@ msgstr "Executive, 7 1/4 x 10 1/2 palce"
 msgid "Expand"
 msgstr "Rozbalit"
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr "Exportuji klíč registru: soubor \"%s\" již existuje a nebude přepsán."
@@ -3191,8 +3178,6 @@ msgstr "Nelze vytvořit kurzor."
 msgid "Failed to create directory \"%s\""
 msgstr "Nelze vytvořit adresář \"%s\""
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3311,7 +3296,6 @@ msgstr "Nelze prověřit zámkový soubor '%s'"
 msgid "Failed to install signal handler"
 msgstr "Nelze instalovat obslužnou rutinu signálu"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3513,8 +3497,6 @@ msgstr "Nelze odstranit starý zámkový soubor '%s'."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Nelze přejmenovat klíč registru '%s' na '%s'."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3821,7 +3803,6 @@ msgstr "GIF: chyba ve formátu GIF obrázku."
 msgid "GIF: not enough memory."
 msgstr "GIF: nedostatek paměti."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4068,14 +4049,12 @@ msgstr "IFF: neznámá chyba!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr ""
 "Pokud je to možné, zkuste změnit parametry rozvržení, aby byl výtisk užší."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4083,7 +4062,6 @@ msgstr ""
 "Pokud máte nějaké další informace náležící k tomuto protokolu\n"
 "chyby, zadejte je prosím zde a tyto k němu budou přidány:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4134,7 +4112,6 @@ msgstr "Soubor s obrázkem není typu %d."
 msgid "Image is not of type %s."
 msgstr "Obrázek není typu %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4689,7 +4666,6 @@ msgstr "Malé římské číslice"
 msgid "MDI child"
 msgstr "MDI syn"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5069,8 +5045,6 @@ msgstr "Není nastavena žádná výchozí aplikace pro HTML soubory."
 msgid "No entries found."
 msgstr "Nenalezeny žádné položky."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5081,8 +5055,6 @@ msgstr ""
 "ale je k dispozici alternativní kódování '%s'.\n"
 "Přejete si použít toto kódování (jinak si budete muset vybrat jiné)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5846,8 +5818,6 @@ msgstr "Tisk..."
 msgid "Printout"
 msgstr "Výtisk"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -5948,8 +5918,6 @@ msgstr "Klíč registru '%s' už existuje."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Klíč registru '%s' neexistuje, Nelze ho přejmenovat."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6173,7 +6141,6 @@ msgstr "Posuvník"
 msgid "Search"
 msgstr "Hledat"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6703,8 +6670,6 @@ msgstr "Znak odrážky."
 msgid "The character code."
 msgstr "Kód znaku."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6724,8 +6689,6 @@ msgstr "Formát schránky '%d' neexistuje."
 msgid "The default style for the next paragraph."
 msgstr "Výchozí styl pro další odstavec."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6733,8 +6696,6 @@ msgstr ""
 "Adresář '%s' neexistuje\n"
 "Chcete ho vytvořit?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6746,8 +6707,6 @@ msgstr ""
 "\n"
 "Chcete přesto pokračovat v tisku?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6903,7 +6862,6 @@ msgstr "Předchozí zpráva opakovaná jednou."
 msgid "The range to show."
 msgstr "Rozsah k zobrazení."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7034,8 +6992,6 @@ msgstr "Musíte zadat hodnotu volby '%s'."
 msgid "The value of the corner radius."
 msgstr "Hodnota zaoblení rohu."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7048,12 +7004,10 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Svislé posunutí."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr "Při nastavování stránky nastala chyba: nastavte výchozí tiskárnu."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7069,7 +7023,6 @@ msgstr "Toto není %s."
 msgid "This platform does not support background transparency."
 msgstr "Tato platforma nepodporuje průhlednost pozadí."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7077,7 +7030,6 @@ msgstr ""
 "Tento program byl sestaven s příliš starou verzí GTK+, znovu ho, prosím, "
 "sestavte s GTK+ 2.12 nebo novější."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7089,7 +7041,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Selhalo zavedení modulu s vlákny: nelze vytvořit klíč vlákna"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7194,8 +7145,6 @@ msgstr "Neshoda typu v argumentu %u."
 msgid "Type must have enum - long conversion"
 msgstr "Typ musí podporovat převod typu enum na long"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -7953,7 +7902,6 @@ msgstr "Přizpůsobit"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "DDEML aplikace způsobila prodloužený souběh."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -7996,7 +7944,6 @@ msgstr "požadavek na synchronní poke transakci vypršel."
 msgid "a request to end an advise transaction has timed out."
 msgstr "požadavek na ukončení advise transakce vypršel."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8014,7 +7961,6 @@ msgstr "transakce se nepodařila."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8034,7 +7980,6 @@ msgstr "interní volání PostMessage selhalo."
 msgid "an internal error has occurred in the DDEML."
 msgstr "nastala interní chyba v DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8849,10 +8794,6 @@ msgstr "~"
 #~ msgid "Bitmap renderer cannot render value; value type: "
 #~ msgstr "Vykreslovač bitmap nemůže vykreslit hodnotu; typ hodnoty: "
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "Nelze vytvořit nové ID sloupce. Pravděpodobně byl dosažen limit "
 #~ "maximálního počtu sloupců."
 
 #~ msgid "Column could not be added."
@@ -8927,18 +8868,6 @@ msgstr "~"
 #~ msgid "Date renderer cannot render value; value type: "
 #~ msgstr "Vykreslovač data nemůže vykreslit hodnotu; typ hodnoty: "
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Chcete změnit příkaz používaný k %s souborů s příponou \"%s\" ?\n"
-#~ "Stávající hodnota je \n"
-#~ "%s, \n"
-#~ "Nová hodnota je \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -8971,9 +8900,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "Žádný sloupec pro zadanou pozici sloupce neexistuje."
 
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
-#~ msgstr ""
 #~ "Pro vlastní sloupec dat byl zadán žádný nebo neplatný typ vykreslovače."
 
 #~ msgid "No renderer specified for column."
@@ -8985,13 +8911,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "Funkce OpenGL \"%s\" selhala: %s (chyba %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Nainstalujte si prosím novou verzi knihovny comctl32.dll\n"
-#~ "(je potřeba alespoň verze 4.70, ale vy máte %d.%02d),\n"
 #~ "jinak tento program nebude fungovat správně."
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -9006,9 +8925,6 @@ msgstr "~"
 #~ msgid "Rendering failed."
 #~ msgstr "Vykreslování selhalo."
 
-#~ msgid ""
-#~ "Setting directory access times is not supported under this OS version"
-#~ msgstr ""
 #~ "V této verzi OS není nastavení času přístupů do adresáře podporováno"
 
 #~ msgid "Show hidden directories"
@@ -9020,11 +8936,6 @@ msgstr "~"
 #~ msgid "There is no column or renderer for the specified column index."
 #~ msgstr "Pro zadaný index sloupce neexistuje žádný sloupec nebo vykreslovač."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Tento systém nepodporuje ovládací prvky pro výběr data, aktualizujte, "
 #~ "prosím, Vaši verzi comctl32.dll"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9195,11 +9106,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Volání příkazu '%s' selhalo s chybou: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "Soubor '%s' již existuje.\n"
 #~ "Opravdu ho chcete přepsat?"
 
 #~ msgid "HELP"
@@ -9514,11 +9420,6 @@ msgstr "~"
 #~ msgid "Goto Page"
 #~ msgstr "Jdi na stránku"
 
-#~ msgid ""
-#~ "HTML pagination algorithm generated more than the allowed maximum number "
-#~ "of pages and it can't continue any longer!"
-#~ msgstr ""
-#~ "Algoritmus stránkování HTML vytvořil více než maximálně povolený počet "
 #~ "stránek a nemůže dále pokračovat!"
 
 #~ msgid "I64"
@@ -9554,18 +9455,10 @@ msgstr "~"
 #~ msgid "SHIFT-JIS"
 #~ msgstr "SHIFT-JIS"
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
 #~ msgstr "Proudění delegátů pro ještě neproudící objekty není podporováno"
 
-#~ msgid ""
-#~ "The data format for the GET-direction of the to be added data object "
-#~ "already exists"
 #~ msgstr "Formát data pro směr ZÍSKAT přidávaných dat objektu už existuje"
 
-#~ msgid ""
-#~ "The data format for the SET-direction of the to be added data object "
-#~ "already exists"
 #~ msgstr "Formát data pro směr NASTAVIT přidávaných dat objektu už existuje"
 
 #~ msgid "The file '%s' doesn't exist and couldn't be opened."
@@ -9709,9 +9602,6 @@ msgstr "~"
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "XRC zdroje: Nelze vytvořit bitmapu z '%s'."
 
-#, fuzzy
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
 #~ msgstr "XRC zdroje: chybný popis barvy '%s' u vlastnosti '%s'."
 
 #~ msgid "[EMPTY]"
@@ -9826,10 +9716,6 @@ msgstr "~"
 #~ msgid "underlined "
 #~ msgstr "podtržené "
 
-#, fuzzy
-#~ msgid ""
-#~ "Failed to get stack backtrace:\n"
-#~ "%s"
 #~ msgstr "Nepodařilo se získat jména ISP: %s"
 
 #~ msgid "Loading Grey Ascii PNM image is not yet implemented."
@@ -9848,9 +9734,6 @@ msgstr "~"
 #~ msgid "ZIP handler currently supports only local files!"
 #~ msgstr "ZIP soubory lze otevřít jenom z disku!"
 
-#, fuzzy
-#~ msgid ""
-#~ "can't seek on file descriptor %d, large files support is not enabled."
 #~ msgstr "Nelze seekovat v deskriptoru %d"
 
 #~ msgid "More..."
@@ -9864,3 +9747,6 @@ msgstr "~"
 
 #~ msgid "GetUnusedColour:: No Unused Color in image "
 #~ msgstr "GetUnusedColour: v obrázku není žádná nepoužitá barva"
+
+msgid "Project Ownership"
+msgstr ""

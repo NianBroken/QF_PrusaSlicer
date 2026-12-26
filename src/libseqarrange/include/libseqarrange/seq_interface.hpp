@@ -1,10 +1,7 @@
 /*================================================================*/
 /*
- * Author:  Pavel Surynek, 2023 - 2024
- * Company: Prusa Research
- *
  * File:    seq_interface.hpp
- *
+
  * Interface of the sequential printing SMT model for Prusa Slic3r
  */
 /*================================================================*/

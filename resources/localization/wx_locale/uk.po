@@ -1,15 +1,8 @@
-# translation of wxstd.pot to Ukrainian
-# This file is distributed under the same license as the wxWidgets package.
-#
-# Yuri Chornoivan <yurchor@ukr.net>, 2007, 2010, 2011, 2012, 2013, 2014.
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2014-02-21 19:09+0200\n"
-"Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
-"Language-Team: Ukrainian <kde-i18n-uk@kde.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +11,6 @@ msgstr ""
 "Plural-Forms:  nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
 "%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2299,8 +2291,6 @@ msgstr "Додати стовпчик"
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2313,7 +2303,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Помилка типового діалогового вікна з кодом %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2729,7 +2718,6 @@ msgstr "Розроблено "
 msgid "Developers"
 msgstr "Розробники"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2772,7 +2760,6 @@ msgstr "Тека не існує."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Відкинути зміни і перезавантажити останню збережену версію?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2980,8 +2967,6 @@ msgstr "Знайдені записи"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Конверт Запрошення 220 x 220 мм"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3082,8 +3067,6 @@ msgstr "Executive, 7 1/4 x 10 1/2 дюйм"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr "Експорт ключа реєстру: файл «%s» вже існує, його не буде перезаписано."
@@ -3228,8 +3211,6 @@ msgstr "Не вдалося створити курсор."
 msgid "Failed to create directory \"%s\""
 msgstr "Не вдалося створити теку «%s»"
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3352,7 +3333,6 @@ msgstr "Не вдалося перевірити файл замка «%s»."
 msgid "Failed to install signal handler"
 msgstr "Не вдалося встановити інструмент обробки сигналу"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3554,8 +3534,6 @@ msgstr "Не вдалося вилучити застарілий файл бл�
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Не вдалося перейменувати значення реєстру з «%s» в '%s."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3866,7 +3844,6 @@ msgstr "GIF: помилка в форматі зображення GIF."
 msgid "GIF: not enough memory."
 msgstr "GIF: нестача пам'яті."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4118,14 +4095,12 @@ msgstr "IIF: Невідома помилка!!!"
 msgid "ISO-2022-JP"
 msgstr "ISO-2022-JP"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr ""
 "Спробуйте змінити параметри компонування так, що зробити відбиток вужчим."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4133,7 +4108,6 @@ msgstr ""
 "Якщо ви маєте додаткову інформацію, що стосується помилки,\n"
 "будь ласка, введіть її тут, її буде додано до звіту:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4184,7 +4158,6 @@ msgstr "Файл зображення не належить до типу %d."
 msgid "Image is not of type %s."
 msgstr "Зображення не належить до типу %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4758,7 +4731,6 @@ msgstr "Римські цифри у нижньому регістрі"
 msgid "MDI child"
 msgstr "Нащадок MDI"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5139,8 +5111,6 @@ msgstr "Для файлів HTML не вказано типової програ
 msgid "No entries found."
 msgstr "Запис не знайдений."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5151,8 +5121,6 @@ msgstr ""
 "але доступне альтернативне кодування «%s».\n"
 "Хочете використовувати це кодування (інакше вам доведеться вибрати інше)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5930,8 +5898,6 @@ msgstr "Друк…"
 msgid "Printout"
 msgstr "Відбиток"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6035,8 +6001,6 @@ msgstr "Ключ реєстру «%s» вже присутній."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Ключ реєстру «%s» не присутній, Не вдалося його перейменувати."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6262,7 +6226,6 @@ msgstr ""
 msgid "Search"
 msgstr "Пошук"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6794,8 +6757,6 @@ msgstr "Символ позначки."
 msgid "The character code."
 msgstr "Код символу."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6815,8 +6776,6 @@ msgstr "Формату буфера даних «%d» не існує."
 msgid "The default style for the next paragraph."
 msgstr "Типовий стиль для наступного абзацу."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6824,8 +6783,6 @@ msgstr ""
 "Каталог «%s» не присутній\n"
 "Створити його зараз?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6837,8 +6794,6 @@ msgstr ""
 "\n"
 "Бажаєте надрукувати його попри це?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6995,7 +6950,6 @@ msgstr "Попереднє повідомлення повторено один 
 msgid "The range to show."
 msgstr "Діапазон показу."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7127,8 +7081,6 @@ msgstr "Значення параметра «%s» повинно бути за�
 msgid "The value of the corner radius."
 msgstr "Значення радіуса закруглення."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7142,14 +7094,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Увімкнути вертикальний відступ."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Під час створення сторінки виникла проблема: можливо, вам слід встановити "
 "типовий принтер."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7166,7 +7116,6 @@ msgstr "Це не %s."
 msgid "This platform does not support background transparency."
 msgstr "На цій платформі підтримки прозорості тла не передбачено."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7174,7 +7123,6 @@ msgstr ""
 "Цю програму було зібрано з надто старою версією GTK+. Будь ласка, виконайте "
 "повторне збирання з версією GTK+ 2.12 або новішою."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7186,7 +7134,6 @@ msgstr ""
 msgid "Thread module initialization failed: failed to create thread key"
 msgstr "Помилка ініціалізації модуля ниток: не вдалося створити ключ нитки"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7293,8 +7240,6 @@ msgstr "Невідповідність типів у аргументі %u."
 msgid "Type must have enum - long conversion"
 msgstr "Тип має містити перетворення enum — long"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8061,7 +8006,6 @@ msgstr "Підібрати за розмірами"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "застосування DDEML створило затяжні перегони."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8106,7 +8050,6 @@ msgstr ""
 msgid "a request to end an advise transaction has timed out."
 msgstr "строк виконання запиту щодо завершення дії з надання поради вичерпано."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8124,7 +8067,6 @@ msgstr "помилкова дія."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8144,7 +8086,6 @@ msgstr "внутрішній виклик до PostMessage не пройшов"
 msgid "an internal error has occurred in the DDEML."
 msgstr "внутрішня помилка у DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8964,10 +8905,6 @@ msgstr "~"
 #~ msgstr ""
 #~ "Інструменту обробки растру не вдалося обробити значення; тип значення: "
 
-#~ msgid ""
-#~ "Cannot create new column's ID. Probably max. number of columns reached."
-#~ msgstr ""
-#~ "Не вдалося створити ідентифікатор нового стовпчика. Ймовірно, перевищено "
 #~ "значення максимальної кількості стовпчиків."
 
 #~ msgid "Column could not be added."
@@ -9043,19 +8980,6 @@ msgstr "~"
 #~ msgstr ""
 #~ "Інструменту обробки даних не вдалося обробити значення; тип значення: "
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Ви бажаєте перезаписати команду використану для %s файлів з суфіксом "
-#~ "назви «%s»?\n"
-#~ "Поточне значення \n"
-#~ "%s, \n"
-#~ "Нове значення \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9090,10 +9014,6 @@ msgstr "~"
 #~ msgid "No column for the specified column position existing."
 #~ msgstr "Для вказаної позиції не існує відповідного стовпчика."
 
-#~ msgid ""
-#~ "No renderer or invalid renderer type specified for custom data column."
-#~ msgstr ""
-#~ "Для стовпчика нетипових даних не вказано інструменту обробки або вказано "
 #~ "помилковий інструмент."
 
 #~ msgid "No renderer specified for column."
@@ -9105,13 +9025,6 @@ msgstr "~"
 #~ msgid "OpenGL function \"%s\" failed: %s (error %d)"
 #~ msgstr "Помилка у функції OpenGL «%s»: %s (помилка %d)"
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Будь ласка, встановіть новішу версію comctl32.dll\n"
-#~ "(потрібна принаймні версія 4.70, а ви маєте лише %d.%02d),\n"
 #~ "інакше ця програма працюватиме некоректно."
 
 #~ msgid "Pointer to data view control not set correctly."
@@ -9130,10 +9043,6 @@ msgstr "~"
 #~ msgid "Rendering failed."
 #~ msgstr "Спроба показу зазнала невдачі."
 
-#~ msgid ""
-#~ "Setting directory access times is not supported under this OS version"
-#~ msgstr ""
-#~ "У цій версії операційної системи не передбачено встановлення часу доступу "
 #~ "до каталогів"
 
 #~ msgid "Show hidden directories"
@@ -9148,11 +9057,6 @@ msgstr "~"
 #~ "Для вказаного номера стовпчика не передбачено стовпчика або інструменту "
 #~ "обробки."
 
-#~ msgid ""
-#~ "This system doesn't support date controls, please upgrade your version of "
-#~ "comctl32.dll"
-#~ msgstr ""
-#~ "Ця система не підтримує елементи визначення дати, будь ласка, оновіть "
 #~ "вашу версію comctl32.dll"
 
 #~ msgid "Toggle renderer cannot render value; value type: "
@@ -9329,11 +9233,6 @@ msgstr "~"
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "Виконання команди «%s» закінчилося з помилкою: %ul"
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "Файл «%s» вже присутній.\n"
 #~ "Ви справді хочете його переписати?"
 
 #~ msgid "HELP"
@@ -9708,11 +9607,6 @@ msgstr "~"
 #~ msgid "Goto Page"
 #~ msgstr "Іти на сторінку"
 
-#~ msgid ""
-#~ "HTML pagination algorithm generated more than the allowed maximum number "
-#~ "of pages and it can't continue any longer!"
-#~ msgstr ""
-#~ "Алгоритм розбиття на сторінки HTML виробив кількість сторінок, більшу за "
 #~ "максимальну дозволену, він не може продовжувати далі!"
 
 #~ msgid "Help : %s"
@@ -9775,9 +9669,6 @@ msgstr "~"
 #~ msgid "Status: "
 #~ msgstr "Статус: "
 
-#~ msgid ""
-#~ "Streaming delegates for not already streamed objects not yet supported"
-#~ msgstr ""
 #~ "Streaming delegates для об'єктів, що ще не в потоці, ще не підтримується"
 
 #~ msgid "Subclass '%s' not found for resource '%s', not subclassing!"
@@ -9789,11 +9680,6 @@ msgstr "~"
 #~ msgid "TIFF library warning."
 #~ msgstr "Попередження бібліотеки TIFF."
 
-#~ msgid ""
-#~ "The file '%s' couldn't be opened.\n"
-#~ "It has been removed from the most recently used files list."
-#~ msgstr ""
-#~ "Файл «%s» неможливо відкрити.\n"
 #~ "Його було вилучено зі списку файлів, що нещодавно використовувалися."
 
 #~ msgid "The path '%s' contains too many \"..\"!"
@@ -9820,8 +9706,6 @@ msgstr "~"
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "XRC ресурс: Не можу створити bitmap з «%s»"
 
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
 #~ msgstr "XRC-ресурс: неправильно заданий колір «%s» для атрибута «%s»."
 
 #~ msgid "[EMPTY]"
@@ -9853,3 +9737,6 @@ msgstr "~"
 
 #~ msgid "|<<"
 #~ msgstr "|<<"
+
+msgid "Project Ownership"
+msgstr ""

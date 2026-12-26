@@ -1,20 +1,3 @@
-///|/ Copyright (c) Prusa Research 2020 - 2021 Enrico Turri @enricoturri1966, Lukáš Matěna @lukasmatena, Oleksandra Iushchenko @YuSanka, Vojtěch Bubník @bubnikv
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
-// LICENSE
-//
-//   This software is dual-licensed to the public domain and under the following
-//   license: you are granted a perpetual, irrevocable license to copy, modify,
-//   publish, and distribute this file as you see fit.
-//
-// VERSION 
-//   0.2.0  (2017-02-18)  Scored matches perform exhaustive search for best score
-//   0.1.0  (2016-03-28)  Initial release
-//
-// AUTHOR
-//   Forrest Smith
-//
 // NOTES
 //   Compiling
 //     You MUST add '#define FTS_FUZZY_MATCH_IMPLEMENTATION' before including this header in ONE source file to create implementation.

@@ -1,25 +1,16 @@
-# Croatian translations for wxWidgets
-# Copyright (C) 2019 wxWidgets
-# This file is distributed under the same license as the wxWidgets package.
-# Milo Ivir <mail@milotype.de>, 2019.
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1.x\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2019-04-06 17:57+0200\n"
-"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
 "%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: Poedit 2.2.1\n"
-"Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language: hr\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2289,8 +2280,6 @@ msgstr "Stupac %u"
 msgid "Command"
 msgstr "Naredba"
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2303,7 +2292,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "Uobičajeni dijalog nije uspjeo, sa šifrom greške %0lx."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2713,7 +2701,6 @@ msgstr "Razvijatelji "
 msgid "Developers"
 msgstr "Razvijatelji"
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2756,7 +2743,6 @@ msgstr "Mapa ne postoji."
 msgid "Discard changes and reload the last saved version?"
 msgstr "Zanemari promjene i ponovo učitaj posljednju spremljenu verziju?"
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -2958,8 +2944,6 @@ msgstr "Nađeni unosi"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Kuverta pozivnice 220 × 220 mm"
 
-#: ../src/common/config.cpp:469
-#, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3059,8 +3043,6 @@ msgstr "Executive, 7 1/4 × 10 1/2 in"
 msgid "Expand"
 msgstr "Proširi"
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3206,8 +3188,6 @@ msgstr "Neuspjelo stvaranje pokazivača."
 msgid "Failed to create directory \"%s\""
 msgstr "Neuspjelo stvaranje direktorija „%s”"
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3326,7 +3306,6 @@ msgstr "Neuspjelo provjeravanje zaključne datoteke „%s”"
 msgid "Failed to install signal handler"
 msgstr "Neuspjelo instaliranje signalnog upravljača"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3528,8 +3507,6 @@ msgstr "Neuspjelo uklanjanje stare zaključne datoteke „%s”."
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "Neuspjelo preimenovanje registarske vrijednost „%s” u „%s”."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -3838,7 +3815,6 @@ msgstr "GIF: greška u GIF formatu slike."
 msgid "GIF: not enough memory."
 msgstr "GIF: nema dovoljno memorije."
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4085,7 +4061,6 @@ msgstr "IFF: nepoznata greška!!!"
 msgid "ISO-2022-JP"
 msgstr "Japanski (ISO-2022-JP)"
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
@@ -4093,7 +4068,6 @@ msgstr ""
 "Ako moguće, pokušj promijeniti parametre za poredak stranice, kako bi ispis "
 "ispao uži."
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
@@ -4101,7 +4075,6 @@ msgstr ""
 "Ako imaš dodatne informacije za ovaj izvještaj o grešci\n"
 "unesi ih ovdje. Bit će dodane u izvještaj:"
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4152,7 +4125,6 @@ msgstr "Datoteka slike nije vrste %d."
 msgid "Image is not of type %s."
 msgstr "Slika nije vrste %s."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4708,7 +4680,6 @@ msgstr "Mali rimski brojevi"
 msgid "MDI child"
 msgstr "MDI child"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5088,8 +5059,6 @@ msgstr "Nije konfigurirana standardna aplikacija za HTML datoteke."
 msgid "No entries found."
 msgstr "Unosi nisu nađeni."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5100,8 +5069,6 @@ msgstr ""
 "no dostupno je alternativno kodiranje „%s”.\n"
 "Želiš li koristiti ovo kodiranje (inače ćeš morati odabrati neko drugo)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -5865,8 +5832,6 @@ msgstr "Ispisivanje …"
 msgid "Printout"
 msgstr "Ispis"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -5968,8 +5933,6 @@ msgstr "Registarski ključ „%s” već postoji."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "Registarski ključ „%s” ne postoji; nije ga moguće preimenovati."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6194,7 +6157,6 @@ msgstr "Traka klizača"
 msgid "Search"
 msgstr "Traži"
 
-#: ../src/html/helpwnd.cpp:537
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -6723,8 +6685,6 @@ msgstr "Znak nabrajanja."
 msgid "The character code."
 msgstr "Kȏd slovnog znaka."
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -6744,8 +6704,6 @@ msgstr "Format međuspremnika „%d” ne postoji."
 msgid "The default style for the next paragraph."
 msgstr "Zadani stil za sljedeći odlomak."
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -6753,8 +6711,6 @@ msgstr ""
 "Mapa „%s” ne postoji.\n"
 "Želiš li je sada stvoriti?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -6765,8 +6721,6 @@ msgstr ""
 "\n"
 "Želiš li ipak nastaviti s ispisom?"
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -6922,7 +6876,6 @@ msgstr "Prethodna obavijest se ponovila jednom."
 msgid "The range to show."
 msgstr "Prikazani opseg."
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7053,8 +7006,6 @@ msgstr "Vrijednost opcije „%s” mora biti određena."
 msgid "The value of the corner radius."
 msgstr "Vrijednost radijusa kutova."
 
-#: ../src/msw/dialup.cpp:433
-#, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7067,14 +7018,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "Uspravni odmak."
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Došlo je do problema prilikom postavljanja stranice: možda moraš postaviti "
 "zadani pisač."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7090,7 +7039,6 @@ msgstr "Ovo nije %s."
 msgid "This platform does not support background transparency."
 msgstr "Platforma ne podržava neprozirnost pozadine."
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
@@ -7098,7 +7046,6 @@ msgstr ""
 "Ovaj je program kompiliran s pre starom verzijom GTK+, ponovo izgradi s GTK+ "
 "2.12 ili novijom verzijom."
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7111,7 +7058,6 @@ msgid "Thread module initialization failed: failed to create thread key"
 msgstr ""
 "Inicijalizacija modula tijeka nije uspjela: izrada ključa tijeka nije uspjela"
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7218,8 +7164,6 @@ msgstr "Nepodudaranje vrste u argumentu %u."
 msgid "Type must have enum - long conversion"
 msgstr "Vrsta mora imati enum - long konverziju"
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -7977,7 +7921,6 @@ msgstr "Prilagodi zumiranje"
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "jedna DDEML aplikacija je stvorila produljeno stanje."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8021,7 +7964,6 @@ msgstr "vrijeme zahtjeva za sinkroniziranu guranu transakciju je isteklo."
 msgid "a request to end an advise transaction has timed out."
 msgstr "vrijeme zahtjeva za prekidom preporučene transakcije je isteklo."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8039,7 +7981,6 @@ msgstr "jedna transakcija nije uspjela."
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8059,7 +8000,6 @@ msgstr "interni poziv na funkciju PostMessage nije uspjeo. "
 msgid "an internal error has occurred in the DDEML."
 msgstr "dogodila se interna greška u DDEML-u."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -8866,3 +8806,6 @@ msgstr "zlib greška %d"
 #: ../src/richtext/richtextbulletspage.cpp:288
 msgid "~"
 msgstr "~"
+
+msgid "Project Ownership"
+msgstr ""

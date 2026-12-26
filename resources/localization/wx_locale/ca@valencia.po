@@ -1,17 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wxWidgets 3.1\n"
-"Report-Msgid-Bugs-To: \n"
+"Project-Id-Version: QinfenPPS\n"
 "POT-Creation-Date: 2017-05-21 14:25+0200\n"
 "PO-Revision-Date: 2003-07-22 11:31+0100\n"
-"Last-Translator: Robert Millan <rmh@aybabtu.com>\n"
-"Language-Team: <wx-translators@wxwidgets.org>\n"
 "Language: ca@valencia\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../src/common/debugrpt.cpp:586
 msgid ""
 "\n"
 "Please send this report to the program maintainer, thank you!\n"
@@ -2402,8 +2398,6 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: ../src/common/init.cpp:196
-#, c-format
 msgid ""
 "Command line argument %d couldn't be converted to Unicode and will be "
 "ignored."
@@ -2414,7 +2408,6 @@ msgstr ""
 msgid "Common dialog failed with error code %0lx."
 msgstr "L'execució de l'orde '%s' ha fallit."
 
-#: ../src/gtk/window.cpp:4649
 msgid ""
 "Compositing not supported by this system, please enable it in your Window "
 "Manager."
@@ -2855,7 +2848,6 @@ msgstr ""
 msgid "Developers"
 msgstr ""
 
-#: ../src/msw/dialup.cpp:374
 msgid ""
 "Dial up functions are unavailable because the remote access service (RAS) is "
 "not installed on this machine. Please install it."
@@ -2901,7 +2893,6 @@ msgstr "Directori no existix"
 msgid "Discard changes and reload the last saved version?"
 msgstr ""
 
-#: ../src/html/helpwnd.cpp:502
 msgid ""
 "Display all index items that contain given substring. Search is case "
 "insensitive."
@@ -3113,8 +3104,6 @@ msgstr "Entrades trobades:"
 msgid "Envelope Invite 220 x 220 mm"
 msgstr "Sobre DL, 110 x 220 mm"
 
-#: ../src/common/config.cpp:469
-#, fuzzy, c-format
 msgid ""
 "Environment variables expansion failed: missing '%c' at position %u in '%s'."
 msgstr ""
@@ -3223,8 +3212,6 @@ msgstr "Executiu (7 1/4 x 10 1/2 polz. )"
 msgid "Expand"
 msgstr ""
 
-#: ../src/msw/registry.cpp:1240
-#, c-format
 msgid ""
 "Exporting registry key: file \"%s\" already exists and won't be overwritten."
 msgstr ""
@@ -3375,8 +3362,6 @@ msgstr "No s'ha pogut crear una barra d'estat."
 msgid "Failed to create directory \"%s\""
 msgstr "No s'ha pogut crear un directori %s/.gnome."
 
-#: ../src/generic/dirdlgg.cpp:220
-#, c-format
 msgid ""
 "Failed to create directory '%s'\n"
 "(Do you have the required permissions?)"
@@ -3502,7 +3487,6 @@ msgstr "No s'ha pogut bloquejar el fitxer de bloqueig '%s'"
 msgid "Failed to install signal handler"
 msgstr "No s'ha pogut tancar el manegador de fitxers"
 
-#: ../src/unix/threadpsx.cpp:1167
 msgid ""
 "Failed to join a thread, potential memory leak detected - please restart the "
 "program"
@@ -3707,8 +3691,6 @@ msgstr "No s'ha pogut extreure  el fitxer antic de bloqueig '%s'"
 msgid "Failed to rename registry value '%s' to '%s'."
 msgstr "No s'ha pogut reanomenar el valor de registre '%s' a '%s'."
 
-#: ../src/common/filefn.cpp:1122
-#, c-format
 msgid ""
 "Failed to rename the file '%s' to '%s' because the destination file already "
 "exists."
@@ -4031,7 +4013,6 @@ msgstr "GIF: error en el format GIF d'imatge."
 msgid "GIF: not enough memory."
 msgstr "GIF: No hi ha prou memòria"
 
-#: ../src/gtk/window.cpp:4631
 msgid ""
 "GTK+ installed on this machine is too old to support screen compositing, "
 "please install GTK+ 2.12 or later."
@@ -4281,19 +4262,16 @@ msgstr "IFF: error desconegut!!!"
 msgid "ISO-2022-JP"
 msgstr ""
 
-#: ../src/html/htmprint.cpp:282
 msgid ""
 "If possible, try changing the layout parameters to make the printout more "
 "narrow."
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:358
 msgid ""
 "If you have any additional information pertaining to this bug\n"
 "report, please enter it here and it will be joined to it:"
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:324
 msgid ""
 "If you wish to suppress this debug report completely, please choose the "
 "\"Cancel\" button,\n"
@@ -4341,7 +4319,6 @@ msgstr "El fitxer d'imatge no és del tipus %d."
 msgid "Image is not of type %s."
 msgstr "El fitxer d'imatge no és del tipus %d."
 
-#: ../src/msw/textctrl.cpp:488
 msgid ""
 "Impossible to create a rich edit control, using simple text control instead. "
 "Please reinstall riched32.dll"
@@ -4919,7 +4896,6 @@ msgstr ""
 msgid "MDI child"
 msgstr "MDI fill"
 
-#: ../src/msw/helpchm.cpp:56
 msgid ""
 "MS HTML Help functions are unavailable because the MS HTML Help library is "
 "not installed on this machine. Please install it."
@@ -5311,8 +5287,6 @@ msgstr ""
 msgid "No entries found."
 msgstr "No s'ha trobat entrades."
 
-#: ../src/common/fontmap.cpp:421
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found,\n"
 "but an alternative encoding '%s' is available.\n"
@@ -5324,8 +5298,6 @@ msgstr ""
 "però hi ha la codificació '%s' alternativa.\n"
 "Voleu fer servir esta codificació (sino haureu de triar-ne una altra)?"
 
-#: ../src/common/fontmap.cpp:426
-#, c-format
 msgid ""
 "No font for displaying text in encoding '%s' found.\n"
 "Would you like to select a font to be used for this encoding\n"
@@ -6148,8 +6120,6 @@ msgstr "S'està imprimint..."
 msgid "Printout"
 msgstr "Imprimix"
 
-#: ../src/common/debugrpt.cpp:560
-#, c-format
 msgid ""
 "Processing debug report has failed, leaving the files in \"%s\" directory."
 msgstr ""
@@ -6258,8 +6228,6 @@ msgstr "La clau de registre '%s' ja existix."
 msgid "Registry key '%s' does not exist, cannot rename it."
 msgstr "La clau de registre '%s' no existix, no la podeu reanomenar."
 
-#: ../src/msw/registry.cpp:727
-#, c-format
 msgid ""
 "Registry key '%s' is needed for normal system operation,\n"
 "deleting it will leave your system in unusable state:\n"
@@ -6495,8 +6463,6 @@ msgstr ""
 msgid "Search"
 msgstr "Cerca"
 
-#: ../src/html/helpwnd.cpp:537
-#, fuzzy
 msgid ""
 "Search contents of help book(s) for all occurrences of the text you typed "
 "above"
@@ -7057,8 +7023,6 @@ msgstr ""
 msgid "The character code."
 msgstr ""
 
-#: ../src/common/fontmap.cpp:203
-#, c-format
 msgid ""
 "The charset '%s' is unknown. You may select\n"
 "another charset to replace it with or choose\n"
@@ -7078,8 +7042,6 @@ msgstr "El format '%s' del porta-retalls no existix."
 msgid "The default style for the next paragraph."
 msgstr ""
 
-#: ../src/generic/dirdlgg.cpp:202
-#, c-format
 msgid ""
 "The directory '%s' does not exist\n"
 "Create it now?"
@@ -7087,8 +7049,6 @@ msgstr ""
 "El directori '%s'  not existix\n"
 "Desitgeu crear-lo ara?"
 
-#: ../src/html/htmprint.cpp:271
-#, c-format
 msgid ""
 "The document \"%s\" doesn't fit on the page horizontally and will be "
 "truncated if printed.\n"
@@ -7096,8 +7056,6 @@ msgid ""
 "Would you like to proceed with printing it nevertheless?"
 msgstr ""
 
-#: ../src/common/docview.cpp:1202
-#, c-format
 msgid ""
 "The file '%s' doesn't exist and couldn't be opened.\n"
 "It has been removed from the most recently used files list."
@@ -7267,7 +7225,6 @@ msgstr ""
 msgid "The range to show."
 msgstr ""
 
-#: ../src/generic/dbgrptg.cpp:322
 msgid ""
 "The report contains the files listed below. If any of these files contain "
 "private information,\n"
@@ -7403,8 +7360,6 @@ msgstr "El valor per l'opció '%s' ha d'estar especificat."
 msgid "The value of the corner radius."
 msgstr ""
 
-#: ../src/msw/dialup.cpp:433
-#, fuzzy, c-format
 msgid ""
 "The version of remote access service (RAS) installed on this machine is too "
 "old, please upgrade (the following required function is missing: %s)."
@@ -7419,14 +7374,12 @@ msgstr ""
 msgid "The vertical offset."
 msgstr "No s'ha pogut iniciar la impressió"
 
-#: ../src/richtext/richtextprint.cpp:619 ../src/html/htmprint.cpp:745
 msgid ""
 "There was a problem during page setup: you may need to set a default printer."
 msgstr ""
 "Hi ha hagut un problema durant l'actualització de la pàgina: potser caldrà "
 "establir la impressora predeterminada."
 
-#: ../src/html/htmprint.cpp:255
 msgid ""
 "This document doesn't fit on the page horizontally and will be truncated "
 "when it is printed."
@@ -7441,13 +7394,11 @@ msgstr "PCX: este no és un fitxer PCX ."
 msgid "This platform does not support background transparency."
 msgstr ""
 
-#: ../src/gtk/window.cpp:4660
 msgid ""
 "This program was compiled with a too old version of GTK+, please rebuild "
 "with GTK+ 2.12 or newer."
 msgstr ""
 
-#: ../src/msw/thread.cpp:1240
 msgid ""
 "Thread module initialization failed: cannot store value in thread local "
 "storage"
@@ -7461,7 +7412,6 @@ msgstr ""
 "La inicialització de mòduls de la cadena ha fallat: no s'ha pogut crear una "
 "clau de la cadena."
 
-#: ../src/msw/thread.cpp:1228
 msgid ""
 "Thread module initialization failed: impossible to allocate index in thread "
 "local storage"
@@ -7571,8 +7521,6 @@ msgstr ""
 msgid "Type must have enum - long conversion"
 msgstr ""
 
-#: ../src/propgrid/propgridiface.cpp:401
-#, c-format
 msgid ""
 "Type operation \"%s\" failed: Property labeled \"%s\" is of type \"%s\", NOT "
 "\"%s\"."
@@ -8377,7 +8325,6 @@ msgstr ""
 msgid "a DDEML application has created a prolonged race condition."
 msgstr "una aplicació DDEML ha creat una condició estreta prolongada."
 
-#: ../src/msw/dde.cpp:1129
 msgid ""
 "a DDEML function was called without first calling the DdeInitialize "
 "function,\n"
@@ -8426,7 +8373,6 @@ msgstr ""
 "una sol·licitud per finalitzar un avís de transacció s'ha excedit en el "
 "temps."
 
-#: ../src/msw/dde.cpp:1162
 msgid ""
 "a server-side transaction was attempted on a conversation\n"
 "that was terminated by the client, or the server\n"
@@ -8444,7 +8390,6 @@ msgstr "ha fallat una transacció"
 msgid "alt"
 msgstr "alt"
 
-#: ../src/msw/dde.cpp:1132
 msgid ""
 "an application initialized as APPCLASS_MONITOR has\n"
 "attempted to perform a DDE transaction,\n"
@@ -8464,7 +8409,6 @@ msgstr "ha fallat una trucada interna cap a la funció PostMessage"
 msgid "an internal error has occurred in the DDEML."
 msgstr "Hi ha hagut un error intern en el DDEML."
 
-#: ../src/msw/dde.cpp:1171
 msgid ""
 "an invalid transaction identifier was passed to a DDEML function.\n"
 "Once the application has returned from an XTYP_XACT_COMPLETE callback,\n"
@@ -9367,19 +9311,6 @@ msgstr ""
 #~ msgid "Could not set property flags."
 #~ msgstr "No s'ha pogut iniciar la impressió"
 
-#~ msgid ""
-#~ "Do you want to overwrite the command used to %s files with extension \"%s"
-#~ "\" ?\n"
-#~ "Current value is \n"
-#~ "%s, \n"
-#~ "New value is \n"
-#~ "%s %1"
-#~ msgstr ""
-#~ "Desitgeu sobrescriure l'orde utilitzada per als fitxer %s amb l'extensió "
-#~ "\"%s\" ?\n"
-#~ "el valor actual és \n"
-#~ "%s, \n"
-#~ "El nou valor és \n"
 #~ "%s %1"
 
 #~ msgid "Failed to retrieve data from the clipboard."
@@ -9403,13 +9334,6 @@ msgstr ""
 #~ msgid "Number of columns could not be determined."
 #~ msgstr "No s'ha pogut carregar el fitxer."
 
-#~ msgid ""
-#~ "Please install a newer version of comctl32.dll\n"
-#~ "(at least version 4.70 is required but you have %d.%02d)\n"
-#~ "or this program won't operate correctly."
-#~ msgstr ""
-#~ "Cal que instal·leu una versió més nova de comctl32.dll\n"
-#~ "(com a mínim cal la versió 4.70 però teniu la %d.%02d)\n"
 #~ "o este programa no operarà correctament."
 
 #, fuzzy
@@ -9557,11 +9481,6 @@ msgstr ""
 #~ msgid "Execution of command '%s' failed with error: %ul"
 #~ msgstr "L'execució de l'orde '%s' ha fallit."
 
-#~ msgid ""
-#~ "File '%s' already exists.\n"
-#~ "Do you want to replace it?"
-#~ msgstr ""
-#~ "El fitxer '%s' ja existix,\n"
 #~ "Desitgeu substituir-lo?"
 
 #, fuzzy
@@ -9724,12 +9643,6 @@ msgstr ""
 #~ msgid "Subclass '%s' not found for resource '%s', not subclassing!"
 #~ msgstr "Subclasse '%s' no trobada per recursos '%s', no subclassificant!"
 
-#, fuzzy
-#~ msgid ""
-#~ "The file '%s' couldn't be opened.\n"
-#~ "It has been removed from the most recently used files list."
-#~ msgstr ""
-#~ "El fitxer '%s' no existix i per tant no pot ser obert.\n"
 #~ "Ha estat extret des de llistat de fitxers utilitzats més recentment."
 
 #~ msgid "The path '%s' contains too many \"..\"!"
@@ -9754,11 +9667,6 @@ msgstr ""
 #~ msgid "XRC resource: Cannot create bitmap from '%s'."
 #~ msgstr "recurs XRC: No es pot crear mapa de bits des de '%s'."
 
-#, fuzzy
-#~ msgid ""
-#~ "XRC resource: Incorrect colour specification '%s' for attribute '%s'."
-#~ msgstr ""
-#~ "recurs XRC: Color d'especificació incorrecte '%s'  per a la propietat "
 #~ "'%s'."
 
 #~ msgid "[EMPTY]"
@@ -9805,32 +9713,13 @@ msgstr ""
 #~ msgid "&Print"
 #~ msgstr "Imprimeix"
 
-#, fuzzy
-#~ msgid ""
-#~ ", expected static, #include or #define\n"
-#~ "while parsing resource."
-#~ msgstr ""
-#~ ", les estadítiques esperades #include o #define\n"
 #~ "mentre s'està analitzant el recurs."
 
 #~ msgid "Bitmap resource specification %s not found."
 #~ msgstr "No s'ha trobat l'especificació %s de recursos de mapa de bits."
 
-#~ msgid ""
-#~ "Could not resolve control class or id '%s'. Use (non-zero) integer "
-#~ "instead\n"
-#~ " or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "No es pot resoldre la classe de control o l'id '%s'. Utilitzeu un número "
-#~ "sencer diferent de zero\n"
 #~ " o proporcioneu el #define (vegeu els consells del manual)"
 
-#~ msgid ""
-#~ "Could not resolve menu id '%s'. Use (non-zero) integer instead\n"
-#~ "or provide #define (see manual for caveats)"
-#~ msgstr ""
-#~ "No es pot resoldre l'id del menú '%s'. Utilitza un sencer diferent de "
-#~ "zero\n"
 #~ " o proporciona el #define (vegeu els consells del manual)"
 
 #, fuzzy
@@ -9849,25 +9738,10 @@ msgstr ""
 #~ msgid "Expected 'char' while parsing resource."
 #~ msgstr "S'esperava 'char' en analitzar el recurs."
 
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "No s'ha pogut trobar el recurs XBM %s.\n"
 #~ "No us recordat d'utilitzar  wxResourceLoadBitmapData?"
 
-#~ msgid ""
-#~ "Failed to find XBM resource %s.\n"
-#~ "Forgot to use wxResourceLoadIconData?"
-#~ msgstr ""
-#~ "No s'ha pogut trobar el recurs XBM %s.\n"
 #~ "No us heu recordat d'utilitzar  wxResourceLoadIconData?"
 
-#~ msgid ""
-#~ "Failed to find XPM resource %s.\n"
-#~ "Forgot to use wxResourceLoadBitmapData?"
-#~ msgstr ""
-#~ "No s'ha pogut trobar el recurs XMP %s. \n"
 #~ "No us recordat d'utilitzar wxResourceLoadBitmapData?"
 
 #~ msgid "Failed to get clipboard data."
@@ -9959,10 +9833,6 @@ msgstr ""
 #~ msgid "unsupported zip archive"
 #~ msgstr "Format no suportat de porta-retalls"
 
-#, fuzzy
-#~ msgid ""
-#~ "Failed to get stack backtrace:\n"
-#~ "%s"
 #~ msgstr "No s'han pogut obtenir els noms ISP: %s"
 
 #~ msgid "Loading Grey Ascii PNM image is not yet implemented."
@@ -9985,9 +9855,6 @@ msgstr ""
 #~ msgid "ZIP handler currently supports only local files!"
 #~ msgstr "El manegador ZIP generalment només permet l'ús de fitxers locals!"
 
-#, fuzzy
-#~ msgid ""
-#~ "can't seek on file descriptor %d, large files support is not enabled."
 #~ msgstr "no és pot cercar el fitxer descriptor de %d"
 
 #~ msgid "More..."
@@ -9999,10 +9866,6 @@ msgstr ""
 #~ msgid "GetUnusedColour:: No Unused Color in image "
 #~ msgstr "GetUnusedColour:: No s'ha utilitzat cap color a la imatge"
 
-#~ msgid ""
-#~ "Can't create list control window, check that comctl32.dll is installed."
-#~ msgstr ""
-#~ "No es pot crear un llistat de control de finestra, mireu si el comctl32."
 #~ "dll es troba instal·lat."
 
 #~ msgid "Can't delete value of key '%s'"
@@ -10017,29 +9880,6 @@ msgstr ""
 #~ msgid "%d...%d"
 #~ msgstr "%d...%d"
 
-#~ msgid ""
-#~ "<html><body><table><tr><td>Normal face<br>(and <u>underlined</u>. "
-#~ "<i>Italic face.</i> <b>Bold face.</b> <b><i>Bold italic face.</i></"
-#~ "b><br><font size=-2>font size -2</font><br><font size=-1>font size -1</"
-#~ "font><br><font size=+0>font size +0</font><br><font size=+1>font size +1</"
-#~ "font><br><font size=+2>font size +2</font><br><font size=+3>font size +3</"
-#~ "font><br><font size=+4>font size +4</font><br><td><p><tt>Fixed size face."
-#~ "<br> <b>bold</b> <i>italic</i> <b><i>bold italic <u>underlined</u></i></"
-#~ "b><br><font size=-2>font size -2</font><br><font size=-1>font size -1</"
-#~ "font><br><font size=+0>font size +0</font><br><font size=+1>font size +1</"
-#~ "font><br><font size=+2>font size +2</font><br><font size=+3>font size +3</"
-#~ "font><br><font size=+4>font size +4</font></tt></table></body></html>"
-#~ msgstr ""
-#~ "<html><body><table><tr><td>Normal face<br>(and <u>underlined</u>. "
-#~ "<i>Italic face.</i> <b>Bold face.</b> <b><i>Bold italic face.</i></"
-#~ "b><br><font size=-2>font size -2</font><br><font size=-1>font size -1</"
-#~ "font><br><font size=+0>font size +0</font><br><font size=+1>font size +1</"
-#~ "font><br><font size=+2>font size +2</font><br><font size=+3>font size +3</"
-#~ "font><br><font size=+4>font size +4</font><br><td><p><tt>Fixed size face."
-#~ "<br> <b>bold</b> <i>italic</i> <b><i>bold italic <u>underlined</u></i></"
-#~ "b><br><font size=-2>font size -2</font><br><font size=-1>font size -1</"
-#~ "font><br><font size=+0>font size +0</font><br><font size=+1>font size +1</"
-#~ "font><br><font size=+2>font size +2</font><br><font size=+3>font size +3</"
 #~ "font><br><font size=+4>font size +4</font></tt></table></body></html>"
 
 #~ msgid "Can't create dialog using memory template"
@@ -10057,13 +9897,6 @@ msgstr ""
 #~ msgid "Fatal error: exiting"
 #~ msgstr "Error fatal: sortint"
 
-#~ msgid ""
-#~ "HTML files (*.htm)|*.htm|HTML files (*.html)|*.html|Help books (*.htb)|*."
-#~ "htb|Help books (*.zip)|*.zip|HTML Help Project (*.hhp)|*.hhp|All files (*."
-#~ "*)|*"
-#~ msgstr ""
-#~ "arxius HTML (*.htm)|*.htm|arxius HTML(*.html)|*.html|Llibres d'ajuda (*."
-#~ "htb)|*.htb|Llibres d'ajuda  (*.zip)|*.zip|Projectes d'ajuda HTML (*.hhp)|"
 #~ "*.hhp|Tots el arxius (*.*)|*"
 
 #~ msgid "Load file"
@@ -10080,3 +9913,6 @@ msgstr ""
 
 #~ msgid "wxDynamicLibrary failed to GetSymbol '%s'"
 #~ msgstr "wxDynamicLibrary ha fallat a GetSymbol '%s'"
+
+msgid "Project Ownership"
+msgstr ""

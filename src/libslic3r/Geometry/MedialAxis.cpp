@@ -1,7 +1,3 @@
-///|/ Copyright (c) Prusa Research 2021 - 2023 Vojtěch Bubník @bubnikv, Lukáš Matěna @lukasmatena
-///|/
-///|/ PrusaSlicer is released under the terms of the AGPLv3 or higher
-///|/
 #include "MedialAxis.hpp"
 
 #include <boost/log/trivial.hpp>
@@ -21,8 +17,6 @@ namespace boost { namespace polygon {
 // The following code for the visualization of the boost Voronoi diagram is based on:
 //
 // Boost.Polygon library voronoi_graphic_utils.hpp header file
-//          Copyright Andrii Sydorchuk 2010-2012.
-// Distributed under the Boost Software License, Version 1.0.
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          http://www.boost.org/LICENSE_1_0.txt)
 template <typename CT>
@@ -195,8 +189,6 @@ namespace Slic3r { namespace Geometry {
 // The following code for the visualization of the boost Voronoi diagram is based on:
 //
 // Boost.Polygon library voronoi_visualizer.cpp file
-//          Copyright Andrii Sydorchuk 2010-2012.
-// Distributed under the Boost Software License, Version 1.0.
 //    (See accompanying file LICENSE_1_0.txt or copy at
 //          http://www.boost.org/LICENSE_1_0.txt)
 namespace Voronoi { namespace Internal {
